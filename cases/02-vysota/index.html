@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стрела — аренда автокранов и автовышек</title>
+<meta name="description" content="Автокраны от 25 до 220 тонн и подъёмники до 45 метров. Подбор по грузовысотной характеристике за минуту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef0ec;
+  --navy:#0e2a47;
+  --signal:#e03a2f;
+  --sky:#a9c7db;
+  --steel:#8a96a3;
+  --line:#c9d0d3;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:900;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--signal)}
+.nav__tel{font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.hero{padding:56px 0 80px;position:relative;overflow:hidden}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.4vw,70px);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+.hero__intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero__intro p{max-width:38ch;font-size:18px;color:#34506c}
+
+.rig{margin-top:32px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);border:2px solid var(--navy);background:#f6f7f4}
+.rig__plot{position:relative;border-right:2px solid var(--navy);background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 42px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/42px 100%,
+  linear-gradient(#dde9f1,#f6f7f4 75%)}
+.rig__plot{display:flex;min-height:480px}
+.rig__plot svg{display:block;width:100%;height:100%;flex:1}
+.rig__ctrl{padding:30px 32px 32px;display:flex;flex-direction:column;gap:24px}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--navy)}
+.mode button{height:48px;border:0;background:transparent;font:600 15px var(--body);color:var(--navy);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.f label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.f output{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.f output small{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;margin-left:3px}
+input[type=range]{width:100%;margin-top:6px;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--navy)}
+input[type=range]::-moz-range-track{height:2px;background:var(--navy)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--paper);border:4px solid var(--signal)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--paper);border:4px solid var(--signal)}
+.pick{margin-top:auto;padding-top:22px;border-top:2px solid var(--navy)}
+.pick__lbl{font-size:14px;color:#4b6580}
+.pick__name{font-family:var(--display);font-weight:900;font-size:28px;line-height:1.05;letter-spacing:-.035em;margin:6px 0 10px}
+.pick__meta{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.pick__meta b{font-variant-numeric:tabular-nums}
+.pick__warn{color:var(--signal);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;font:600 16px var(--body);border:0;border-radius:28px;cursor:pointer;text-decoration:none;background:var(--signal);color:#fff;transition:background .15s}
+.btn:hover{background:#c22b21}
+.btn--line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn--line:hover{background:var(--navy);color:var(--paper)}
+.pick .btn{margin-top:20px;width:100%}
+
+.band{position:relative;height:min(86vh,820px);overflow:hidden;background:var(--navy)}
+.band img{width:100%;height:100%;object-fit:cover}
+.band__cap{position:absolute;left:40px;bottom:40px;max-width:520px;background:var(--paper);padding:26px 28px}
+.band__cap b{display:block;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.band__cap span{font-size:15px;color:#34506c}
+.band__h{position:absolute;right:40px;top:40px;font-family:var(--display);font-weight:900;font-size:clamp(70px,11vw,170px);line-height:.85;letter-spacing:-.05em;color:#fff;text-align:right;text-shadow:0 4px 40px rgba(14,42,71,.5)}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(14,42,71,.75) 0%,rgba(14,42,71,0) 45%);pointer-events:none}
+.band__h,.band__cap{z-index:2}
+
+section{padding:120px 0}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;max-width:16ch}
+.sub{margin-top:18px;max-width:52ch;color:#34506c;font-size:18px}
+
+.fleet{margin-top:60px}
+.fleet__scale{display:grid;grid-template-columns:260px 1fr 150px 140px;gap:24px;padding-bottom:10px;border-bottom:2px solid var(--navy);font-size:13px;color:#4b6580}
+.fleet__ticks{position:relative;height:18px}
+.fleet__ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fleet__ticks span:first-child{transform:none}
+.fleet__ticks span:last-child{transform:translateX(-100%)}
+.row{display:grid;grid-template-columns:260px 1fr 150px 140px;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+.row:hover .row__bar i{background:var(--signal)}
+.row__name{font-weight:700;font-size:17px;line-height:1.25}
+.row__name small{display:block;font-weight:500;font-size:14px;color:#4b6580}
+.row__bar{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.row__bar i{position:absolute;left:0;top:7px;height:16px;width:var(--w);background:var(--navy);transition:background .15s}
+.row__bar i::after{content:attr(data-h);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.02em;white-space:nowrap;color:var(--navy);font-style:normal}
+.row__cap{font-variant-numeric:tabular-nums;font-size:15px}
+.row__price{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.row__price small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:#4b6580;letter-spacing:0}
+.fleet__group{margin-top:42px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--signal)}
+
+.steps{background:var(--navy);color:var(--paper)}
+.steps .sub{color:#b4c6d6}
+.timeline{margin-top:64px;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:#3a5878}
+.step{position:relative;padding-right:28px}
+.step__dot{width:32px;height:32px;border-radius:50%;background:var(--navy);border:2px solid var(--sky);display:grid;place-items:center;font-weight:700;font-size:14px;position:relative}
+.step:last-child .step__dot{background:var(--signal);border-color:var(--signal)}
+.step__t{margin-top:22px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.03em;color:var(--sky)}
+.step h3{margin-top:8px;font-size:18px;font-weight:700}
+.step p{margin-top:6px;font-size:15px;color:#b4c6d6}
+
+.tall{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-top:60px;align-items:end}
+.tall figure{position:relative;overflow:hidden;background:var(--navy)}
+.tall img{width:100%;height:100%;object-fit:cover}
+.tall figure:nth-child(1){height:640px}
+.tall figure:nth-child(2){height:520px}
+.tall figure:nth-child(3){height:580px}
+.tall figure:nth-child(4){height:460px}
+.tall figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(14,42,71,.92))}
+.tall figcaption b{display:block;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em}
+.tall__m{position:absolute;top:12px;left:14px;font-family:var(--display);font-weight:900;font-size:36px;letter-spacing:-.05em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+
+.contact{border-top:2px solid var(--navy)}
+.contact__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:10px}
+.big-tel{display:block;margin-top:36px;font-family:var(--display);font-weight:900;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.05em;text-decoration:none;line-height:1}
+.contact dl{margin-top:36px;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:16px}
+.contact dt{color:#4b6580}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.in{display:grid;gap:6px;font-size:14px;font-weight:600}
+.in--wide{grid-column:1/-1}
+.in input,.in textarea{width:100%;padding:16px 18px;font:500 17px var(--body);color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px}
+.in textarea{min-height:120px;resize:vertical}
+.in input:focus,.in textarea:focus{outline:none;border-color:var(--navy)}
+form .btn{grid-column:1/-1;justify-self:start}
+.ok{display:none;grid-column:1/-1;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.03em;color:var(--signal)}
+form.sent .ok{display:block}
+form.sent > :not(.ok){display:none}
+footer{padding:28px 0 40px;font-size:14px;color:#4b6580}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+
+@media (max-width:1060px){
+  .rig{grid-template-columns:1fr}
+  .rig__plot{border-right:0;border-bottom:2px solid var(--navy)}
+  .timeline{grid-template-columns:1fr;gap:30px}
+  .timeline::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .step{padding-left:54px}
+  .step__dot{position:absolute;left:0;top:0}
+  .step__t{margin-top:0}
+  .tall{grid-template-columns:1fr 1fr}
+  .tall figure:nth-child(n){height:420px}
+  .contact__grid{grid-template-columns:1fr;gap:50px}
+  .fleet__scale,.row{grid-template-columns:1fr 110px}
+  .fleet__ticks,.fleet__scale span:nth-child(3){display:none}
+  .row__bar{grid-column:1/-1;grid-row:2;margin-right:70px}
+  .row__cap{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav ul{display:none}
+  .band__cap{left:20px;right:20px;bottom:20px}
+  .band__h{right:20px;top:20px}
+  .tall{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  section{padding:80px 0}
+  .rig__ctrl{padding:22px 20px}
+  .rig__plot{min-height:0}
+  .nav__tel{font-size:14px}
+  .logo{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Стрела">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30h26" stroke="#0e2a47" stroke-width="3"/><path d="M8 28 L28 5" stroke="#e03a2f" stroke-width="4" stroke-linecap="square"/><path d="M28 5v12" stroke="#0e2a47" stroke-width="2"/><rect x="24" y="17" width="8" height="6" fill="#0e2a47"/></svg>
+      Стрела
+    </a>
+    <ul>
+      <li><a href="#rig">Подбор</a></li>
+      <li><a href="#fleet">Парк</a></li>
+      <li><a href="#how">Как работаем</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a class="nav__tel" href="tel:+74990000000">+7 499 000-00-00</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:40px">
+  <div class="wrap">
+    <div class="hero__intro">
+      <h1>Скажите вес и высоту — подберём кран</h1>
+      <p>Автокраны от 25 до 220 тонн и подъёмники до 45 метров. Подбор по грузовысотной характеристике, проект работ краном — в день заявки.</p>
+    </div>
+
+    <div class="rig" id="rig">
+      <div class="rig__plot">
+        <svg id="plot" viewBox="0 0 640 460" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Схема подъёма: стрела, вылет и высота">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#8a96a3" stroke-width="2"/></pattern>
+          </defs>
+          <rect x="0" y="420" width="640" height="40" fill="url(#hatch)"/>
+          <line x1="0" y1="420" x2="640" y2="420" stroke="#0e2a47" stroke-width="2"/>
+          <g id="bldg"></g>
+          <g id="truck"></g>
+          <line id="boom" stroke="#e03a2f" stroke-width="9" stroke-linecap="round"/>
+          <line id="boomIn" stroke="#0e2a47" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+          <line id="rope" stroke="#0e2a47" stroke-width="1.5"/>
+          <g id="load"><rect id="loadBox" fill="#0e2a47"/><text id="loadT" fill="#eef0ec" font-family="Onest" font-weight="700" font-size="13" text-anchor="middle"></text></g>
+          <g id="dimR" stroke="#e03a2f" fill="#e03a2f" font-family="Unbounded" font-weight="700" font-size="15"></g>
+          <g id="dimH" stroke="#e03a2f" fill="#e03a2f" font-family="Unbounded" font-weight="700" font-size="15"></g>
+        </svg>
+      </div>
+      <div class="rig__ctrl">
+        <div class="mode" role="group" aria-label="Что поднимаем">
+          <button type="button" aria-pressed="true" data-mode="load">Груз</button>
+          <button type="button" aria-pressed="false" data-mode="people">Люди</button>
+        </div>
+        <div class="f" id="fMass"><label for="mass">Масса груза <output id="oMass"></output></label><input id="mass" type="range" min="0.5" max="40" step="0.5" value="4"></div>
+        <div class="f"><label for="rad">Вылет от оси крана <output id="oRad"></output></label><input id="rad" type="range" min="3" max="60" step="1" value="18"></div>
+        <div class="f"><label for="hgt">Высота подъёма <output id="oHgt"></output></label><input id="hgt" type="range" min="2" max="90" step="1" value="24"></div>
+        <div class="pick" aria-live="polite">
+          <div class="pick__lbl">Подойдёт</div>
+          <div class="pick__name" id="pName"></div>
+          <div class="pick__meta" id="pMeta"></div>
+          <a class="btn" href="#contact" id="pCta">Заказать эту машину</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <img src="img/lift-top.jpg" alt="Коленчатый подъёмник над городской улицей, вид сверху" loading="lazy">
+  <div class="band__h" aria-hidden="true">26 м<br>над&nbsp;Тверской</div>
+  <div class="band__cap"><b>Монтаж вывески без перекрытия улицы</b><span>Коленчатый подъёмник встал в карман парковки, работа заняла одну ночную смену с 23:00 до 6:00.</span></div>
+</div>
+
+<section id="fleet">
+  <div class="wrap">
+    <h2>Парк по высоте подъёма</h2>
+    <p class="sub">Цена за смену 8 часов с оператором. Нажмите на машину — она подставится в подбор.</p>
+    <div class="fleet" id="fleetList"></div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <h2>От звонка до подъёма — сутки</h2>
+    <p class="sub">Для типового подъёма на открытой площадке. Для работ у ЛЭП и в стеснённых условиях добавьте день на согласования.</p>
+    <div class="timeline">
+      <div class="step"><div class="step__dot">1</div><div class="step__t">День −1, 10:00</div><h3>Заявка и фото площадки</h3><p>Масса, габариты груза, точка установки и куда поднимать.</p></div>
+      <div class="step"><div class="step__dot">2</div><div class="step__t">День −1, 16:00</div><h3>Проект работ краном</h3><p>Схема установки, стропы, опасные зоны. Делаем сами, бесплатно.</p></div>
+      <div class="step"><div class="step__dot">3</div><div class="step__t">07:00</div><h3>Выезд и установка</h3><p>Кран встаёт на аутригеры, под опоры — свои подкладки.</p></div>
+      <div class="step"><div class="step__dot">4</div><div class="step__t">08:00</div><h3>Подъём</h3><p>Машинист и аттестованный стропальщик. Рация на вашей стороне.</p></div>
+      <div class="step"><div class="step__dot">5</div><div class="step__t">Вечер</div><h3>Акт и оплата</h3><p>Оплата по факту отработанных часов, документы в ЭДО.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Работы этого месяца</h2>
+    <div class="tall">
+      <figure><img src="img/tower-orange.jpg" alt="Монтаж башенного крана" loading="lazy"><span class="tall__m">64 м</span><figcaption><b>Монтаж башенного крана</b>Автокран 100 т, 2 смены</figcaption></figure>
+      <figure><img src="img/crane-box.jpg" alt="Подъём модуля автокраном" loading="lazy"><span class="tall__m">11 т</span><figcaption><b>Блок-модуль котельной</b>Автокран 50 т, вылет 14 м</figcaption></figure>
+      <figure><img src="img/crane-red.jpg" alt="Подъём фермы краном" loading="lazy"><span class="tall__m">38 м</span><figcaption><b>Фермы покрытия</b>Кран 220 т, 6 подъёмов</figcaption></figure>
+      <figure><img src="img/spider.jpg" alt="Паучий подъёмник у фасада" loading="lazy"><span class="tall__m">22 м</span><figcaption><b>Мойка фасада склада</b>Паук 26 м, 4 смены</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact__grid">
+      <div>
+        <h2>Пришлите фото площадки — ответим ценой</h2>
+        <a class="big-tel" href="tel:+74990000000">+7 499 000-00-00</a>
+        <dl>
+          <dt>Диспетчер</dt><dd>круглосуточно</dd>
+          <dt>База</dt><dd>Москва, Рябиновая ул., 44</dd>
+          <dt>Почта</dt><dd>zakaz@strela.example</dd>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <label class="in">Имя<input name="name" autocomplete="name"></label>
+        <label class="in">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"></label>
+        <label class="in in--wide">Что поднимаем<textarea name="msg" id="msg">Груз 4 т, вылет 18 м, высота 24 м</textarea></label>
+        <button class="btn" type="submit">Получить расчёт</button>
+        <p class="ok" role="status">Заявка у диспетчера. Расчёт пришлём в течение часа.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Стрела. Аренда кранов и подъёмников</span><span>Работаем по Москве и области</span></div></footer>
+
+<script>
+const cranes=[
+  {n:"Автокран 25 т",q:25,boom:40,r:28,h:40,p:"28 000",img:"crane-lift.jpg"},
+  {n:"Автокран 50 т",q:50,boom:56,r:40,h:56,p:"42 000",img:"crane-box.jpg"},
+  {n:"Автокран 100 т",q:100,boom:78,r:52,h:78,p:"78 000",img:"crane-building.jpg"},
+  {n:"Кран 220 т",q:220,boom:102,r:70,h:100,p:"165 000",img:"crane-red.jpg"}
+];
+const lifts=[
+  {n:"Ножничный 12 м",h:12,r:0,q:0.32,p:"9 500"},
+  {n:"Коленчатый 20 м",h:20,r:12,q:0.23,p:"16 000"},
+  {n:"Паук 26 м",h:26,r:13,q:0.2,p:"21 000"},
+  {n:"Автовышка 45 м",h:45,r:24,q:0.3,p:"34 000"}
+];
+const cap=(c,R)=>Math.min(c.q,c.q*2.4/Math.max(R,2.4));
+const $=id=>document.getElementById(id);
+let mode='load';
+
+let S=4,GX=96;const GY=420;
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function drawTruck(){
+  const g=$('truck');g.innerHTML='';
+  el('rect',{x:30,y:392,width:118,height:20,fill:'#0e2a47'},g);
+  el('rect',{x:120,y:372,width:34,height:22,fill:'#0e2a47'},g);
+  el('rect',{x:126,y:377,width:20,height:10,fill:'#a9c7db'},g);
+  [48,72,132].forEach(x=>el('circle',{cx:x,cy:414,r:7,fill:'#eef0ec',stroke:'#0e2a47','stroke-width':4},g));
+  el('rect',{x:74,y:380,width:40,height:14,fill:'#e03a2f'},g);
+  el('line',{x1:20,y1:418,x2:30,y2:400,stroke:'#0e2a47','stroke-width':4},g);
+  el('line',{x1:160,y1:418,x2:150,y2:400,stroke:'#0e2a47','stroke-width':4},g);
+}
+drawTruck();
+
+let cur={R:18,H:24},anim;
+function render(R,H,m,label){
+  S=Math.max(3,Math.min(13,360/(H+16),590/(R+27)));GX=24+19*S;
+  const k=S/4;$('truck').setAttribute('transform',`translate(${GX} ${GY}) scale(${k}) translate(-96 -420)`);
+  const PY=GY-34*k;
+  const px=GX+R*S, ty=GY-(H+(mode==='load'?6:0))*S;
+  const tipY=Math.max(14,ty), ly=GY-H*S;
+  $('boom').setAttribute('x1',GX);$('boom').setAttribute('y1',PY);$('boom').setAttribute('stroke-width',Math.max(5,9*k/1.6));
+  $('boom').setAttribute('x2',px);$('boom').setAttribute('y2',tipY);
+  $('boomIn').setAttribute('x1',GX);$('boomIn').setAttribute('y1',PY);
+  $('boomIn').setAttribute('x2',GX+(px-GX)*.55);$('boomIn').setAttribute('y2',PY+(tipY-PY)*.55);
+  const r=$('rope');
+  const bw=mode==='load'?Math.max(22,Math.min(60,14+m*2.2)):30,bh=mode==='load'?Math.max(16,Math.min(40,10+m*1.3)):22;
+  if(mode==='load'){r.setAttribute('x1',px);r.setAttribute('y1',tipY);r.setAttribute('x2',px);r.setAttribute('y2',ly-bh);r.style.display=''}
+  else r.style.display='none';
+  const b=$('loadBox');b.setAttribute('x',px-bw/2);b.setAttribute('y',ly-bh);b.setAttribute('width',bw);b.setAttribute('height',bh);
+  b.setAttribute('fill',mode==='load'?'#0e2a47':'#e03a2f');
+  const t=$('loadT');t.setAttribute('x',px);t.setAttribute('y',ly-bh/2+5);t.textContent=label;
+  const dR=$('dimR');dR.innerHTML='';
+  el('line',{x1:GX,y1:444,x2:px,y2:444,'stroke-width':2},dR);
+  el('line',{x1:GX,y1:436,x2:GX,y2:452,'stroke-width':2},dR);
+  el('line',{x1:px,y1:436,x2:px,y2:452,'stroke-width':2},dR);
+  el('line',{x1:px,y1:GY,x2:px,y2:ly,'stroke-width':1,'stroke-dasharray':'4 4'},dR);
+  const tr=el('text',{x:(GX+px)/2,y:438,'text-anchor':'middle',stroke:'none'},dR);tr.textContent=Math.round(R)+' м';
+  const dH=$('dimH');dH.innerHTML='';
+  const hx=Math.min(px+bw/2+28,620);
+  el('line',{x1:hx,y1:GY,x2:hx,y2:ly,'stroke-width':2},dH);
+  el('line',{x1:hx-8,y1:ly,x2:hx+8,y2:ly,'stroke-width':2},dH);
+  const th=el('text',{x:hx-8,y:Math.max(30,(GY+ly)/2),'text-anchor':'end',stroke:'none',transform:`rotate(-90 ${hx-8} ${Math.max(30,(GY+ly)/2)})`},dH);th.textContent=Math.round(H)+' м';
+}
+function tween(R,H,m,label){
+  cancelAnimationFrame(anim);
+  const from={...cur},t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
+  const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-k,3);
+    cur={R:from.R+(R-from.R)*e,H:from.H+(H-from.H)*e};render(cur.R,cur.H,m,label);if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+const fmtN=n=>n.toLocaleString('ru-RU');
+function update(){
+  const m=+$('mass').value,R=+$('rad').value,H=+$('hgt').value;
+  $('oMass').innerHTML=fmtN(m)+'<small>т</small>';$('oRad').innerHTML=R+'<small>м</small>';$('oHgt').innerHTML=H+'<small>м</small>';
+  let pick,meta;
+  if(mode==='load'){
+    pick=cranes.find(c=>R<=c.r&&H<=c.h&&Math.hypot(R,H+4)<=c.boom+6&&cap(c,R)>=m);
+    if(pick){const c=cap(pick,R),res=Math.round((c/m-1)*100);
+      meta=`<span>На вылете ${R} м держит <b>${fmtN(+c.toFixed(1))} т</b></span><span>Запас <b>${res}%</b></span><span><b>${pick.p} ₽</b> / смена</span>`}
+    tween(R,H,m,m+' т');
+  }else{
+    pick=lifts.find(l=>H<=l.h&&R<=Math.max(l.r,1));
+    if(pick)meta=`<span>Рабочая высота <b>${pick.h} м</b></span><span>Корзина <b>${pick.q*1000} кг</b></span><span><b>${pick.p} ₽</b> / смена</span>`;
+    tween(R,H,0,'');
+  }
+  if(pick){$('pName').textContent=pick.n;$('pMeta').innerHTML=meta;$('pCta').style.display=''}
+  else{$('pName').textContent='Нужен индивидуальный расчёт';$('pMeta').innerHTML='<span class="pick__warn">За пределами характеристик парка. Привлечём кран партнёров или предложим две машины в тандеме.</span>';$('pCta').style.display=''}
+  $('msg').value=mode==='load'?`Груз ${fmtN(m)} т, вылет ${R} м, высота ${H} м`:`Работа на высоте ${H} м, вылет ${R} м`;
+}
+function setMode(md){
+  mode=md;document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===md));
+  $('fMass').style.display=md==='load'?'':'none';
+  if(md==='people'){$('rad').max=24;$('hgt').max=45;if(+$('rad').value>24)$('rad').value=8;if(+$('hgt').value>45)$('hgt').value=18}
+  else{$('rad').max=60;$('hgt').max=90}
+  update();
+}
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+['mass','rad','hgt'].forEach(id=>$(id).addEventListener('input',update));
+render(18,24,4,'4 т');update();
+
+const list=$('fleetList'),MAXH=100;
+let html=`<div class="fleet__scale"><span>Машина</span><span class="fleet__ticks">${[0,20,40,60,80,100].map(v=>`<span style="left:${v}%">${v} м</span>`).join('')}</span><span>Грузоподъёмность</span><span style="text-align:right">Смена</span></div>`;
+html+=`<div class="fleet__group">Подъёмники для людей</div>`;
+lifts.forEach((l,i)=>html+=`<button class="row" data-k="l${i}"><span class="row__name">${l.n}<small>вылет ${l.r} м</small></span><span class="row__bar"><i style="--w:${l.h/MAXH*100}%" data-h="${l.h} м"></i></span><span class="row__cap">${l.q*1000} кг в корзине</span><span class="row__price">${l.p} ₽<small>8 часов</small></span></button>`);
+html+=`<div class="fleet__group">Автокраны</div>`;
+cranes.forEach((c,i)=>html+=`<button class="row" data-k="c${i}"><span class="row__name">${c.n}<small>стрела с гуськом ${c.boom} м</small></span><span class="row__bar"><i style="--w:${c.h/MAXH*100}%" data-h="${c.h} м"></i></span><span class="row__cap">до ${c.q} т</span><span class="row__price">${c.p} ₽<small>8 часов</small></span></button>`);
+list.innerHTML=html;
+list.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const k=r.dataset.k,i=+k.slice(1);
+  if(k[0]==='l'){setMode('people');$('hgt').value=Math.min(lifts[i].h-2,45);$('rad').value=Math.max(1,Math.min(lifts[i].r,8))}
+  else{setMode('load');const c=cranes[i];$('rad').value=Math.round(c.r*.5);$('hgt').value=Math.round(c.h*.6);$('mass').value=Math.max(.5,Math.floor(cap(c,c.r*.5)*.8*2)/2)}
+  update();$('rig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}f.classList.add('sent');
+  window.leadDemo&&leadDemo(mode==='load'?'подъём груза':'работа на высоте',[['Имя',el.name.value.trim()||'не указано'],['Телефон',el.tel.value],['Задача',el.msg.value],['Подобрано',$('pName').textContent]])});
+</script>
+</body>
+</html>

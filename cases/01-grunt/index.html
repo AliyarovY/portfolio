@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пласт — аренда экскаваторов с машинистом</title>
+<meta name="description" content="Экскаваторы, погрузчики и самосвалы с машинистом. Подача на объект за 3 часа по Москве и области.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:ital,wght@0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --loam:#2a1e16;
+  --clay:#7d4129;
+  --sand:#d9b46a;
+  --gravel:#a19c90;
+  --rock:#25292e;
+  --paint:#ff3d8b;
+  --bone:#f2eadc;
+  --ink:#24180f;
+  --rail:64px;
+  --display:"Sofia Sans Extra Condensed",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--bone);background:var(--rock);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px 0 calc(var(--rail) + 40px)}
+
+.gauge{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:50;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(242,234,220,.55) 0 1px,transparent 1px 12px) right 0 top 0/14px 100% no-repeat,
+  repeating-linear-gradient(to bottom,rgba(242,234,220,.8) 0 2px,transparent 2px 60px) right 0 top 0/26px 100% no-repeat;
+  mix-blend-mode:difference}
+.gauge__mark{position:absolute;left:0;right:0;top:0;height:0;transform:translateY(var(--y,110px))}
+.gauge__mark::before{content:"";position:absolute;right:0;top:-1px;width:100%;height:3px;background:var(--paint)}
+.gauge__val{position:absolute;left:6px;top:8px;font-family:var(--display);font-weight:900;font-size:22px;line-height:1;color:var(--paint);font-variant-numeric:tabular-nums}
+.gauge__layer{position:absolute;left:6px;top:32px;font-size:11px;font-weight:600;color:var(--paint);letter-spacing:.02em}
+
+.nav{position:absolute;top:0;left:0;right:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:var(--display);font-weight:900;font-size:38px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:26px;height:26px;background:
+  linear-gradient(var(--sand) 0 25%,var(--clay) 25% 50%,var(--gravel) 50% 75%,var(--rock) 75%);border:2px solid var(--bone)}
+.nav ul{display:flex;gap:28px;list-style:none;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--paint);text-underline-offset:5px}
+.tel{font-family:var(--display);font-weight:800;font-size:26px;text-decoration:none}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#3b3026}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,9,.55) 0%,rgba(20,14,9,0) 30%,rgba(20,14,9,.15) 55%,rgba(20,14,9,.85) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:150px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(84px,15vw,230px);line-height:.8;letter-spacing:-.01em;text-transform:none;max-width:9ch}
+.hero__row{display:flex;gap:48px;align-items:flex-end;justify-content:space-between;margin-top:34px;flex-wrap:wrap}
+.hero p{max-width:42ch;font-size:19px;color:#efe5d3}
+.benchmark{position:absolute;z-index:2;right:40px;top:38%;display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:22px;color:var(--paint)}
+.benchmark svg{width:44px;height:44px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 30px;font:600 16px var(--body);border:0;cursor:pointer;text-decoration:none;border-radius:2px;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn--paint{background:var(--paint);color:#1c0b12}
+.btn--ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 2px var(--bone)}
+
+.layer{position:relative;padding:110px 0 140px}
+.edge{position:absolute;left:0;top:-58px;width:100%;height:60px;display:block}
+.layer__tag{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;font-weight:600;font-size:15px}
+.layer__tag b{font-family:var(--display);font-weight:900;font-size:28px;color:var(--paint);font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(56px,8vw,120px);line-height:.85;letter-spacing:-.005em;max-width:14ch}
+.lead{max-width:56ch;margin-top:22px;font-size:18px}
+
+.l-loam{background:var(--loam)}
+.l-loam .edge{color:var(--loam)}
+.bores{margin-top:64px;display:grid;grid-template-columns:56px repeat(6,minmax(150px,1fr));gap:0 14px;overflow-x:auto;padding-bottom:12px;scrollbar-color:var(--paint) transparent}
+.ruler{grid-row:2;grid-column:1;position:relative}
+.ruler__scale{position:absolute;left:0;right:0;top:var(--top);height:var(--h);border-right:2px solid rgba(242,234,220,.5)}
+.ruler__scale span{position:absolute;right:8px;transform:translateY(-50%);font-family:var(--display);font-weight:800;font-size:17px;color:rgba(242,234,220,.7);font-variant-numeric:tabular-nums}
+.bore{display:contents}
+.bore__card{grid-row:1;display:flex;flex-direction:column;gap:10px;padding-bottom:22px;border-bottom:3px solid var(--bone)}
+.bore__card img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.9)}
+.bore__name{font-family:var(--display);font-weight:800;font-size:26px;line-height:.95}
+.bore__spec{font-size:14px;color:#cbbda8;line-height:1.45}
+.bore__price{font-family:var(--display);font-weight:900;font-size:30px;color:var(--bone)}
+.bore__price small{font-family:var(--body);font-weight:500;font-size:13px;color:#cbbda8}
+.bore__shaft{grid-row:2;position:relative;height:var(--shaft);}
+.bore__shaft::before{content:"";position:absolute;left:50%;top:0;width:34px;transform:translateX(-50%);height:var(--d);
+  background:linear-gradient(var(--sand) 0 4%,#b77a4f 4% 17%,#c8a259 17% 33%,var(--gravel) 33% 50%,#5d5f61 50%) 0 0/100% var(--shaft) no-repeat;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.bore__shaft::after{content:attr(data-depth);position:absolute;left:calc(50% + 26px);top:var(--d);transform:translateY(-100%);font-family:var(--display);font-weight:900;font-size:24px;color:var(--paint);white-space:nowrap}
+
+.l-clay{background:var(--clay)}
+.l-clay .edge{color:var(--clay)}
+.calc{margin-top:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:start}
+.pit{position:relative;aspect-ratio:16/10;background:linear-gradient(#8bb0c4,#c9d8de 70%);overflow:hidden;border:3px solid var(--bone)}
+.pit__ground{position:absolute;left:0;right:0;bottom:0;height:62%;background:
+  linear-gradient(var(--loam) 0 10%,#8a5236 10% 40%,var(--sand) 40% 72%,var(--gravel) 72%)}
+.pit__hole{position:absolute;top:38%;left:50%;transform:translateX(-50%);background:#1c140e;transition:width .25s,height .25s;
+  clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+.pit__dims{position:absolute;top:calc(38% - 34px);left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:900;font-size:26px;color:var(--rock);white-space:nowrap}
+.pit__depth{position:absolute;font-family:var(--display);font-weight:900;font-size:24px;color:var(--paint);white-space:nowrap}
+.fields{display:grid;gap:26px}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:8px}
+.field output{font-family:var(--display);font-weight:900;font-size:28px;line-height:1}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:30px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:rgba(242,234,220,.45)}
+input[type=range]::-moz-range-track{height:4px;background:rgba(242,234,220,.45)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;margin-top:-13px;background:var(--paint);border:0;border-radius:1px}
+input[type=range]::-moz-range-thumb{width:22px;height:30px;background:var(--paint);border:0;border-radius:1px}
+.result{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid rgba(242,234,220,.4)}
+.result div{padding:18px 0;border-bottom:2px solid rgba(242,234,220,.4)}
+.result div:nth-child(odd){padding-right:20px;border-right:2px solid rgba(242,234,220,.4)}
+.result div:nth-child(even){padding-left:20px}
+.result b{display:block;font-family:var(--display);font-weight:900;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.result span{font-size:14px;color:#f0d9c6}
+.result .total b{color:var(--paint)}
+.calc__note{margin-top:18px;font-size:14px;color:#efd5c1;max-width:52ch}
+
+.l-sand{background:var(--sand);color:var(--ink);
+  background-image:radial-gradient(rgba(90,60,20,.18) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.4px);
+  background-size:9px 9px,13px 13px;background-position:0 0,4px 6px}
+.l-sand .edge{color:var(--sand)}
+.l-sand .layer__tag b{color:#c4145f}
+.terms{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 70px}
+.term{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:28px 0;border-top:2px solid var(--ink)}
+.term b{font-family:var(--display);font-weight:900;font-size:64px;line-height:.8}
+.term h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.term p{font-size:16px;color:#3d2a1b}
+
+.l-gravel{background-color:var(--gravel);color:var(--ink);
+  background-image:radial-gradient(ellipse 7px 5px at 20% 30%,#7f7a70 60%,transparent 62%),radial-gradient(ellipse 5px 4px at 70% 60%,#bdb7ab 60%,transparent 62%),radial-gradient(ellipse 9px 6px at 45% 80%,#8b867b 60%,transparent 62%);
+  background-size:57px 43px,39px 51px,71px 63px}
+.l-gravel .edge{color:var(--gravel)}
+.l-gravel .layer__tag b{color:#c4145f}
+.sites{margin-top:56px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.site{position:relative;background:var(--rock);color:var(--bone)}
+.site img{width:100%;height:100%;object-fit:cover}
+.site figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(20,15,10,.9));font-size:14px}
+.site figcaption b{display:block;font-family:var(--display);font-weight:800;font-size:26px;line-height:1}
+.s1{grid-column:1/8;grid-row:span 2;aspect-ratio:7/6}
+.s2{grid-column:8/13;aspect-ratio:5/3.1}
+.s3{grid-column:8/13;aspect-ratio:5/3.1}
+.s4{grid-column:1/5;aspect-ratio:4/5}
+.s5{grid-column:5/13;aspect-ratio:8/5}
+
+.l-rock{background:var(--rock);padding-bottom:60px}
+.l-rock .edge{color:var(--rock)}
+.order{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.order__side p{max-width:40ch;color:#c9c6bf}
+.order__tel{display:block;margin-top:30px;font-family:var(--display);font-weight:900;font-size:clamp(46px,6vw,80px);line-height:1;text-decoration:none;color:var(--paint)}
+form{display:grid;gap:18px}
+.in{display:grid;gap:6px;font-weight:500;font-size:14px;color:#c9c6bf}
+.in input,.in select{height:56px;padding:0 16px;font:500 17px var(--body);color:var(--bone);background:transparent;border:0;border-bottom:2px solid rgba(242,234,220,.5);border-radius:0}
+.in select option{color:#111}
+.in input:focus,.in select:focus{outline:none;border-bottom-color:var(--paint)}
+.form-ok{display:none;font-family:var(--display);font-weight:800;font-size:30px;color:var(--paint)}
+form.sent .form-ok{display:block}
+form.sent .hide-on-sent{display:none}
+footer{margin-top:110px;padding-top:26px;border-top:1px solid rgba(242,234,220,.2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:#9d9a94}
+
+@media (max-width:960px){
+  :root{--rail:0px}
+  .gauge{display:none}
+  .wrap{padding:0 20px}
+  .nav ul{display:none}
+  .benchmark{display:none}
+  .calc,.order,.terms{grid-template-columns:1fr;gap:40px}
+  .bores{grid-template-columns:44px repeat(6,170px)}
+  .sites{grid-template-columns:1fr}
+  .sites .site{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .term{grid-template-columns:110px 1fr}
+  .term b{font-size:48px}
+  .hero .wrap{padding-bottom:110px}
+  .hero::after{background:linear-gradient(180deg,rgba(20,14,9,.7) 0%,rgba(20,14,9,.35) 32%,rgba(20,14,9,.55) 52%,rgba(20,14,9,.92) 78%)}
+  .hero p{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+}
+@media (max-width:520px){
+  .hero h1{font-size:68px;line-height:.86}
+  .tel{font-size:20px}
+  .result b{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<div class="gauge" aria-hidden="true">
+  <div class="gauge__mark" id="mark"><span class="gauge__val" id="depth">0,0 м</span><span class="gauge__layer" id="layerName">поверхность</span></div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Пласт</a>
+    <ul>
+      <li><a href="#park">Парк</a></li>
+      <li><a href="#calc">Расчёт</a></li>
+      <li><a href="#terms">Условия</a></li>
+      <li><a href="#sites">Объекты</a></li>
+    </ul>
+    <a class="tel" href="tel:+74950000000">+7 495 000-00-00</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" data-layer="поверхность">
+  <img class="hero__img" src="img/mud.jpg" alt="Гусеничный экскаватор разрабатывает котлован">
+  <div class="benchmark" aria-hidden="true">
+    <svg viewBox="0 0 44 44"><path d="M22 2v40M2 22h40" stroke="#ff3d8b" stroke-width="4"/><circle cx="22" cy="22" r="9" fill="none" stroke="#ff3d8b" stroke-width="4"/></svg>
+    ±0,00
+  </div>
+  <div class="wrap">
+    <h1>Котлован к пятнице</h1>
+    <div class="hero__row">
+      <p>Экскаваторы, погрузчики и самосвалы с машинистом. Подаём технику на объект за 3 часа по Москве и области, работаем сменами от 8 часов.</p>
+      <div class="btns">
+        <a class="btn btn--paint" href="#calc">Посчитать объём</a>
+        <a class="btn btn--ghost" href="#park">Смотреть парк</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-loam" id="park" data-layer="почва">
+  <svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34 L90 22 L170 30 L260 12 L380 26 L470 18 L560 34 L690 20 L800 28 L920 8 L1030 24 L1150 16 L1260 30 L1360 14 L1440 22 V60 H0Z"/></svg>
+  <div class="wrap">
+    <div class="layer__tag"><b>−0,5 м</b> почвенный слой</div>
+    <h2>Парк под любую глубину</h2>
+    <p class="lead">Под каждой машиной — её максимальная глубина копания. Цена за час работы с машинистом и топливом, смена от 8 часов.</p>
+
+    <div class="bores" id="bores" style="--shaft:340px">
+      <div class="ruler" id="ruler"></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-clay" id="calc" data-layer="суглинок">
+  <svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 18 L120 30 L240 14 L330 28 L470 10 L590 26 L700 20 L830 34 L960 16 L1080 28 L1200 12 L1320 26 L1440 16 V60 H0Z"/></svg>
+  <div class="wrap">
+    <div class="layer__tag"><b>−2,0 м</b> суглинок</div>
+    <h2>Сколько это смен</h2>
+    <p class="lead">Задайте размеры котлована — посчитаем объём грунта с учётом разрыхления, смены экскаватора и рейсы самосвалов.</p>
+
+    <div class="calc">
+      <div>
+        <div class="pit" aria-hidden="true">
+          <div class="pit__ground"></div>
+          <div class="pit__hole" id="hole"></div>
+          <div class="pit__dims" id="dims"></div>
+          <div class="pit__depth" id="pdepth"></div>
+        </div>
+        <p class="calc__note">Расчёт ориентировочный: экскаватор 21 т, 450 м³ за смену в плотном теле, самосвал 20 м³. Точную смету даст прораб после выезда — бесплатно.</p>
+      </div>
+      <div>
+        <div class="fields">
+          <div class="field"><label for="L">Длина <output id="oL"></output></label><input type="range" id="L" min="4" max="60" value="18"></div>
+          <div class="field"><label for="W">Ширина <output id="oW"></output></label><input type="range" id="W" min="3" max="40" value="12"></div>
+          <div class="field"><label for="D">Глубина <output id="oD"></output></label><input type="range" id="D" min="1" max="7" step=".5" value="3"></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div><b id="rV"></b><span>м³ грунта в отвал</span></div>
+          <div><b id="rS"></b><span>смен экскаватора</span></div>
+          <div><b id="rT"></b><span>рейсов самосвала</span></div>
+          <div class="total"><b id="rC"></b><span>ориентир, ₽</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-sand" id="terms" data-layer="песок">
+  <svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30 C160 10 300 40 470 22 S760 6 930 26 S1240 40 1440 18 V60 H0Z"/></svg>
+  <div class="wrap">
+    <div class="layer__tag"><b>−4,0 м</b> песок</div>
+    <h2>Условия без мелкого шрифта</h2>
+    <div class="terms">
+      <div class="term"><b>3 ч</b><div><h3>Подача на объект</h3><p>По Москве и ближней области. Трал для тяжёлых машин — свой, без субподряда.</p></div></div>
+      <div class="term"><b>8 ч</b><div><h3>Минимальная смена</h3><p>Час переработки — по тарифу, без коэффициентов за вечер и выходные.</p></div></div>
+      <div class="term"><b>0 ₽</b><div><h3>Подача внутри МКАД</h3><p>При заказе от двух смен. За МКАД — 120 ₽ за километр в одну сторону.</p></div></div>
+      <div class="term"><b>15 лет</b><div><h3>Опыт машинистов</h3><p>Средний стаж — 15 лет. Работают у коммуникаций и рядом с фундаментами соседей.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-gravel" id="sites" data-layer="гравий">
+  <svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 26 L60 20 L90 28 L150 16 L210 24 L260 14 L340 26 L400 18 L470 30 L540 14 L610 24 L690 12 L760 26 L840 18 L900 28 L980 10 L1060 24 L1130 16 L1210 28 L1290 14 L1370 24 L1440 18 V60 H0Z"/></svg>
+  <div class="wrap">
+    <div class="layer__tag"><b>−6,0 м</b> гравий</div>
+    <h2>Что уже выкопали</h2>
+    <div class="sites">
+      <figure class="site s1"><img src="img/redquarry.jpg" alt="Экскаватор в карьере" loading="lazy"><figcaption><b>Карьер в Ступино</b>38 000 м³ вскрыши, 4 месяца</figcaption></figure>
+      <figure class="site s2"><img src="img/quarry.jpg" alt="Погрузка самосвала в карьере" loading="lazy"><figcaption><b>Щебёночный карьер</b>Экскаватор 35 т и 6 самосвалов</figcaption></figure>
+      <figure class="site s3"><img src="img/truck.jpg" alt="Погрузка грунта в самосвал" loading="lazy"><figcaption><b>ЖК в Химках</b>Вывоз 9 200 м³ за 3 недели</figcaption></figure>
+      <figure class="site s4"><img src="img/trench.jpg" alt="Траншея под коммуникации" loading="lazy"><figcaption><b>Траншея под ливнёвку</b>640 метров, глубина 3,2 м</figcaption></figure>
+      <figure class="site s5"><img src="img/demolition.jpg" alt="Демонтаж бетонного основания" loading="lazy"><figcaption><b>Демонтаж склада</b>Гидромолот, 2 200 м³ боя бетона</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-rock" id="order" data-layer="скала">
+  <svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40 L140 22 L200 34 L330 8 L420 30 L560 18 L620 36 L760 12 L880 32 L990 14 L1100 34 L1230 10 L1330 30 L1440 20 V60 H0Z"/></svg>
+  <div class="wrap">
+    <div class="layer__tag"><b>−8,0 м</b> скальное основание</div>
+    <h2>Заявка на технику</h2>
+    <div class="order">
+      <div class="order__side">
+        <p>Перезвоним за 15 минут, уточним грунт и подъезд к участку. Если нужно — прораб приедет и посмотрит бесплатно.</p>
+        <a class="order__tel" href="tel:+74950000000">+7 495 000-00-00</a>
+      </div>
+      <form id="form" novalidate>
+        <label class="in hide-on-sent">Как к вам обращаться<input name="name" autocomplete="name" required></label>
+        <label class="in hide-on-sent">Телефон<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7"></label>
+        <label class="in hide-on-sent">Что копаем
+          <select name="task"><option>Котлован</option><option>Траншея</option><option>Планировка участка</option><option>Демонтаж</option><option>Вывоз грунта</option></select>
+        </label>
+        <label class="in hide-on-sent">Когда начать<input name="date" type="date"></label>
+        <button class="btn btn--paint hide-on-sent" type="submit">Отправить заявку</button>
+        <p class="form-ok" role="status">Заявка отправлена. Перезвоним за 15 минут.</p>
+      </form>
+    </div>
+    <footer>
+      <span>© 2026 Пласт. Аренда землеройной техники</span>
+      <span>Москва, Каширское шоссе, 61, стоянка 4</span>
+      <span>Ежедневно 6:00–22:00</span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+const fleet=[
+  {n:"Мини-экскаватор 3 т",img:"bucket.jpg",d:3.0,spec:"Ковш 0,08 м³<br>Проходит в ворота 1,6 м",p:"2 100"},
+  {n:"Экскаватор-погрузчик 8 т",img:"backhoe.jpg",d:5.9,spec:"Ковш 0,3 / 1,1 м³<br>Копает и планирует",p:"1 900"},
+  {n:"Колёсный экскаватор 16 т",img:"hero.jpg",d:5.5,spec:"Ковш 0,7 м³<br>Своим ходом по городу",p:"2 600"},
+  {n:"Гусеничный 21 т",img:"mud.jpg",d:6.7,spec:"Ковш 1,2 м³<br>Основная машина на котлованы",p:"3 200"},
+  {n:"Гусеничный 35 т",img:"redquarry.jpg",d:7.6,spec:"Ковш 2,0 м³<br>Карьеры и скальный грунт",p:"4 500"},
+  {n:"Длиннорукий 25 т",img:"quarry.jpg",d:12.0,spec:"Стрела 18 м<br>Чистка прудов, глубокие выемки",p:"5 900"}
+];
+const MAXD=12,SH=340;
+const bores=document.getElementById('bores'),ruler=document.getElementById('ruler');
+fleet.forEach((f,i)=>{
+  const el=document.createElement('div');el.className='bore';
+  el.innerHTML=`<article class="bore__card" style="grid-column:${i+2}"><img src="img/${f.img}" alt="${f.n}" loading="lazy"><div class="bore__name">${f.n}</div><div class="bore__spec">${f.spec}</div><div class="bore__price">${f.p} ₽<small> / час</small></div></article><div class="bore__shaft" style="grid-column:${i+2};--d:${(f.d/MAXD*SH).toFixed(0)}px" data-depth="${f.d.toLocaleString('ru-RU',{minimumFractionDigits:1})} м"></div>`;
+  bores.appendChild(el);
+});
+const scale=document.createElement('div');scale.className='ruler__scale';
+ruler.style.gridRow='2';
+scale.style.cssText=`--top:0px;--h:${SH}px`;
+for(let m=0;m<=MAXD;m+=2){const s=document.createElement('span');s.style.top=(m/MAXD*SH)+'px';s.textContent=m;scale.appendChild(s)}
+ruler.appendChild(scale);
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+function calc(){
+  const L=+$('L').value,W=+$('W').value,D=+$('D').value;
+  $('oL').textContent=L+' м';$('oW').textContent=W+' м';$('oD').textContent=D.toLocaleString('ru-RU')+' м';
+  const vin=L*W*D,vout=vin*1.25,shifts=Math.max(1,Math.ceil(vin/450)),trips=Math.ceil(vout/20);
+  $('rV').textContent=fmt(vout);$('rS').textContent=shifts;$('rT').textContent=fmt(trips);
+  $('rC').textContent=fmt(shifts*8*3200+trips*4200);
+  const hw=Math.min(90,18+L/60*72),hh=Math.min(58,6+D/7*52);
+  $('hole').style.width=hw+'%';$('hole').style.height=hh+'%';
+  $('dims').textContent=L+' × '+W+' м';
+  const p=$('pdepth');p.textContent='−'+D.toLocaleString('ru-RU')+' м';p.style.left=(50+hw/2+1)+'%';p.style.top=`calc(38% + ${hh}% - 26px)`;
+}
+['L','W','D'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+const mark=$('mark'),depth=$('depth'),lname=$('layerName');
+const layers=[...document.querySelectorAll('[data-layer]')];
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const t=max>0?scrollY/max:0;
+  mark.style.setProperty('--y',(110+t*(innerHeight-190))+'px');
+  depth.textContent=(t===0?'0,0':'−'+(t*8).toFixed(1).replace('.',','))+' м';
+  let cur=layers[0];for(const l of layers){if(l.getBoundingClientRect().top<innerHeight*.5)cur=l}
+  lname.textContent=cur.dataset.layer;
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;
+  if(!el.name.value.trim()){el.name.focus();return}
+  if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}
+  f.classList.add('sent');
+  window.leadDemo&&leadDemo(el.task.value,[['Имя',el.name.value.trim()],['Телефон',el.tel.value],['Старт',el.date.value?new Date(el.date.value).toLocaleDateString('ru-RU'):'не указан'],['Расчёт',`${$('L').value}×${$('W').value}×${$('D').value} м, ${$('rV').textContent} м³`],['Ориентир',`${$('rS').textContent} смен, ${$('rC').textContent} ₽`]])});
+</script>
+</body>
+</html>

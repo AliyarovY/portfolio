@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Подача — сайты, которые продают, пока вы заняты делом</title>
+<meta name="description" content="Сайты под ключ с калькулятором под ваш продукт и заявками в Telegram и MAX за 3 секунды. Запуск за 14 дней. Десять живых кейсов внутри.">
+<meta property="og:title" content="Подача — сайты, которые продают, пока вы заняты делом">
+<meta property="og:description" content="Калькулятор под ваш продукт, заявки в Telegram и MAX за 3 секунды, КП в один клик. Запуск за 14 дней.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#f5f6f3">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f6f3;
+  --card:#ffffff;
+  --line:#dcded7;
+  --ink:#262a31;
+  --mute:#5f6670;
+  --beacon:#ff5a1f;
+  --beacon-ink:#ffffff;
+  --phone:#c3c7bf;
+  --font:"Geologica",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{font-family:var(--font);font-size:17px;line-height:1.55;font-weight:400;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--beacon);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.mark{display:inline-flex;gap:3px;align-items:flex-end}
+.mark i{width:8px;height:20px;border-radius:2px;background:#b8bdb4}
+.mark i:nth-child(2){background:#8c9289}
+.mark i:last-child{background:var(--beacon)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:12px;font:600 16px var(--font);text-decoration:none;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn--beacon{background:var(--beacon);color:var(--beacon-ink);box-shadow:0 10px 24px -12px rgba(255,90,31,.9)}
+.btn--beacon:hover{background:#ee4a10}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn--line:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:20px;height:20px;flex:none}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(245,246,243,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:-.04em}
+.top nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px;border-radius:10px}
+
+.hero{padding:clamp(34px,5vw,64px) 0 clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
+.hero h1{font-weight:800;font-size:clamp(40px,5.6vw,88px);line-height:.95;letter-spacing:-.05em;max-width:22ch;text-wrap:balance}
+.hero__row{margin-top:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:end}
+.hero__lead{max-width:50ch;font-size:clamp(17px,1.5vw,20px);color:var(--mute)}
+.hero__lead b{color:var(--ink);font-weight:600}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.board{margin-top:clamp(30px,3.6vw,48px);background:var(--ink);color:var(--paper);border-radius:22px;padding:clamp(16px,2.4vw,30px);box-shadow:0 40px 80px -40px rgba(38,42,49,.6)}
+.board{--free:#323740;--ph-a:#4a505a;--ph-b:#3a3f48;--bl:rgba(245,246,243,.12)}
+.board__head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--bl)}
+.board__title{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.board__title span{display:block;font-weight:400;font-size:14px;color:#9aa0a8;letter-spacing:0}
+.util{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px)}
+.util div{font-size:13px;color:#9aa0a8;line-height:1.2}
+.util b{display:block;font-weight:800;font-size:clamp(34px,4vw,54px);letter-spacing:-.05em;line-height:1;color:var(--paper);font-variant-numeric:tabular-nums}
+.util .after b{color:var(--beacon)}
+.util .arrow{width:40px;height:2px;background:#5d636c;margin-bottom:18px;position:relative}
+.util .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #5d636c;border-right:0}
+.grid14{display:grid;grid-template-columns:minmax(150px,210px) repeat(14,minmax(0,1fr)) 64px;gap:5px;align-items:center}
+.days{padding:12px 0 8px}
+.days span{font-size:12px;color:#7d848e;text-align:center;font-variant-numeric:tabular-nums}
+.days span.we{color:var(--beacon)}
+.brow{padding:5px 0;text-decoration:none;border-radius:10px;transition:background .15s}
+.brow:hover{background:rgba(245,246,243,.06)}
+.brow__m{font-weight:600;font-size:15px;line-height:1.2;padding-left:6px}
+.brow__m small{display:block;font-weight:400;font-size:12.5px;color:#9aa0a8}
+.cell{height:34px;border-radius:6px;background:var(--free,#eef0eb);position:relative;overflow:hidden}
+.cell.ph{background:repeating-linear-gradient(-45deg,var(--ph-a,#c9cdc5) 0 4px,var(--ph-b,#dfe2db) 4px 8px)}
+.board .cell.st::after{box-shadow:0 0 18px -2px var(--c)}
+.cell.st::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.board.go .cell.st::after{transform:scaleX(1)}
+.brow__p{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;padding-right:6px}
+.bgrp{padding:14px 6px 4px;font-size:13px;font-weight:600;color:#9aa0a8}
+.bgrp:first-child{padding-top:4px}
+.board__foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--bl);font-size:14px;color:#9aa0a8}
+.legend{display:flex;gap:20px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:14px;border-radius:4px;display:inline-block}
+.legend .l-ph{background:repeating-linear-gradient(-45deg,#4a505a 0 4px,#3a3f48 4px 8px)}
+.legend .l-st{background:linear-gradient(90deg,#ff3d8b 0 20%,#e03a2f 20% 40%,#f0a20a 40% 60%,#0078bf 60% 80%,#2340c8 80%)}
+.legend .l-fr{background:#323740;box-shadow:inset 0 0 0 1px #4a505a}
+
+section{padding:clamp(70px,9vw,130px) 0;border-bottom:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(34px,4.8vw,70px);line-height:.98;letter-spacing:-.045em;max-width:17ch}
+.sub{margin-top:18px;max-width:56ch;font-size:clamp(16px,1.3vw,19px);color:var(--mute)}
+
+.leaks{margin-top:clamp(36px,5vw,64px);border-top:2px solid var(--ink)}
+.leak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 60px;padding:26px 0;border-bottom:1px solid var(--line)}
+.leaks__h{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mute)}
+.leaks__h span:last-child{color:var(--beacon)}
+.leak h3{font-weight:700;font-size:clamp(19px,1.7vw,24px);line-height:1.2;letter-spacing:-.025em}
+.leak p{margin-top:6px;color:var(--mute);font-size:16px}
+.leak__fix{position:relative;padding-left:26px}
+.leak__fix::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:3px;background:var(--beacon)}
+.leak__fix b{display:block;font-weight:700;font-size:clamp(17px,1.4vw,20px);line-height:1.3;letter-spacing:-.015em}
+.leak__fix span{display:block;margin-top:4px;color:var(--mute);font-size:15px}
+.leak__fix a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decoration-color:var(--beacon)}
+
+.flow{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:f}
+.flow__step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.flow__t{display:flex;align-items:baseline;gap:10px}
+.flow__t b{font-weight:800;font-size:40px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.flow__t span{font-size:14px;color:var(--mute)}
+.flow__step h3{font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.mock{margin-top:auto;border-radius:14px;background:var(--paper);padding:14px;font-size:14px;border:1px solid var(--line)}
+.mock--form .r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mock--form .r span{color:var(--mute)}
+.mock--form .r b{font-weight:600}
+.mock--form .go{margin-top:12px;height:40px;border-radius:8px;background:#df4d27;color:#fff;display:grid;place-items:center;font-weight:700}
+.mock--tg{background:#e6edf3}
+.mock--tg .bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.mock--tg .bub b{display:block;font-weight:700;margin-bottom:4px}
+.mock--tg .bub div{color:#3c4550;line-height:1.45}
+.mock--tg .bub time{display:block;text-align:right;font-size:11px;color:#8b95a1;margin-top:4px}
+.mock--tg .acts{display:flex;gap:6px;margin-top:6px}
+.mock--tg .acts span{flex:1;text-align:center;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.7);color:#1f7fc0;font-weight:600;font-size:13px}
+.mock--crm .stg{display:flex;gap:4px;margin-bottom:12px}
+.mock--crm .stg i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.mock--crm .stg i.on{background:var(--beacon)}
+.mock--crm b{display:block;font-weight:700}
+.mock--crm .meta{color:var(--mute);margin-top:2px}
+.mock--crm .pdf{margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.mock--crm .pdf i{width:30px;height:36px;border-radius:4px;background:#e8322b;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.mock--crm .pdf span{font-size:13px;color:var(--mute)}
+.mock--crm .pdf span b{font-size:14px;color:var(--ink)}
+.flow__note{margin-top:22px;font-size:16px;color:var(--mute)}
+.flow__note a{color:var(--ink);font-weight:600;text-decoration-color:var(--beacon);text-underline-offset:3px}
+
+.cases-intro{border-bottom:0;padding-bottom:clamp(10px,2vw,24px)}
+.case{--bg:#222;--fg:#fff;--acc:var(--beacon);--acc-ink:#fff;--soft:rgba(255,255,255,.7);--rule:rgba(255,255,255,.18);
+  background:var(--bg);color:var(--fg);padding:clamp(56px,7vw,100px) 0;border-bottom:0;overflow:hidden;scroll-margin-top:60px}
+.case .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:center}
+.case__niche{font-size:15px;font-weight:500;color:var(--soft)}
+.case h3{margin-top:10px;font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:.92;letter-spacing:-.05em}
+.case__idea{margin-top:20px;font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:36ch}
+.case ul{list-style:none;margin-top:24px;border-top:1px solid var(--rule)}
+.case li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.4;position:relative;color:var(--soft)}
+.case li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border-radius:2px;background:var(--acc)}
+.case li b{color:var(--fg);font-weight:600}
+.case__btns{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.case .btn--acc{background:var(--acc);color:var(--acc-ink)}
+.case .btn--acc:hover{filter:brightness(1.08)}
+.case .btn--ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--rule)}
+.case .btn--ghost:hover{box-shadow:inset 0 0 0 2px var(--fg)}
+.devices{position:relative;padding:0 8% 9% 0;cursor:zoom-in;border:0;background:none;text-align:left;display:block;width:100%}
+.browser{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.browser__bar{height:34px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#eceeea;border-bottom:1px solid #dcded7}
+.browser__bar i{display:flex;gap:6px}
+.browser__bar i b{width:10px;height:10px;border-radius:50%;background:#cfd2cb}
+.browser__bar span{flex:1;max-width:340px;height:22px;border-radius:6px;background:#fff;font-size:12px;color:#7a8089;display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phone{display:block;position:absolute;right:0;bottom:0;width:26%;min-width:120px;border-radius:26px;padding:7px;background:#16181c;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.phone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:20px}
+.devices:hover .browser{transform:translateY(-6px)}
+.devices:hover .phone{transform:translateY(-12px) rotate(-1.5deg)}
+.devices__hint{position:absolute;left:18px;top:52px;padding:8px 14px;border-radius:20px;background:rgba(22,24,28,.85);color:#fff;font-size:13px;font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.devices:hover .devices__hint,.devices:focus-visible .devices__hint{opacity:1;transform:none}
+
+.c-grunt{--bg:#2a1e16;--fg:#f2eadc;--acc:#ff3d8b;--acc-ink:#1c0b12;--soft:rgba(242,234,220,.72);--rule:rgba(242,234,220,.16)}
+.c-vysota{--bg:#e6e9e4;--fg:#0e2a47;--acc:#e03a2f;--acc-ink:#fff;--soft:#3b5470;--rule:rgba(14,42,71,.16)}
+.c-tok{--bg:#1f342b;--fg:#e6eae2;--acc:#ffb21e;--acc-ink:#1f342b;--soft:rgba(230,234,226,.72);--rule:rgba(230,234,226,.16)}
+.c-ruka{--bg:#f3efe8;--fg:#1b2a6b;--acc:#ff48b0;--acc-ink:#1b2a6b;--soft:#3d4a86;--rule:rgba(27,42,107,.16)}
+.c-birka{--bg:#2340c8;--fg:#fff;--acc:#fff;--acc-ink:#2340c8;--soft:rgba(255,255,255,.76);--rule:rgba(255,255,255,.2)}
+.c-polok{--bg:#e1e8ea;--fg:#1f2f39;--acc:#df4d27;--acc-ink:#fff;--soft:#4d616c;--rule:rgba(31,47,57,.16)}
+.c-vahta{--bg:#5e2028;--fg:#fff;--acc:#fff;--acc-ink:#5e2028;--soft:rgba(255,255,255,.78);--rule:rgba(255,255,255,.2)}
+.c-rigel{--bg:#cfe7f6;--fg:#0f2437;--acc:#b4372a;--acc-ink:#fff;--soft:#34506a;--rule:rgba(15,36,55,.16)}
+.c-venec{--bg:#efb04f;--fg:#2b170b;--acc:#1c4a3c;--acc-ink:#fff5df;--soft:#4f3115;--rule:rgba(43,23,11,.22)}
+.c-sotki{--bg:#1f6b3a;--fg:#fff;--acc:#ffd23f;--acc-ink:#123a22;--soft:rgba(255,255,255,.82);--rule:rgba(255,255,255,.2)}
+.group{padding:clamp(34px,4.4vw,56px) 0 clamp(22px,2.6vw,32px);scroll-margin-top:72px}
+.group .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+.group b{font-weight:800;font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;line-height:1}
+.group span{font-size:16px;color:var(--mute)}
+.c-ruka .browser img{filter:none}
+.case:nth-of-type(even) .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.case:nth-of-type(even) .devices{order:-1}
+
+.offer__grid{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.stack{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,34px)}
+.stack h3{font-weight:800;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.04em;line-height:1.05}
+.stack h3 span{display:block;font-weight:400;font-size:16px;color:var(--mute);letter-spacing:0;margin-top:8px;line-height:1.4}
+.stack__grp{margin-top:24px;font-size:14px;font-weight:600;color:var(--beacon)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.srow b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.srow span{grid-column:1;color:var(--mute);font-size:14.5px;line-height:1.4}
+.srow em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:600;font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:end}
+.price__val{font-size:15px;color:var(--mute)}
+.price__val s{display:block;font-weight:700;font-size:24px;color:#9ca2aa;text-decoration-thickness:2px}
+.price__now{text-align:right;font-size:15px;color:var(--mute)}
+.price__now b{display:block;font-weight:800;font-size:clamp(40px,4.4vw,60px);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.price__terms{grid-column:1/-1;padding-top:14px;border-top:2px solid var(--ink);font-size:15px}
+.stack .btn{margin-top:22px;width:100%}
+
+.side{display:grid;gap:24px}
+.guar{position:relative;background:var(--ink);color:var(--paper);border-radius:20px;padding:clamp(22px,2.6vw,34px);overflow:hidden}
+.guar__stamp{position:absolute;right:-26px;top:-26px;width:150px;height:150px;border-radius:50%;border:3px solid var(--beacon);display:grid;place-items:center;text-align:center;font-weight:800;font-size:16px;line-height:1.05;color:var(--beacon);transform:rotate(14deg)}
+.guar__stamp::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed var(--beacon)}
+.guar h3{font-weight:800;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.04em;line-height:1.05;padding-right:110px}
+.guar ol{list-style:none;margin-top:22px;display:grid;gap:16px}
+.guar li{padding-top:14px;border-top:1px solid rgba(245,246,243,.18)}
+.guar li b{display:block;font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.015em}
+.guar li span{display:block;margin-top:4px;font-size:14.5px;color:#b9bec6}
+.limit{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,30px);display:flex;gap:18px;align-items:center}
+.limit__cells{display:flex;gap:5px;flex:none}
+.limit__cells i{width:18px;height:44px;border-radius:5px;background:var(--beacon)}
+.limit b{display:block;font-weight:700;font-size:18px;letter-spacing:-.015em}
+.limit span{font-size:14.5px;color:var(--mute)}
+
+.gantt{margin-top:clamp(36px,5vw,64px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,28px)}
+.gantt .grid14{grid-template-columns:minmax(170px,260px) repeat(14,minmax(0,1fr))}
+.gantt .days{border-bottom:1px solid var(--line)}
+.gantt .days span{color:#8b919a}.gantt .days span.we{color:var(--beacon)}
+.grow{padding:10px 0;border-bottom:1px solid #eef0eb}
+.grow:last-child{border-bottom:0}
+.grow__n{padding-left:4px}
+.grow__n b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
+.grow__n span{font-size:13px;color:var(--mute)}
+.bar{grid-column:var(--d);height:34px;border-radius:8px;background:var(--beacon);display:flex;align-items:center;padding:0 10px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar.soft{background:#ffd7c6;color:#8a2d08}
+.bar.done{background:var(--ink)}
+
+.faq__list{margin-top:clamp(30px,4vw,50px);border-top:2px solid var(--ink);max-width:980px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;background:#eef0eb;position:relative;transition:transform .2s,background .2s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--ink)}
+summary i::after{transform:rotate(90deg);transition:transform .2s}
+details[open] summary i{background:var(--beacon)}
+details[open] summary i::before,details[open] summary i::after{background:#fff}
+details[open] summary i::after{transform:rotate(0)}
+details p{padding:0 50px 24px 0;color:var(--mute);max-width:70ch}
+
+.cta{background:var(--beacon);color:#fff;border-bottom:0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.cta h2{color:#fff;max-width:13ch}
+.cta p{margin-top:20px;font-size:clamp(17px,1.4vw,20px);max-width:44ch;color:#fff3ec}
+.cta__box{display:grid;gap:12px}
+.cta .btn{min-height:64px;font-size:17px;justify-content:space-between;padding:0 24px}
+.cta .btn--w{background:#fff;color:var(--ink)}
+.cta .btn--w:hover{background:var(--ink);color:#fff}
+.cta .btn--o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.cta .btn--o:hover{box-shadow:inset 0 0 0 2px #fff;background:rgba(255,255,255,.08)}
+.cta__note{font-size:14px;color:#ffe4d7}
+footer{background:var(--ink);color:#aab0b8;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+footer .logo{color:var(--paper);font-size:20px}
+footer a{color:#e9ebe6;text-decoration:none}
+footer a:hover{color:var(--beacon)}
+.f-links{display:flex;gap:22px}
+
+.mbar{display:none}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#15171b;color:#f5f6f3}
+dialog::backdrop{background:#15171b}
+dialog[open]{display:flex;flex-direction:column;animation:vwIn .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes vwIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.vw__bar{display:flex;align-items:center;gap:12px;height:62px;padding:0 14px;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.08);flex:none}
+.vw__name{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;overflow:hidden;white-space:nowrap}
+.vw__name b{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.vw__name span{font-size:14px;color:#9aa0a8;overflow:hidden;text-overflow:ellipsis}
+.vw__seg{display:flex;background:rgba(255,255,255,.08);border-radius:10px;padding:3px}
+.vw__seg button{height:36px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#c3c8cf;font-weight:600;font-size:14px;cursor:pointer}
+.vw__seg button[aria-pressed=true]{background:#f5f6f3;color:#15171b}
+.vw__ic{width:42px;height:42px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#f5f6f3;display:grid;place-items:center;cursor:pointer;text-decoration:none;flex:none}
+.vw__ic:hover{background:rgba(255,255,255,.16)}
+.vw__ic svg{width:20px;height:20px}
+.vw__ic--x{background:var(--beacon)}
+.vw__ic--x:hover{background:#ee4a10}
+.vw__stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:0}
+.vw__frame{width:100%;height:100%;background:#fff;transition:width .3s,height .3s,border-radius .3s}
+.vw__frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.vw__stage[data-v=m]{padding:18px}
+.vw__stage[data-v=m] .vw__frame{width:402px;height:min(860px,100%);border-radius:44px;padding:12px;background:#000;box-shadow:0 0 0 2px #2b2e34,0 40px 80px -20px rgba(0,0,0,.8)}
+.vw__stage[data-v=m] iframe{border-radius:32px}
+.vw__load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px;pointer-events:none}
+.vw__load i{width:10px;height:26px;border-radius:3px;background:#4a4f57;animation:ld 1s infinite}
+.vw__load i:nth-child(2){animation-delay:.15s}.vw__load i:nth-child(3){animation-delay:.3s;background:var(--beacon)}
+@keyframes ld{50%{transform:scaleY(.5);opacity:.5}}
+.vw__stage{position:relative}
+
+@media (max-width:1080px){
+  .top nav{display:none}
+  .hero__row{grid-template-columns:1fr}
+  .case .wrap,.case:nth-of-type(even) .wrap{grid-template-columns:1fr}
+  .case:nth-of-type(even) .devices{order:0}
+  .offer__grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .cta .wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top .wrap{height:62px}
+  .top .btn span{display:none}
+  .top .btn{padding:0 14px}
+  .hero__cta .btn{flex:1 1 100%}
+  .grid14{grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+  .grid14 > :first-child{grid-column:1/-1}
+  .days > :first-child,#days > :last-child{display:none}
+  .brow{grid-template-columns:repeat(14,minmax(0,1fr));padding:8px 0}
+  .brow__m{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:0 2px 4px}
+  .brow__m small{display:inline}
+  .brow__m em{margin-left:auto}
+  .brow__p{display:none}
+  .brow__m em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+  .cell{height:26px;border-radius:4px}
+  .board{border-radius:16px}
+  .util .arrow{width:22px}
+  .leaks__h{display:none}
+  .leak{grid-template-columns:1fr;gap:14px;padding:22px 0}
+  .devices{padding:0 10% 14% 0}
+  .phone{width:34%;border-radius:20px;padding:5px}
+  .phone img{border-radius:16px}
+  .case__btns .btn{flex:1 1 100%}
+  .gantt .grid14{grid-template-columns:repeat(14,minmax(0,1fr))}
+  .grow .bar{grid-column:var(--m);font-size:0;padding:0;height:26px;border-radius:6px}
+  .guar__stamp{width:104px;height:104px;font-size:12px;right:-22px;top:-22px}
+  .guar h3{padding-right:70px}
+  .grow__n{grid-column:1/-1;padding:0 0 6px}
+  .vw__seg{display:none}
+  .vw__name span{display:none}
+  details p{padding-right:0}
+  .price{grid-template-columns:1fr}
+  .price__now{text-align:left}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;gap:8px;transform:translateY(140%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;min-height:52px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+  footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (min-width:761px){.brow__m em{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Подача, на главную"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Подача</a>
+    <nav aria-label="Разделы">
+      <a href="#cases">Кейсы</a>
+      <a href="#offer">Что входит</a>
+      <a href="#guarantee">Гарантия</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn--beacon js-tg" href="https://t.me/digital_architec" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l3.3-15.4c.2-1-.8-1.8-1.7-1.4Zm-3.6 4-8.4 7.6-.3 3.4-1.4-4.3 10.1-6.7Z"/></svg>
+      <span>Разбор бесплатно</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">Сайты, которые продают, пока вы заняты делом</h1>
+    <div class="hero__row">
+      <p class="hero__lead">Делаю сайты и автоматизацию заявок <b>под ключ</b>: калькулятор под ваш продукт, заявки в Telegram и MAX за 3 секунды, КП в один клик. <b>Запуск за 14 дней.</b></p>
+      <div class="hero__cta">
+        <a class="btn btn--beacon" href="#contact">Получить разбор сайта</a>
+        <a class="btn btn--line" href="#cases">Смотреть 10 кейсов</a>
+      </div>
+    </div>
+
+    <div class="board" id="board" aria-label="Пример: дни с заявками до и после сайта">
+      <div class="board__head">
+        <div class="board__title">Дни с заявками за две недели<span>Пример: тот же бизнес, те же цены</span></div>
+        <div class="util" aria-live="polite">
+          <div>Без сайта<b id="uBefore">0%</b></div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="after">С сайтом<b id="uAfter">0%</b></div>
+        </div>
+      </div>
+      <div class="grid14 days" id="days" aria-hidden="true"></div>
+      <div id="rows"></div>
+      <div class="board__foot">
+        <div class="legend">
+          <span><i class="l-ph"></i>Звонки и сарафан</span>
+          <span><i class="l-st"></i>Заявки с сайта</span>
+          <span><i class="l-fr"></i>Пустой день</span>
+        </div>
+        <span>Нажмите на строку — откроется кейс</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaks" aria-labelledby="h-leaks">
+  <div class="wrap">
+    <h2 id="h-leaks">Где бизнес теряет заявки</h2>
+    <p class="sub">Пять мест, где клиент уходит ещё до звонка. Каждое закрывается конкретной вещью на сайте.</p>
+    <div class="leaks">
+      <div class="leaks__h"><span>Как сейчас</span><span>Что ставлю</span></div>
+      <div class="leak">
+        <div><h3>Клиент не понимает, что ему нужно и сколько это стоит</h3><p>Звонит трём конкурентам и остаётся у того, кто первым объяснил.</p></div>
+        <div class="leak__fix"><b>Калькулятор под ваш продукт</b><span>Баня по числу гостей, бытовка по длине, кран по весу и вылету. Как в кейсах <a href="#case-polok">«Полок»</a> и <a href="#case-vysota">«Стрела»</a>.</span></div>
+      </div>
+      <div class="leak">
+        <div><h3>Заявки в WhatsApp, почте и на бумажке</h3><p>Половина теряется в выходные и вечером.</p></div>
+        <div class="leak__fix"><b>Все заявки в Telegram или MAX за 3 секунды</b><span>Сразу с расчётом и телефоном. Параллельно — карточка в amoCRM или Битрикс24.</span></div>
+      </div>
+      <div class="leak">
+        <div><h3>«Цену скажем по телефону»</h3><p>Клиент не звонит, а уходит туда, где цена на сайте.</p></div>
+        <div class="leak__fix"><b>Цены и расчёт прямо на сайте</b><span>Комплектации, опции, доставка, ипотека. Как в кейсах <a href="#case-vahta">«Вахта»</a> и <a href="#case-rigel">«Ригель»</a>.</span></div>
+      </div>
+      <div class="leak">
+        <div><h3>КП готовят час, клиент уже договорился</h3><p>Менеджер собирает расчёт вручную в Word.</p></div>
+        <div class="leak__fix"><b>КП в PDF одним нажатием</b><span>Расчёт из калькулятора сам собирается в коммерческое предложение с вашим логотипом.</span></div>
+      </div>
+      <div class="leak">
+        <div><h3>Сайт как у всех: стоковое фото и «качественно, быстро, недорого»</h3><p>Отличить вас не по чему — остаётся торговаться ценой.</p></div>
+        <div class="leak__fix"><b>Своя подача под ваш бизнес</b><span>Ни одного шаблона: десять кейсов ниже — десять разных визуальных языков.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" aria-labelledby="h-flow">
+  <div class="wrap">
+    <h2 id="h-flow">Что происходит после кнопки «Отправить»</h2>
+    <p class="sub">Автоматизация, которую я настраиваю вместе с сайтом. Менеджер ничего не набирает руками.</p>
+    <div class="flow">
+      <div class="flow__step">
+        <div class="flow__t"><b>0 с</b><span>клиент на сайте</span></div>
+        <h3>Собирает заказ в калькуляторе и оставляет телефон</h3>
+        <div class="mock mock--form" aria-hidden="true">
+          <div class="r"><span>Баня</span><b>4 × 5 м, на четверых</b></div>
+          <div class="r"><span>Парная</span><b>липа</b></div>
+          <div class="r"><span>Печь</span><b>дровяная с баком</b></div>
+          <div class="go">Отправить заявку</div>
+        </div>
+      </div>
+      <div class="flow__step">
+        <div class="flow__t"><b>3 с</b><span>у менеджера</span></div>
+        <h3>В Telegram или MAX приходит заявка с готовым расчётом</h3>
+        <div class="mock mock--tg" aria-hidden="true">
+          <div class="bub"><b>Новая заявка: баня под ключ</b><div>4 × 5 м, на четверых<br>Липа, дровяная печь<br>Расчёт 980 000 ₽<br>+7 916 ••• •• 12</div><time>09:41</time></div>
+          <div class="acts"><span>Взять</span><span>Отправить КП</span></div>
+        </div>
+      </div>
+      <div class="flow__step">
+        <div class="flow__t"><b>5 с</b><span>в CRM и у клиента</span></div>
+        <h3>Сделка в CRM, клиенту уходит КП в PDF</h3>
+        <div class="mock mock--crm" aria-hidden="true">
+          <div class="stg"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <b>Баня 4 × 5, Дмитров</b>
+          <div class="meta">Этап: КП отправлено</div>
+          <div class="pdf"><i>PDF</i><span><b>КП_баня_4x5.pdf</b><br>980 000 ₽, 21 день</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="flow__note">Проверьте сами: в любом кейсе ниже оставьте заявку — появится уведомление, которое получит менеджер. <a href="#cases">К кейсам</a></p>
+  </div>
+</section>
+
+<section class="cases-intro" id="cases" aria-labelledby="h-cases">
+  <div class="wrap">
+    <h2 id="h-cases">Десять сайтов&nbsp;— десять разных подач</h2>
+    <p class="sub">Концепты для двух отраслей: строительство домов, бань и бытовок и аренда спецтехники. Всё живое: калькуляторы считают, формы отправляются. Нажмите «Открыть сайт» — он запустится здесь же, на весь экран.</p>
+  </div>
+</section>
+
+<div class="group" id="group-wood"><div class="wrap"><b>Стройка и дача</b><span>бани, бытовки, каркасные дома, срубы, дачные постройки</span></div></div>
+
+<section class="case c-polok" id="case-polok" aria-labelledby="h-polok">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Бани под ключ</div>
+      <h3 id="h-polok">Полок</h3>
+      <p class="case__idea">Первый экран — запотевшее стекло парной. Заголовок написан пальцем, стекло можно протереть.</p>
+      <ul>
+        <li><b>Подбор по числу гостей:</b> план бани перестраивается, меняются полок, печь и цена</li>
+        <li><b>Дерево и печь:</b> липа, осина или кедр — цена пересчитывается сразу</li>
+        <li><b>Сроки на шкале градусника:</b> от договора до первых 90 градусов</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="polok">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/07-polok/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="polok" aria-label="Открыть сайт «Полок»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>polok-bani.ru</span></span><img src="assets/shots/07-polok-d.jpg" alt="Главный экран сайта «Полок»: надпись на запотевшем стекле" loading="lazy" width="1440" height="900"></span>
+      <span class="phone"><img src="assets/shots/07-polok-m.jpg" alt="Сайт «Полок» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-vahta" id="case-vahta" aria-labelledby="h-vahta">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Бытовки и блок-контейнеры</div>
+      <h3 id="h-vahta">Вахта</h3>
+      <p class="case__idea">Конструктор бытовки в масштабе: длина, утепление, окна, цвет по RAL. Сайт перекрашивается вместе с профлистом.</p>
+      <ul>
+        <li><b>Купить или арендовать:</b> один переключатель меняет все цены</li>
+        <li><b>Разрез стены:</b> слой минваты растёт вместе с выбранным утеплением</li>
+        <li><b>Доставка по километрам:</b> ползунок везёт манипулятор и считает цену</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="vahta">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/06-vahta/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="vahta" aria-label="Открыть сайт «Вахта»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>vahta-bytovki.ru</span></span><img src="assets/shots/06-vahta-d.jpg" alt="Главный экран сайта «Вахта» с конструктором бытовки" loading="lazy" width="1440" height="900"></span>
+      <span class="phone"><img src="assets/shots/06-vahta-m.jpg" alt="Сайт «Вахта» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-rigel" id="case-rigel" aria-labelledby="h-rigel">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Каркасные дома</div>
+      <h3 id="h-rigel">Ригель</h3>
+      <p class="case__idea">Дом строится на глазах: ползунок листает 30 дней стройки, от свай до ключей.</p>
+      <ul>
+        <li><b>Оплата по этапам на той же шкале:</b> видно, сколько заплачено к каждому дню</li>
+        <li><b>Четыре проекта</b> с планировками и двумя комплектациями</li>
+        <li><b>Ипотечный калькулятор:</b> взнос, срок, ставка — платёж в месяц</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="rigel">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/08-rigel/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="rigel" aria-label="Открыть сайт «Ригель»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>rigel-dom.ru</span></span><img src="assets/shots/08-rigel-d.jpg" alt="Главный экран сайта «Ригель»: дом и шкала стройки по дням" loading="lazy" width="1440" height="900"></span>
+      <span class="phone"><img src="assets/shots/08-rigel-m.jpg" alt="Сайт «Ригель» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-venec" id="case-venec" aria-labelledby="h-venec">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Срубы ручной рубки</div>
+      <h3 id="h-venec">Венец</h3>
+      <p class="case__idea">Клиент выбирает бревно, как на делянке: спил растёт, сайт называет возраст дерева.</p>
+      <ul>
+        <li><b>Стена в разрезе:</b> венцы пересчитываются под выбранный диаметр</li>
+        <li><b>Цена сруба:</b> размер, диаметр, порода — объём леса и стоимость</li>
+        <li><b>Год работ как годовое кольцо:</b> когда валим, рубим и собираем</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="venec">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/09-venec/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="venec" aria-label="Открыть сайт «Венец»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>venec-srub.ru</span></span><img src="assets/shots/09-venec-d.jpg" alt="Главный экран сайта «Венец» со спилом бревна" loading="lazy" width="1440" height="900"></span>
+      <span class="phone"><img src="assets/shots/09-venec-m.jpg" alt="Сайт «Венец» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-sotki" id="case-sotki" aria-labelledby="h-sotki">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Хозблоки, беседки, дачные постройки</div>
+      <h3 id="h-sotki">Шесть соток</h3>
+      <p class="case__idea">План участка сверху. Включили хозблок или беседку — они встали на газон, сумма пересчиталась.</p>
+      <ul>
+        <li><b>Корзина без корзины:</b> постройки и доставка считаются прямо по плану</li>
+        <li><b>Семь построек на садовых табличках,</b> каждую можно поставить на участок</li>
+        <li><b>Один день работ по часам:</b> от выезда в 8:00 до сдачи в 17:00</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="sotki">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/10-sotki/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="sotki" aria-label="Открыть сайт «Шесть соток»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>6sotok-dacha.ru</span></span><img src="assets/shots/10-sotki-d.jpg" alt="Главный экран сайта «Шесть соток» с планом участка" loading="lazy" width="1440" height="900"></span>
+      <span class="phone"><img src="assets/shots/10-sotki-m.jpg" alt="Сайт «Шесть соток» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<div class="group" id="group-rent"><div class="wrap"><b>Аренда спецтехники</b><span>экскаваторы, краны, электростанции, манипуляторы, инструмент</span></div></div>
+
+<section class="case c-grunt" id="case-grunt" aria-labelledby="h-grunt">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Аренда экскаваторов</div>
+      <h3 id="h-grunt">Пласт</h3>
+      <p class="case__idea">Сайт — геологический разрез. Скролл опускает вас вглубь, слева идёт шкала метров.</p>
+      <ul>
+        <li><b>Парк в виде буровых скважин:</b> видно, какая машина на сколько метров копает</li>
+        <li><b>Калькулятор котлована:</b> объём, смены, рейсы самосвала, ориентир цены</li>
+        <li><b>Заявка с расчётом</b> уходит диспетчеру, перезвон за 15 минут</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="grunt">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/01-grunt/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="grunt" aria-label="Открыть сайт «Пласт»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>plast-arenda.ru</span></span><img src="assets/shots/01-grunt-d.jpg" alt="Главный экран сайта «Пласт» на компьютере" loading="lazy" width="1600" height="1000"></span>
+      <span class="phone"><img src="assets/shots/01-grunt-m.jpg" alt="Сайт «Пласт» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-vysota" id="case-vysota" aria-labelledby="h-vysota">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Аренда автокранов и автовышек</div>
+      <h3 id="h-vysota">Стрела</h3>
+      <p class="case__idea">Инженерная схема на первом экране: клиент двигает вес, вылет и высоту — стрела крана перестраивается вживую.</p>
+      <ul>
+        <li><b>Подбор крана</b> по грузовысотной характеристике, с запасом в процентах</li>
+        <li><b>Режим «Люди»</b> для автовышек и подъёмников</li>
+        <li><b>Парк по высоте подъёма:</b> нажали на машину — она подставилась в расчёт</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="vysota">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/02-vysota/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="vysota" aria-label="Открыть сайт «Стрела»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>strela-kran.ru</span></span><img src="assets/shots/02-vysota-d.jpg" alt="Главный экран сайта «Стрела» с подбором крана" loading="lazy" width="1600" height="1000"></span>
+      <span class="phone"><img src="assets/shots/02-vysota-m.jpg" alt="Сайт «Стрела» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-tok" id="case-tok" aria-labelledby="h-tok">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Аренда дизельных электростанций</div>
+      <h3 id="h-tok">Фаза</h3>
+      <p class="case__idea">Сайт как щит управления: тумблеры потребителей и стрелочный киловаттметр.</p>
+      <ul>
+        <li><b>Подбор мощности</b> с учётом пусковых токов и запаса 25%</li>
+        <li><b>Станции на шильдиках:</b> расход, автономность, шум, цена за сутки</li>
+        <li><b>Кнопка аварийного вызова</b> для тех, у кого уже отключили свет</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="tok">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/03-tok/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="tok" aria-label="Открыть сайт «Фаза»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>faza-dgu.ru</span></span><img src="assets/shots/03-tok-d.jpg" alt="Главный экран сайта «Фаза» со щитом подбора мощности" loading="lazy" width="1600" height="1000"></span>
+      <span class="phone"><img src="assets/shots/03-tok-m.jpg" alt="Сайт «Фаза» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-ruka" id="case-ruka" aria-labelledby="h-ruka">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Аренда манипуляторов</div>
+      <h3 id="h-ruka">Длинная рука</h3>
+      <p class="case__idea">Зин в стиле ризографа: две краски, растр и сдвиг печати. Запоминается с первого экрана.</p>
+      <ul>
+        <li><b>«Что везём?»</b> — выбрали груз, сайт назвал машину и цену минимального заказа</li>
+        <li><b>Подсказки по грузу:</b> петли, траверса, стропы — снимают вопросы до звонка</li>
+        <li><b>Заявка с маршрутом</b> «откуда и куда» сразу у диспетчера</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="ruka">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/04-ruka/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="ruka" aria-label="Открыть сайт «Длинная рука»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>dlinnaya-ruka.ru</span></span><img src="assets/shots/04-ruka-d.jpg" alt="Главный экран сайта «Длинная рука» в стиле ризографа" loading="lazy" width="1600" height="1000"></span>
+      <span class="phone"><img src="assets/shots/04-ruka-m.jpg" alt="Сайт «Длинная рука» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section class="case c-birka" id="case-birka" aria-labelledby="h-birka">
+  <div class="wrap">
+    <div>
+      <div class="case__niche">Прокат строительного инструмента</div>
+      <h3 id="h-birka">Взял</h3>
+      <p class="case__idea">Перфорированная стена, на которой инструмент висит бумажными бирками. Как на складе, только онлайн.</p>
+      <ul>
+        <li><b>Фильтры по задаче:</b> демонтаж, сверление, резка, бетон, высота</li>
+        <li><b>Планшет-корзина:</b> срок, скидка за 3 и 7 дней, залог, итог</li>
+        <li><b>Онлайн-бронь</b> на дату — инструмент откладывается на 24 часа</li>
+      </ul>
+      <div class="case__btns">
+        <button class="btn btn--acc" type="button" data-view="birka">Открыть сайт</button>
+        <a class="btn btn--ghost" href="cases/05-birka/" target="_blank" rel="noopener">В новой вкладке</a>
+      </div>
+    </div>
+    <button class="devices" type="button" data-view="birka" aria-label="Открыть сайт «Взял»">
+      <span class="browser"><span class="browser__bar"><i><b></b><b></b><b></b></i><span>vzyal-prokat.ru</span></span><img src="assets/shots/05-birka-d.jpg" alt="Главный экран сайта «Взял» с бирками инструмента" loading="lazy" width="1600" height="1000"></span>
+      <span class="phone"><img src="assets/shots/05-birka-m.jpg" alt="Сайт «Взял» на телефоне" loading="lazy" width="390" height="844"></span>
+      <span class="devices__hint">Открыть сайт</span>
+    </button>
+  </div>
+</section>
+
+<section id="offer" aria-labelledby="h-offer" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="h-offer">Один пакет. Всё, чтобы заявки шли с сайта</h2>
+    <p class="sub">Не нужно искать дизайнера, копирайтера и программиста отдельно. Делаю всё сам и отвечаю за результат целиком.</p>
+    <div class="offer__grid">
+      <div class="stack">
+        <h3>«Подача под ключ»<span>Сайт, калькулятор и автоматизация заявок для вашего бизнеса</span></h3>
+        <div class="stack__grp">Ядро</div>
+        <div class="srow"><b>Сайт под ваш бизнес</b><span>Своя концепция и дизайн, без шаблонов. Адаптация под телефоны.</span><em>90 000 ₽</em></div>
+        <div class="srow"><b>Калькулятор или конфигуратор</b><span>Клиент сам собирает заказ и видит цену.</span><em>35 000 ₽</em></div>
+        <div class="srow"><b>Заявки в Telegram и MAX</b><span>Менеджер видит заявку с расчётом через 3 секунды.</span><em>25 000 ₽</em></div>
+        <div class="srow"><b>Передача в CRM</b><span>amoCRM или Битрикс24: ни одна заявка не потеряется.</span><em>20 000 ₽</em></div>
+        <div class="srow"><b>КП в PDF одной кнопкой</b><span>Расчёт сам превращается в предложение с вашим логотипом.</span><em>20 000 ₽</em></div>
+        <div class="stack__grp">Бонусы</div>
+        <div class="srow"><b>Тексты и подбор фото</b><span>Пишу сам — вам не нужен копирайтер.</span><em>15 000 ₽</em></div>
+        <div class="srow"><b>Скрипт ответа на заявку</b><span>Что сказать клиенту в первые 30 секунд звонка.</span><em>7 000 ₽</em></div>
+        <div class="srow"><b>Метрика и цели</b><span>Видно, сколько заявок принёс сайт и откуда.</span><em>10 000 ₽</em></div>
+        <div class="srow"><b>30 дней правок после запуска</b><span>Меняю тексты, цены и ассортимент по первому сообщению.</span><em>12 000 ₽</em></div>
+        <div class="price">
+          <div class="price__val">Если собирать по частям<s>234 000 ₽</s></div>
+          <div class="price__now">Пакет целиком<b>89 000 ₽</b></div>
+          <div class="price__terms">Оплата в два этапа: 50% на старте, 50% после запуска сайта.</div>
+        </div>
+        <a class="btn btn--beacon" href="#contact">Забронировать место в потоке</a>
+      </div>
+
+      <div class="side">
+        <div class="guar" id="guarantee">
+          <div class="guar__stamp" aria-hidden="true">без<br>простоя</div>
+          <h3>Гарантия «Без простоя»</h3>
+          <ol>
+            <li><b>Запуск за 14 дней — или минус 5 000 ₽ за каждый день опоздания</b><span>Срок считаем с момента, как вы прислали фото и цены.</span></li>
+            <li><b>Нет заявок за 30 дней — дорабатываю бесплатно, пока не появятся</b><span>Условия: на сайт идёт реклама или трафик с Авито, а на заявки отвечают в течение 15 минут.</span></li>
+          </ol>
+        </div>
+        <div class="limit">
+          <div class="limit__cells" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div><b>3 проекта в месяц</b><span>Каждый веду сам от брифа до запуска — поэтому больше не беру.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="h-proc">
+  <div class="wrap">
+    <h2 id="h-proc">14 дней от звонка до первой заявки</h2>
+    <p class="sub">С вашей стороны — два созвона по 30 минут и фото с телефона. Остальное на мне.</p>
+    <div class="gantt" role="img" aria-label="План работ на 14 дней: разбор в первый день, концепция и тексты со 2 по 4 день, дизайн и вёрстка с 5 по 9, калькулятор и автоматизация с 10 по 12, запуск и обучение 13 и 14 день">
+      <div class="grid14 days" id="gdays"></div>
+      <div id="grows"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Частые вопросы</h2>
+    <div class="faq__list">
+      <details><summary>У меня уже есть сайт. Всё переделывать?<i aria-hidden="true"></i></summary><p>Не обязательно. Начну с бесплатного разбора: иногда хватает калькулятора и бота заявок на текущем сайте. Если сайт мешает продавать — скажу прямо, почему.</p></details>
+      <details><summary>Сколько времени это займёт у меня?<i aria-hidden="true"></i></summary><p>Два созвона по 30 минут и фото ваших работ с телефона. Структуру, тексты, дизайн, настройку бота и CRM беру на себя.</p></details>
+      <details><summary>Домен, хостинг, доступы — чьи они будут?<i aria-hidden="true"></i></summary><p>Ваши. Помогу купить домен, всё оформлю на вас и передам доступы. Никакой абонентской платы за «свой» конструктор.</p></details>
+      <details><summary>Моей ниши нет в кейсах. Возьмётесь?<i aria-hidden="true"></i></summary><p>Да. Механика одна: клиент собирает заказ в калькуляторе, заявка с расчётом приходит в мессенджер. В кейсах две отрасли — строительство и аренда спецтехники. Под вашу сначала разберу, что спрашивают клиенты и где они уходят.</p></details>
+      <details><summary>Компании в кейсах настоящие?<i aria-hidden="true"></i></summary><p>Нет, это концепты: так я показываю, каким может быть сайт под вашу нишу. Калькуляторы, формы и уведомления работают по-настоящему — можно всё потрогать.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div>
+      <h2 id="h-cta">Бесплатный разбор вашего сайта за 24 часа</h2>
+      <p>Пришлите ссылку на сайт или объявление на Авито. Запишу короткое видео: где теряются заявки и что исправить первым. Разбор останется у вас, даже если не будем работать.</p>
+    </div>
+    <div class="cta__box">
+      <a class="btn btn--w js-tg" href="https://t.me/digital_architec" target="_blank" rel="noopener">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7l3.3-15.4c.2-1-.8-1.8-1.7-1.4Zm-3.6 4-8.4 7.6-.3 3.4-1.4-4.3 10.1-6.7Z"/></svg></a>
+      <a class="btn btn--o js-max" href="https://max.ru/u/f9LHodD0cOK4UMzo_tEYbertdfsVvshQZSnra_atKbIUqpknoLGmY3xT85w" target="_blank" rel="noopener">Написать в MAX <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.2-3.4A8 8 0 0 1 4 12Z"/></svg></a>
+      <span class="cta__note">Отвечаю в течение часа, с 9 до 21 по Москве.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Подача</a>
+    <span>Сайты и автоматизация заявок под ключ</span>
+    <div class="f-links"><a class="js-tg" href="https://t.me/digital_architec" target="_blank" rel="noopener">Telegram</a><a class="js-max" href="https://max.ru/u/f9LHodD0cOK4UMzo_tEYbertdfsVvshQZSnra_atKbIUqpknoLGmY3xT85w" target="_blank" rel="noopener">MAX</a></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn--beacon js-tg" href="https://t.me/digital_architec" target="_blank" rel="noopener">Разбор в Telegram</a>
+  <a class="btn btn--line js-max" href="https://max.ru/u/f9LHodD0cOK4UMzo_tEYbertdfsVvshQZSnra_atKbIUqpknoLGmY3xT85w" target="_blank" rel="noopener" style="background:var(--paper);flex:0 0 auto">MAX</a>
+</div>
+
+<dialog id="viewer" aria-labelledby="vwTitle">
+  <div class="vw__bar">
+    <button class="vw__ic" type="button" id="vwPrev" aria-label="Предыдущий кейс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="vw__name"><b id="vwTitle"></b><span id="vwNiche"></span></div>
+    <div class="vw__seg" role="group" aria-label="Устройство">
+      <button type="button" data-dev="d" aria-pressed="true">Компьютер</button>
+      <button type="button" data-dev="m" aria-pressed="false">Телефон</button>
+    </div>
+    <a class="vw__ic" id="vwOpen" href="#" target="_blank" rel="noopener" aria-label="Открыть в новой вкладке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="vw__ic" type="button" id="vwNext" aria-label="Следующий кейс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="vw__ic vw__ic--x" type="button" id="vwClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="vw__stage" id="vwStage" data-v="d">
+    <div class="vw__load" id="vwLoad" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="vw__frame"><iframe id="vwFrame" title="Сайт кейса" loading="eager"></iframe></div>
+  </div>
+</dialog>
+
+<script>
+const CASES=[
+  {k:'polok',dir:'07-polok',n:'Полок',niche:'Бани под ключ',row:'Бани под ключ',g:'Стройка и дача',c:'#ff8a4c',ph:[0,1,0,0,1,0,0,0,0,1,0,0,0,1],st:[1,0,1,1,0,1,1,1,0,0,1,1,0,0]},
+  {k:'vahta',dir:'06-vahta',n:'Вахта',niche:'Бытовки и блок-контейнеры',row:'Бытовки',c:'#c2414f',ph:[1,0,0,1,0,0,0,1,1,0,0,0,1,0],st:[0,1,1,0,1,1,0,0,0,1,1,1,0,1]},
+  {k:'rigel',dir:'08-rigel',n:'Ригель',niche:'Каркасные дома',row:'Каркасные дома',c:'#8fd0f5',ph:[0,0,1,0,0,0,0,0,1,0,0,1,0,0],st:[1,1,0,0,1,1,0,1,0,1,1,0,1,0]},
+  {k:'venec',dir:'09-venec',n:'Венец',niche:'Срубы ручной рубки',row:'Срубы',c:'#efb04f',ph:[0,1,0,0,0,0,1,0,0,0,1,0,0,0],st:[1,0,1,1,0,1,0,0,1,1,0,1,1,0]},
+  {k:'sotki',dir:'10-sotki',n:'Шесть соток',niche:'Дачные постройки',row:'Хозблоки и беседки',c:'#62b356',ph:[1,0,1,0,0,1,1,0,0,1,0,0,1,1],st:[0,1,0,1,1,0,0,1,1,0,1,1,0,0]},
+  {k:'grunt',dir:'01-grunt',n:'Пласт',niche:'Аренда экскаваторов',row:'Экскаваторы',g:'Аренда спецтехники',c:'#ff3d8b',ph:[1,1,0,0,1,0,0,0,1,0,0,1,0,0],st:[0,0,1,1,0,1,1,0,0,1,1,0,1,1]},
+  {k:'vysota',dir:'02-vysota',n:'Стрела',niche:'Автокраны и автовышки',row:'Автокраны',c:'#e03a2f',ph:[0,1,1,0,0,0,1,0,0,0,1,0,0,0],st:[1,0,0,1,1,0,0,1,1,1,0,1,1,0]},
+  {k:'tok',dir:'03-tok',n:'Фаза',niche:'Дизельные электростанции',row:'Электростанции',c:'#f0a20a',ph:[1,1,1,1,0,0,0,0,0,0,0,1,1,1],st:[0,0,0,0,1,1,1,1,1,1,0,0,0,0]},
+  {k:'ruka',dir:'04-ruka',n:'Длинная рука',niche:'Манипуляторы',row:'Манипуляторы',c:'#0078bf',ph:[0,0,1,0,1,0,0,1,0,0,0,0,1,0],st:[1,1,0,1,0,1,0,0,1,1,1,0,0,1]},
+  {k:'birka',dir:'05-birka',n:'Взял',niche:'Прокат инструмента',row:'Прокат инструмента',c:'#2340c8',ph:[0,1,0,0,0,1,1,0,0,0,0,0,1,1],st:[1,0,1,1,1,0,0,0,1,1,1,1,0,0]}
+];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const daysHtml=(first)=>`<span>${first}</span>`+Array.from({length:14},(_,i)=>`<span class="${(i%7===5||i%7===6)?'we':''}">${i+1}</span>`).join('');
+$('days').innerHTML=daysHtml('')+'<span></span>';
+let delays=[];
+$('rows').innerHTML=CASES.map((c,ri)=>{
+  const ph=c.ph.reduce((a,b)=>a+b,0),st=c.st.reduce((a,b)=>a+b,0);
+  const cells=c.ph.map((p,i)=>{
+    if(p)return '<span class="cell ph"></span>';
+    if(c.st[i]){const d=ri*90+i*45+Math.round(Math.random()*120);return `<span class="cell st" style="--c:${c.c}" data-d="${d}"></span>`}
+    return '<span class="cell"></span>';
+  }).join('');
+  const b=Math.round(ph/14*100),a=Math.round((ph+st)/14*100);
+  return (c.g?`<div class="bgrp">${c.g}</div>`:'')+`<a class="grid14 brow" href="#case-${c.k}" aria-label="${c.row}: дней с заявками ${b}% без сайта, ${a}% с сайтом. Открыть кейс «${c.n}»"><span class="brow__m">${c.row}<small>${c.n}</small><em data-b="${b}" data-a="${a}">${b}%</em></span>${cells}<span class="brow__p" data-b="${b}" data-a="${a}">${b}%</span></a>`;
+}).join('');
+
+const tot=CASES.reduce((s,c)=>s+c.ph.reduce((a,b)=>a+b,0),0),totA=CASES.reduce((s,c)=>s+c.ph.reduce((a,b)=>a+b,0)+c.st.reduce((a,b)=>a+b,0),0);
+const BEFORE=Math.round(tot/(CASES.length*14)*100),AFTER=Math.round(totA/(CASES.length*14)*100);
+$('uBefore').textContent=BEFORE+'%';
+function count(el,from,to,ms){
+  if(reduce){el.textContent=to+'%';return}
+  const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+'%';if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function runBoard(){
+  const board=$('board');
+  document.querySelectorAll('#rows .cell.st').forEach(c=>c.style.transitionDelay=(reduce?0:+c.dataset.d)+'ms');
+  board.classList.add('go');
+  count($('uAfter'),BEFORE,AFTER,reduce?0:1500);
+  document.querySelectorAll('#rows [data-a]').forEach(el=>count(el,+el.dataset.b,+el.dataset.a,reduce?0:1500));
+}
+$('uAfter').textContent=BEFORE+'%';
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){setTimeout(runBoard,reduce?0:450);io.disconnect()}},{threshold:.15});
+io.observe($('board'));
+
+const STEPS=[
+  {n:'Разбор и бриф',s:'созвон 30 минут',from:1,to:1,cls:'done',t:'День 1'},
+  {n:'Концепция и тексты',s:'структура, оффер, калькулятор',from:2,to:4,cls:'soft',t:'Концепция'},
+  {n:'Дизайн и вёрстка',s:'компьютер и телефон',from:5,to:9,cls:'',t:'Дизайн и вёрстка'},
+  {n:'Калькулятор и автоматизация',s:'бот, CRM, КП в PDF',from:10,to:12,cls:'',t:'Бот, CRM, КП'},
+  {n:'Запуск и обучение',s:'второй созвон 30 минут',from:13,to:14,cls:'done',t:'Запуск'}
+];
+$('gdays').innerHTML=daysHtml('');
+$('grows').innerHTML=STEPS.map(s=>`<div class="grid14 grow"><span class="grow__n"><b>${s.n}</b><span>${s.s}</span></span><span class="bar ${s.cls}" style="--d:${s.from+1}/${s.to+2};--m:${s.from}/${s.to+1}">${s.t}</span></div>`).join('');
+
+const dlg=$('viewer'),frame=$('vwFrame'),stage=$('vwStage');
+let cur=-1,pushed=false;
+function setFrame(url){const abs=url==='about:blank'?url:new URL(url,location.href).href;try{frame.contentWindow.location.replace(abs)}catch(e){frame.src=abs}}
+function setDev(v){stage.dataset.v=v;document.querySelectorAll('.vw__seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===v))}
+function openCase(k,push=true){
+  const i=CASES.findIndex(c=>c.k===k);if(i<0)return;
+  cur=i;const c=CASES[i];
+  $('vwTitle').textContent=c.n;$('vwNiche').textContent=c.niche;
+  $('vwOpen').href=`cases/${c.dir}/`;
+  $('vwLoad').style.display='';
+  frame.title=`Сайт «${c.n}»`;
+  if(push){history.pushState({view:k},'',`#view-${k}`);pushed=true}
+  else{history.replaceState({view:k},'',`#view-${k}`)}
+  setFrame(`cases/${c.dir}/`);
+  if(!dlg.open){dlg.showModal()}
+}
+frame.addEventListener('load',()=>{$('vwLoad').style.display='none';
+  if(!dlg.open){try{if(frame.contentWindow.location.href!=='about:blank')setFrame('about:blank')}catch(e){}}});
+function closeCase(fromPop){
+  if(!dlg.open)return;
+  dlg.close();setFrame('about:blank');
+  if(fromPop)return;
+  const back=cur>=0?`#case-${CASES[cur].k}`:'#cases';
+  if(pushed){pushed=false;history.back()}else history.replaceState(null,'',back);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;e.preventDefault();openCase(b.dataset.view)});
+$('vwClose').addEventListener('click',()=>closeCase());
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeCase()});
+$('vwPrev').addEventListener('click',()=>openCase(CASES[(cur+CASES.length-1)%CASES.length].k,false));
+$('vwNext').addEventListener('click',()=>openCase(CASES[(cur+1)%CASES.length].k,false));
+document.querySelectorAll('.vw__seg button').forEach(b=>b.addEventListener('click',()=>setDev(b.dataset.dev)));
+addEventListener('popstate',()=>{const m=location.hash.match(/^#view-(\w+)/);if(m){openCase(m[1],false)}else{pushed=false;closeCase(true)}});
+const start=location.hash.match(/^#view-(\w+)/);if(start)openCase(start[1],false);
+
+const mbar=$('mbar'),hero=document.querySelector('.hero'),cta=$('contact');
+addEventListener('scroll',()=>{const h=hero.getBoundingClientRect().bottom<0,c=cta.getBoundingClientRect().top<innerHeight;mbar.classList.toggle('on',h&&!c)},{passive:true});
+</script>
+</body>
+</html>

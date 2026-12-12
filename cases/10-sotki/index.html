@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шесть соток — хозблоки, беседки и дачные постройки за один день</title>
+<meta name="description" content="Расставьте постройки на плане участка: хозблок, беседка, туалет, душ, дровник, навес. Цена считается сразу. Привозим и собираем за один день.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f7fbf1;
+  --ink:#123a22;
+  --mute:#48654f;
+  --lawn:#62b356;
+  --lawn-d:#57a74c;
+  --hedge:#1f6b3a;
+  --sun:#ffd23f;
+  --soil:#6d4a2c;
+  --soil-d:#573a21;
+  --wood:#e9c48c;
+  --pink:#ff6f91;
+  --line:#d5e6cb;
+  --font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Segoe Print",cursive;
+  --pad:clamp(16px,3.4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:17.5px;line-height:1.5;font-weight:500;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+h1,h2{font-weight:900;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,62px);line-height:1}
+.sub{margin-top:14px;max-width:50ch;color:var(--mute);font-size:clamp(17px,1.3vw,19.5px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border:0;border-radius:18px;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #d9a800;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d9a800}
+.btn:active{transform:translateY(5px);box-shadow:none}
+
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.logo i{display:grid;grid-template-columns:repeat(3,9px);gap:3px}
+.logo i b{height:9px;border-radius:2px;background:var(--lawn)}
+.logo i b:nth-child(5){background:var(--sun)}
+.top nav{display:flex;gap:28px;font-size:16.5px;font-weight:700}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--hedge)}
+.top__tel{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+
+.hero{padding:clamp(6px,1vw,14px) 0 clamp(50px,6vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(20px,3vw,46px);align-items:start}
+.hero h1{font-size:clamp(32px,3.7vw,52px);line-height:.98}
+.hero__lead{margin-top:12px;color:var(--mute);font-size:17px;max-width:40ch}
+.items{margin-top:18px;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 6px 8px 0;cursor:pointer}
+.item i{width:44px;height:26px;border-radius:13px;background:#cfdcc8;position:relative;transition:background .2s}
+.item i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.item[aria-pressed=true] i{background:var(--lawn)}
+.item[aria-pressed=true] i::after{transform:translateX(18px)}
+.item b{font-weight:800;font-size:17px;line-height:1.2}
+.item b small{font-weight:600;font-size:14.5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.item em{font-style:normal;font-weight:800;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item:hover b{color:var(--hedge)}
+.bill{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:3px 16px;font-size:16px;color:var(--mute)}
+.bill span:nth-child(even){text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.bill .free{color:var(--hedge)}
+.total{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.total b{font-weight:900;font-size:clamp(34px,3.2vw,46px);letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -36px rgba(18,58,34,.7)}
+.plot text{font-family:var(--hand)}
+.plot .slot{cursor:pointer}
+.plot .ghost{opacity:.75;transition:opacity .15s}
+.plot .ghost:hover{opacity:1}
+.plot .drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes drop{from{transform:scale(1.5);opacity:0}}
+.plot__hint{margin-top:12px;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1.1;color:var(--hedge);text-align:right}
+
+section{padding:clamp(64px,8vw,116px) 0}
+
+.bed{background:var(--soil);color:#fff;position:relative;padding-bottom:0;overflow:hidden;
+  background-image:radial-gradient(circle,var(--soil-d) 0 2px,transparent 2.6px),radial-gradient(circle,#7f5936 0 1.6px,transparent 2.2px);background-size:34px 30px,46px 38px;background-position:0 0,17px 12px}
+.bed .sub{color:#ecd9c3}
+.markers{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.1vw,16px);align-items:end}
+.marker{position:relative;background:#fffdf4;color:var(--ink);border-radius:16px 16px 4px 4px;padding:16px 14px 74px;transform:rotate(var(--r,0deg));transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 58px),50% 100%,0 calc(100% - 58px));transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.marker:hover{transform:rotate(0deg) translateY(-10px)}
+.marker h3{font-weight:900;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.03em;line-height:1.05}
+.marker__s{margin-top:4px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:var(--hedge)}
+.marker p{margin-top:8px;font-size:14px;line-height:1.35;color:var(--mute)}
+.marker b{display:block;margin-top:10px;font-weight:900;font-size:18px;white-space:nowrap}
+.marker button{margin-top:8px;width:100%;min-height:40px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:800;font-size:14.5px;cursor:pointer}
+.marker button[aria-pressed=true]{background:var(--lawn);border-color:var(--lawn);color:#fff}
+.bed__ground{height:46px;margin-top:-30px;position:relative;background:var(--soil-d);border-top:6px solid #4a311b}
+
+.day{background:#fff6c9}
+.arc{margin-top:clamp(20px,3vw,40px)}
+.arc svg{display:block;width:100%;height:auto}
+.hours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,30px);margin-top:6px}
+.hour b{display:block;font-weight:900;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.04em;line-height:1}
+.hour h3{margin-top:6px;font-weight:800;font-size:18px;line-height:1.2}
+.hour p{margin-top:4px;font-size:15.5px;color:#5c5a2e;line-height:1.4}
+
+.made .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start}
+.planks{display:grid;gap:10px}
+.plank{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 22px;border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(150,100,40,.12) 120px 122px),var(--wood);color:#3d2a12}
+.plank b{font-weight:900;font-size:19px;letter-spacing:-.02em}
+.plank span{font-size:16.5px;line-height:1.4}
+
+.ask{background:var(--hedge);color:#fff}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(30px,6vw,100px);align-items:center}
+.ask .sub{color:#cfe8d3}
+.ask__list{margin-top:20px;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.15;color:var(--sun)}
+.form{display:grid;gap:12px}
+.form input{height:60px;padding:0 20px;border-radius:18px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:18px;font-weight:600}
+.form input::placeholder{color:#a9d3b3}
+.form input:focus{outline:none;border-color:#fff}
+.form p{font-size:15px;color:#cfe8d3}
+.done{display:none;font-weight:900;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.form.sent>*:not(.done){display:none}
+.form.sent .done{display:block}
+footer{background:var(--hedge);color:#cfe8d3;font-size:15.5px;border-top:1px solid rgba(255,255,255,.18)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding-top:26px;padding-bottom:84px}
+footer a{color:#fff;font-weight:800;text-decoration:none}
+
+@media (max-width:1100px){
+  .top nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero__panel{display:contents}
+  .hero__head{order:1}
+  .plot{order:2}
+  .hero__ctl{order:3}
+  .markers{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 12px}
+  .made .wrap,.ask .wrap{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  .top .wrap{height:64px}
+  .logo{font-size:22px}
+  .top__tel{font-size:16px}
+  .plot svg{border-radius:14px}
+  .plot__hint{display:none}
+  .plot .lab{display:none}
+  .markers{grid-template-columns:1fr 1fr}
+  .marker{transform:none}
+  .arc{display:none}
+  .hours{grid-template-columns:1fr;gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+  .hour{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 14px;padding:14px 0;border-bottom:1px solid rgba(18,58,34,.2)}
+  .hour b{grid-row:1/3;font-size:28px}
+  .hour h3{margin-top:0}
+  .plank{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>Шесть соток</a>
+    <nav aria-label="Разделы"><a href="#bed">Постройки</a><a href="#day">Один день</a><a href="#made">Из чего</a></nav>
+    <a class="top__tel" href="tel:+74950000010">+7 495 000-00-10</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__panel">
+      <div class="hero__head">
+        <h1>Чего не хватает на ваших шести сотках?</h1>
+        <p class="hero__lead">Включите постройку — она встанет на план. Привезём готовые щиты и соберём всё за один день.</p>
+      </div>
+      <div class="hero__ctl">
+        <div class="items" id="items"></div>
+        <div class="bill" id="bill" aria-live="polite"></div>
+        <div class="total"><b id="total"></b><a class="btn" href="#ask">Заказать всё это</a></div>
+      </div>
+    </div>
+    <div class="plot">
+      <div id="plot" role="img" aria-label="План участка 20 на 30 метров с выбранными постройками"></div>
+      <p class="plot__hint">можно нажимать прямо на плане</p>
+    </div>
+  </div>
+</section>
+
+<section class="bed" id="bed">
+  <div class="wrap">
+    <h2>Семь построек на одной грядке</h2>
+    <p class="sub">Размеры на табличках — самые ходовые. Нужен хозблок 2 × 4 или беседка на двенадцать человек — сделаем за те же три дня в цеху.</p>
+    <div class="markers" id="markers"></div>
+  </div>
+  <div class="bed__ground" aria-hidden="true"></div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap">
+    <h2>Утром газон, вечером&nbsp;— хозблок</h2>
+    <p class="sub">На участке работаем один день. Вам не нужно брать отпуск и неделю кормить бригаду.</p>
+    <div class="arc" aria-hidden="true">
+      <svg viewBox="0 0 1300 250"><path d="M130 236C330 40 970 40 1170 236" fill="none" stroke="#123a22" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>
+        <g fill="#ffd23f" stroke="#123a22" stroke-width="3"><circle cx="130" cy="236" r="16"/><circle cx="390" cy="118" r="24"/><circle cx="650" cy="89" r="32"/><circle cx="910" cy="118" r="24"/><circle cx="1170" cy="236" r="16"/></g>
+        <g stroke="#123a22" stroke-width="3" stroke-linecap="round"><path d="M650 40v-14M603 56l-10-10M697 56l10-10M592 89h-14M708 89h14"/></g></svg>
+    </div>
+    <div class="hours">
+      <div class="hour"><b>8:00</b><h3>Выезжаем</h3><p>Щиты, кровля и блоки уже в машине. Водитель звонит за час.</p></div>
+      <div class="hour"><b>10:00</b><h3>Ставим блоки</h3><p>Выставляем основание по уровню. Копать и лить бетон не нужно.</p></div>
+      <div class="hour"><b>12:00</b><h3>Собираем стены</h3><p>Щиты стягиваем на болты. Постройку можно будет разобрать и перевезти.</p></div>
+      <div class="hour"><b>15:00</b><h3>Кроем крышу</h3><p>Ондулин или профлист в цвет дома. Ставим дверь и замок.</p></div>
+      <div class="hour"><b>17:00</b><h3>Сдаём</h3><p>Убираем обрезки, вы проверяете и платите остаток.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="made" id="made">
+  <div class="wrap">
+    <div>
+      <h2>Из чего делаем</h2>
+      <p class="sub">Постройка стоит на улице круглый год, поэтому экономить на доске и пропитке нельзя.</p>
+    </div>
+    <div class="planks">
+      <div class="plank"><b>Доска</b><span>Строганая, камерной сушки. Не ведёт, не трескается, занозу не посадишь.</span></div>
+      <div class="plank"><b>Каркас</b><span>Брусок 50 × 50, в беседках и навесах — брус 100 × 100.</span></div>
+      <div class="plank"><b>Пропитка</b><span>Антисептик в два слоя уже в цене. Цвет выбираете из шести.</span></div>
+      <div class="plank"><b>Оплата</b><span>2 000 ₽ при заказе, остальное после сборки на участке.</span></div>
+      <div class="plank"><b>Гарантия</b><span>Два года. Перекосило дверь или потекла крыша — приедем и исправим.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div>
+      <h2>Пришлите фото участка&nbsp;— подскажем, что куда поставить</h2>
+      <p class="sub">Отметим место под каждую постройку с отступами от забора и назовём день приезда.</p>
+      <div class="ask__list" id="askList" aria-live="polite"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
+      <input name="place" type="text" placeholder="СНТ или посёлок" aria-label="СНТ или посёлок">
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p>Перезвоним в течение 20 минут. Фото участка удобнее прислать в мессенджер.</p>
+      <div class="done" role="status">Заявка у менеджера. Перезвоним в течение 20 минут.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Шесть соток. Дачные постройки</span><span>Цех: Раменское, Садовая ул., 10. Каждый день с 9 до 20</span><a href="tel:+74950000010">+7 495 000-00-10</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const ITEMS=[
+  {k:'hoz',n:'Хозблок',s:'3 × 2 м',p:39000,d:'Вагонка, пол из доски 25 мм, дверь с замком',box:[780,56,90,60],lab:[872,152,'end']},
+  {k:'bes',n:'Беседка',s:'3 × 3 м',p:84000,d:'Шестигранная, стол и лавки на восьмерых',box:[508,218,104,104],lab:[560,206,'middle']},
+  {k:'wc',n:'Туалет',s:'1 × 1,2 м',p:19500,d:'Сиденье, вентиляция, ставится на яму или бак',box:[726,56,30,36],lab:[760,122,'end']},
+  {k:'sh',n:'Летний душ',s:'1 × 1 м',p:17000,d:'Бак на 100 литров и раздевалка',box:[672,58,30,30],lab:[687,46,'middle']},
+  {k:'dr',n:'Дровник',s:'2 × 1 м',p:14000,d:'На два куба дров, продувается со всех сторон',box:[330,44,60,30],lab:[402,68,'start']},
+  {k:'nav',n:'Навес для машины',s:'3 × 5 м',p:68000,d:'Брус 100 × 100, поликарбонат, под кроссовер',box:[52,410,90,150],lab:[150,500,'start']},
+  {k:'sand',n:'Песочница',s:'1,5 × 1,5 м',p:9500,d:'С крышкой-лавочкой, шлифованная доска',box:[336,318,45,45],lab:[392,350,'start']}
+];
+const on=new Set(['hoz','wc']);let last='';
+const SH=(inner)=>`<g transform="translate(6 8)" opacity=".24" fill="#0b2a12">${inner}</g>`;
+function draw(it){
+  const [x,y,w,h]=it.box;
+  if(it.k==='hoz')return SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`)+`<rect x="${x}" y="${y}" width="${w}" height="${h/2}" fill="#f4d7a4"/><rect x="${x}" y="${y+h/2}" width="${w}" height="${h/2}" fill="#dcb276"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#7a5527" stroke-width="2.5"/><path d="M${x} ${y+h/2}h${w}" stroke="#7a5527" stroke-width="2.5"/><path d="M${x+18} ${y}v${h}M${x+36} ${y}v${h}M${x+54} ${y}v${h}M${x+72} ${y}v${h}" stroke="#7a5527" stroke-width="1" opacity=".45"/>`;
+  if(it.k==='wc')return SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#e9c48c" stroke="#7a5527" stroke-width="2.5"/><path d="M${x+15} ${y+24}l-6-6a4 4 0 0 1 6-5a4 4 0 0 1 6 5z" fill="#ff6f91"/>`;
+  if(it.k==='sh')return SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#e9c48c" stroke="#7a5527" stroke-width="2.5"/><circle cx="${x+15}" cy="${y+15}" r="10" fill="#6cc3ee" stroke="#2f7fa8" stroke-width="2.5"/>`;
+  if(it.k==='dr'){let c='';for(let i=0;i<6;i++)c+=`<circle cx="${x+8+i*9}" cy="${y+h+5}" r="4" fill="#f4d7a4" stroke="#7a5527" stroke-width="1.5"/>`;return SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`)+c+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#dcb276" stroke="#7a5527" stroke-width="2.5"/><path d="M${x} ${y+10}h${w}M${x} ${y+20}h${w}" stroke="#7a5527" stroke-width="1" opacity=".5"/>`}
+  if(it.k==='bes'){const cx=x+w/2,cy=y+h/2,R=w/2;let p=[],o='';for(let i=0;i<6;i++){const a=(i*60-30)*Math.PI/180;p.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
+    const pts=p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+    p.forEach((q,i)=>{const n=p[(i+1)%6];o+=`<path d="M${cx} ${cy}L${q[0].toFixed(1)} ${q[1].toFixed(1)}L${n[0].toFixed(1)} ${n[1].toFixed(1)}Z" fill="${['#f4d7a4','#e9c48c','#dcb276','#cfa164','#dcb276','#e9c48c'][i]}" stroke="#7a5527" stroke-width="2"/>`});
+    return SH(`<polygon points="${pts}"/>`)+o+`<circle cx="${cx}" cy="${cy}" r="7" fill="#7a5527"/>`}
+  if(it.k==='nav')return `<rect x="${x+18}" y="${y+22}" width="54" height="108" rx="16" fill="#f3f6f8" stroke="#52616b" stroke-width="2.5"/><rect x="${x+24}" y="${y+46}" width="42" height="20" rx="5" fill="#8fb7cc"/><rect x="${x+24}" y="${y+96}" width="42" height="14" rx="4" fill="#8fb7cc"/>`+SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#cfeeff" opacity=".62"/><path d="M${x} ${y+30}h${w}M${x} ${y+60}h${w}M${x} ${y+90}h${w}M${x} ${y+120}h${w}" stroke="#fff" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#7a5527" stroke-width="3"/><g fill="#7a5527"><rect x="${x-3}" y="${y-3}" width="10" height="10"/><rect x="${x+w-7}" y="${y-3}" width="10" height="10"/><rect x="${x-3}" y="${y+h-7}" width="10" height="10"/><rect x="${x+w-7}" y="${y+h-7}" width="10" height="10"/></g>`;
+  return SH(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#f6e3a1" stroke="#c9974e" stroke-width="7"/><circle cx="${x+15}" cy="${y+16}" r="6" fill="#ff6f91"/><path d="M${x+24} ${y+32}l10-8" stroke="#3f8fd0" stroke-width="4" stroke-linecap="round"/>`;
+}
+function plot(){
+  let o=`<defs><pattern id="mow" width="120" height="600" patternUnits="userSpaceOnUse"><rect width="60" height="600" fill="#62b356"/><rect x="60" width="60" height="600" fill="#57a74c"/></pattern><pattern id="grv" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ddd6c6"/><circle cx="4" cy="4" r="1.5" fill="#b9b09d"/><circle cx="11" cy="10" r="1.5" fill="#c9c1ae"/></pattern></defs>`;
+  o+=`<rect x="-40" y="-52" width="980" height="700" fill="#3d8f45"/><rect width="900" height="600" fill="url(#mow)"/>`;
+  o+=`<rect x="36" y="394" width="150" height="206" fill="url(#grv)"/><path d="M180 300v130c0 60 70 80 70 170" fill="none" stroke="url(#grv)" stroke-width="30" stroke-linecap="round"/>`;
+  o+=`<g>${SH('<rect x="60" y="60" width="240" height="210" rx="4"/>')}<rect x="60" y="60" width="240" height="105" fill="#f3efe8"/><rect x="60" y="165" width="240" height="105" fill="#d9d3c8"/><rect x="60" y="60" width="240" height="210" rx="4" fill="none" stroke="#6f695f" stroke-width="3"/><path d="M60 165h240" stroke="#6f695f" stroke-width="3"/><rect x="228" y="96" width="22" height="22" fill="#b0463a" stroke="#6f695f" stroke-width="2"/><rect x="150" y="270" width="60" height="32" fill="#e9c48c" stroke="#7a5527" stroke-width="2.5"/></g>`;
+  o+=`<text x="118" y="226" font-size="34" font-weight="700" fill="#6f695f">ваш дом</text>`;
+  [[620,392],[700,392],[780,392]].forEach(([x,y])=>{o+=`<rect x="${x}" y="${y}" width="58" height="172" rx="5" fill="#7a5230"/>`;for(let i=0;i<7;i++)o+=`<circle cx="${x+17}" cy="${y+16+i*23}" r="6.5" fill="#8fd16a"/><circle cx="${x+41}" cy="${y+16+i*23}" r="6.5" fill="#7cc45a"/>`});
+  [[430,128,36],[536,92,28],[458,476,38],[356,534,26],[250,360,22]].forEach(([x,y,r],i)=>{o+=`<circle cx="${x+5}" cy="${y+7}" r="${r}" fill="#0b2a12" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f8a3e"/><circle cx="${x-r*.3}" cy="${y-r*.25}" r="${r*.5}" fill="#3f9d4c"/>`;if(i<3)o+=`<circle cx="${x+r*.4}" cy="${y+r*.1}" r="4" fill="#e8413c"/><circle cx="${x-r*.1}" cy="${y+r*.5}" r="4" fill="#e8413c"/><circle cx="${x+r*.1}" cy="${y-r*.55}" r="4" fill="#e8413c"/>`});
+  for(let i=0;i<7;i++)o+=`<circle cx="${318+i*0}" cy="${120+i*22}" r="7" fill="${i%2?'#ff6f91':'#ffd23f'}"/><circle cx="${318}" cy="${120+i*22}" r="2.5" fill="#fff"/>`;
+  o+=`<rect x="8" y="8" width="884" height="584" rx="6" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="16 9"/><path d="M196 592h74" stroke="#57a74c" stroke-width="10"/><path d="M196 592a74 74 0 0 1 74-74" fill="none" stroke="#fff" stroke-width="3"/>`;
+  ITEMS.forEach(it=>{const [x,y,w,h]=it.box,cx=x+w/2,cy=y+h/2;
+    if(on.has(it.k))o+=`<g class="slot${last===it.k?' drop':''}" data-k="${it.k}"><title>${it.n}: убрать</title>${draw(it)}</g><text class="lab" x="${it.lab[0]}" y="${it.lab[1]}" text-anchor="${it.lab[2]}" font-size="28" font-weight="700" fill="#fff" paint-order="stroke" stroke="#1f6b3a" stroke-width="6" stroke-linejoin="round">${it.n.toLowerCase().replace(' для машины','').replace('летний ','')} ${it.s.replace(' м','').replace(/ /g,'')}</text>`;
+    else o+=`<g class="slot ghost" data-k="${it.k}"><title>${it.n}: поставить</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M${cx-7} ${cy}h14M${cx} ${cy-7}v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`});
+  o+=`<text x="450" y="-14" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">30 метров</text><text x="-12" y="300" font-size="34" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 -12 300)">20 метров</text><text x="286" y="632" font-size="30" font-weight="700" fill="#fff">калитка</text>`;
+  return `<svg viewBox="-40 -52 980 700">${o}</svg>`;
+}
+function sum(){const items=ITEMS.filter(i=>on.has(i.k)),s=items.reduce((a,i)=>a+i.p,0),ship=!items.length?0:items.length>=3?0:6000;return {items,s,ship,t:s+ship}}
+$('items').innerHTML=ITEMS.map(i=>`<button type="button" class="item" data-k="${i.k}"><i aria-hidden="true"></i><b>${i.n}<small>${i.s}</small></b><em>${rub(i.p)}</em></button>`).join('');
+$('markers').innerHTML=ITEMS.map((i,n)=>`<article class="marker" style="--r:${[-2,1.5,-1,2,-1.5,1,-2][n]}deg"><h3>${i.n}</h3><div class="marker__s">${i.s}</div><p>${i.d}</p><b>${rub(i.p)}</b><button type="button" data-k="${i.k}"></button></article>`).join('');
+function render(){
+  const c=sum();
+  document.querySelectorAll('.item').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
+  document.querySelectorAll('.marker button').forEach(b=>{const v=on.has(b.dataset.k);b.setAttribute('aria-pressed',v);b.textContent=v?'На участке':'Поставить'});
+  $('plot').innerHTML=plot();
+  const w=n=>n===1?'постройка':n<5?'постройки':'построек';
+  $('bill').innerHTML=`<span>${c.items.length} ${w(c.items.length)}</span><span>${rub(c.s)}</span><span>Доставка и сборка за день</span><span class="${c.ship?'':'free'}">${!c.items.length?'—':c.ship?rub(c.ship):'бесплатно'}</span>`+(c.items.length&&c.ship?`<span style="grid-column:1/-1;font-size:14.5px">Добавьте ещё ${3-c.items.length===1?'одну постройку':'две постройки'} — доставка станет бесплатной</span>`:'');
+  $('total').textContent=rub(c.t);
+  $('askList').textContent=c.items.length?c.items.map(i=>i.n.toLowerCase()).join(' + ')+' = '+rub(c.t):'пока ничего не выбрано';
+}
+function toggle(k){if(on.has(k)){on.delete(k);last=''}else{on.add(k);last=k}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)toggle(b.dataset.k)});
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}
+  f.classList.add('sent');const c=sum();
+  window.leadDemo&&leadDemo('дачные постройки',[['Телефон',el.tel.value],['Участок',el.place.value.trim()||'уточнить'],['Постройки',c.items.map(i=>i.n+' '+i.s).join(', ')||'не выбраны'],['Доставка',c.ship?rub(c.ship):'бесплатно'],['Итого',rub(c.t)]],'менеджеру')});
+render();
+</script>
+</body>
+</html>

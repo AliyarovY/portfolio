@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Длинная рука — аренда манипуляторов</title>
+<meta name="description" content="Манипуляторы с КМУ от 3 до 15 тонн. Привезём и сами разгрузим: бытовки, контейнеры, плиты, станки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f3ee;
+  --pink:#ff48b0;
+  --blue:#0078bf;
+  --ink:#1b2a6b;
+  --yellow:#ffe800;
+  --display:"Dela Gothic One",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+main{overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--pink);outline-offset:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+
+.riso{position:relative;overflow:hidden;background:var(--paper);isolation:isolate}
+.riso img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:multiply;position:relative;z-index:1}
+.riso::before{content:"";position:absolute;inset:0;z-index:2;background:var(--blue);mix-blend-mode:screen}
+.riso::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle,var(--pink) 32%,transparent 36%) 0 0/7px 7px;mix-blend-mode:multiply;transform:translate(5px,-4px);opacity:.75}
+.riso--pink::before{background:var(--pink)}
+.riso--pink::after{background:radial-gradient(circle,var(--blue) 30%,transparent 34%) 0 0/6px 6px;opacity:.55}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.logo{font-family:var(--display);font-size:24px;line-height:.9;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--pink)}
+.top nav{display:flex;gap:26px;font-weight:700;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--pink)}
+.top .tel{font-family:var(--display);font-size:20px;text-decoration:none;background:var(--yellow);padding:6px 12px;transform:rotate(-2deg);display:inline-block;white-space:nowrap}
+
+.hero{position:relative;padding:20px 0 120px;overflow:hidden}
+.hero__title{font-family:var(--display);font-size:clamp(48px,9.4vw,148px);line-height:.86;letter-spacing:-.02em;position:relative;z-index:4}
+.hero__title .l1{display:block;color:var(--blue);mix-blend-mode:multiply}
+.hero__title .l2{display:block;color:var(--pink);mix-blend-mode:multiply;margin-left:.55em;margin-top:-.04em;white-space:nowrap}
+.hero__photo{position:absolute;right:36px;top:40px;width:min(52vw,700px);aspect-ratio:1/1;z-index:1;transform:rotate(3deg)}
+.hero__body{position:relative;z-index:4;margin-top:60px;display:grid;grid-template-columns:minmax(0,420px);gap:26px}
+.hero__body p{font-size:20px;font-weight:600;background:var(--paper);padding:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;font:800 17px var(--body);color:#fff;background:var(--ink);border:0;cursor:pointer;text-decoration:none;box-shadow:6px 6px 0 var(--pink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pink)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--pink)}
+.stamp{position:absolute;z-index:5;right:24%;top:56%;width:170px;height:170px;border-radius:50%;border:4px solid var(--pink);color:var(--pink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:19px;line-height:1.05;transform:rotate(-14deg);mix-blend-mode:multiply;background:rgba(245,243,238,.6)}
+.stamp::before{content:"";position:absolute;inset:8px;border-radius:50%;border:2px dashed var(--pink)}
+
+.ticker{background:var(--blue);color:var(--paper);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -20px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.ticker__in{display:inline-flex;gap:46px;padding:14px 0;font-family:var(--display);font-size:26px;animation:tick 32s linear infinite}
+.ticker__in span::after{content:"✳";margin-left:46px;color:var(--yellow)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:130px 0}
+h2{font-family:var(--display);font-size:clamp(44px,6.4vw,96px);line-height:.9;letter-spacing:-.015em;max-width:12ch}
+h2 .pk{color:var(--pink)}
+.sub{margin-top:20px;max-width:50ch;font-size:18px;font-weight:600}
+
+.lift{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;margin-top:64px;align-items:start}
+.things{display:flex;flex-wrap:wrap;gap:12px}
+.thing{font:800 17px var(--body);color:var(--ink);background:transparent;border:3px solid var(--ink);padding:12px 18px;border-radius:40px;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.thing:nth-child(3n){transform:rotate(-2deg)}
+.thing:nth-child(4n){transform:rotate(1.5deg)}
+.thing small{font-weight:600;opacity:.75;margin-left:6px}
+.thing[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.thing:hover{background:var(--yellow)}
+.thing[aria-pressed=true]:hover{background:var(--pink)}
+.ans{position:relative;background:var(--ink);color:var(--paper);padding:34px 34px 36px;box-shadow:12px 12px 0 var(--blue)}
+.ans__k{font-family:var(--display);font-size:clamp(56px,6vw,88px);line-height:.9;color:var(--yellow)}
+.ans__k small{font-size:.4em;margin-left:6px;color:var(--paper)}
+.ans__lbl{margin-top:6px;font-weight:700;color:#b9c3ee}
+.ans dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-weight:600}
+.ans dt{color:#b9c3ee}
+.ans dd{font-weight:800}
+.ans__price{margin-top:24px;padding-top:20px;border-top:2px dashed rgba(245,243,238,.4);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ans__price b{font-family:var(--display);font-size:34px;color:var(--pink)}
+.ans__tip{margin-top:16px;font-size:15px;color:#d3d9f5}
+
+.zine{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:70px}
+.zine figure{position:relative}
+.zine figcaption{position:absolute;z-index:6;font-weight:800;font-size:15px;background:var(--yellow);padding:6px 10px;color:var(--ink)}
+.z1{grid-column:1/8;aspect-ratio:4/3;transform:rotate(-1.5deg)}
+.z1 figcaption{left:-10px;bottom:22px}
+.z2{grid-column:8/13;aspect-ratio:4/5;margin-top:80px;transform:rotate(2deg)}
+.z2 figcaption{right:-8px;top:20px}
+.z3{grid-column:2/7;aspect-ratio:1/1;margin-top:-40px;transform:rotate(1deg)}
+.z3 figcaption{left:16px;top:-14px}
+.z4{grid-column:7/13;aspect-ratio:3/2;transform:rotate(-2deg)}
+.z4 figcaption{right:20px;bottom:-14px}
+.zine__note{grid-column:2/7;font-family:var(--display);font-size:30px;line-height:1.05;color:var(--blue);transform:rotate(-2deg);margin-top:10px}
+
+.park{background:var(--blue);color:var(--paper)}
+.park h2 .pk{color:var(--yellow)}
+.trucks{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.truck{background:var(--paper);color:var(--ink);padding:16px 16px 22px;box-shadow:8px 8px 0 var(--ink)}
+.truck:nth-child(2){transform:translateY(40px)}
+.truck .riso{aspect-ratio:4/3}
+.truck h3{margin-top:18px;font-family:var(--display);font-size:30px;line-height:1}
+.truck ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-weight:600;font-size:15px}
+.truck li{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dotted rgba(27,42,107,.35);padding-bottom:5px}
+.truck li b{font-weight:800}
+.truck__price{margin-top:16px;font-family:var(--display);font-size:28px;color:var(--pink)}
+.truck__price small{font-family:var(--body);font-weight:700;font-size:14px;color:var(--ink)}
+
+.call{position:relative}
+.call__grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.call__tel{display:inline-block;margin-top:30px;font-family:var(--display);font-size:clamp(36px,4.8vw,66px);line-height:1;text-decoration:none;color:var(--paper);background:var(--pink);padding:10px 16px;transform:rotate(-2deg)}
+.call p{margin-top:24px;max-width:40ch;font-weight:600}
+form{display:grid;gap:16px;background:#fff;padding:30px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--yellow)}
+.in{display:grid;gap:6px;font-weight:800;font-size:14px}
+.in input,.in textarea{width:100%;padding:14px 16px;font:600 17px var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0}
+.in textarea{min-height:96px;resize:vertical}
+.in input:focus,.in textarea:focus{outline:none;border-color:var(--pink);background:#fff}
+.ok{display:none;font-family:var(--display);font-size:26px;line-height:1.1;color:var(--pink)}
+form.sent .ok{display:block}
+form.sent > :not(.ok){display:none}
+footer{border-top:3px solid var(--ink);padding:26px 0 36px;font-weight:700;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .hero__photo{position:relative;right:auto;top:auto;width:100%;margin-top:-40px;aspect-ratio:4/3}
+  .stamp{right:20px;top:auto;bottom:40px;width:130px;height:130px;font-size:15px}
+  .lift,.call__grid{grid-template-columns:1fr}
+  .trucks{grid-template-columns:1fr}
+  .truck:nth-child(2){transform:none}
+  .zine{grid-template-columns:1fr}
+  .zine figure,.zine__note{grid-column:1/-1;margin-top:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .top nav{display:none}
+  .top .tel{font-size:15px}
+  section{padding:90px 0}
+  .hero__title .l2{margin-left:.3em}
+  .ans{padding:26px 22px}
+  form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker__in{animation:none}*{transition:none!important}}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Длинная<br><span>рука</span></a>
+    <nav><a href="#lift">Что поднимем</a><a href="#park">Машины</a><a href="#call">Заказать</a></nav>
+    <a class="tel" href="tel:+74950000002">+7 495 000-00-02</a>
+  </header>
+</div>
+
+<main id="top">
+<section class="hero" style="padding-top:20px">
+  <div class="wrap">
+    <h1 class="hero__title"><span class="l1">Привезём</span><span class="l2">и&nbsp;разгрузим</span></h1>
+    <div class="hero__body">
+      <p>Манипуляторы с крановой установкой от 3 до 15 тонн. Один водитель-оператор: сам погрузил, сам довёз, сам поставил куда нужно.</p>
+      <div><a class="btn" href="#lift">Посчитать мой груз</a></div>
+    </div>
+  </div>
+  <div class="hero__photo riso"><img src="img/container.jpg" alt="Манипулятор снимает контейнер с площадки"></div>
+  <div class="stamp" aria-hidden="true">подача<br>от 2 часов</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker__in">
+  <span>Бытовки</span><span>Контейнеры 20 футов</span><span>Кирпич на поддонах</span><span>ЖБ кольца</span><span>Станки</span><span>Катера</span><span>Плиты перекрытия</span><span>Сейфы</span>
+  <span>Бытовки</span><span>Контейнеры 20 футов</span><span>Кирпич на поддонах</span><span>ЖБ кольца</span><span>Станки</span><span>Катера</span><span>Плиты перекрытия</span><span>Сейфы</span>
+</div></div>
+
+<section id="lift">
+  <div class="wrap">
+    <h2>Что везём? <span class="pk">Выберите</span></h2>
+    <p class="sub">Подскажем, какая стрела нужна и сколько это стоит. Вылет считаем от борта машины до точки, где груз встанет.</p>
+    <div class="lift">
+      <div class="things" id="things"></div>
+      <div class="ans" aria-live="polite">
+        <div class="ans__k" id="aK"></div>
+        <div class="ans__lbl" id="aLbl"></div>
+        <dl>
+          <dt>Масса</dt><dd id="aM"></dd>
+          <dt>Нужный вылет</dt><dd id="aR"></dd>
+          <dt>Борт</dt><dd id="aB"></dd>
+        </dl>
+        <div class="ans__price"><span>Минимальный заказ, 4 часа</span><b id="aP"></b></div>
+        <p class="ans__tip" id="aTip"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>Неделя <span class="pk">в&nbsp;работе</span></h2>
+    <div class="zine">
+      <figure class="z1 riso"><img src="img/building.jpg" alt="Манипулятор поднимает поддон на строящееся здание" loading="lazy"><figcaption>Поддоны на третий этаж, Мытищи</figcaption></figure>
+      <figure class="z2 riso riso--pink"><img src="img/tank.jpg" alt="Монтаж ёмкости краном-манипулятором" loading="lazy"><figcaption>Септик 2,4 т в котлован</figcaption></figure>
+      <figure class="z3 riso riso--pink"><img src="img/worker.jpg" alt="Разгрузка металлоконструкций" loading="lazy"><figcaption>Арматура, 46 пачек</figcaption></figure>
+      <figure class="z4 riso"><img src="img/red-yellow.jpg" alt="Тяжёлый манипулятор на аутригерах" loading="lazy"><figcaption>Станок 9 т в цех через ворота</figcaption></figure>
+      <p class="zine__note">Каждый подъём — со стропальщиком и своими стропами</p>
+    </div>
+  </div>
+</section>
+
+<section class="park" id="park">
+  <div class="wrap">
+    <h2>Три машины <span class="pk">на&nbsp;всё</span></h2>
+    <div class="trucks">
+      <article class="truck"><div class="riso riso--pink"><img src="img/sky.jpg" alt="Манипулятор 3 тонны" loading="lazy"></div><h3>Малый 3 т</h3>
+        <ul><li>Стрела<b>10 м</b></li><li>Борт<b>6,2 × 2,4 м</b></li><li>Въезд<b>во дворы, под 3,2 м</b></li></ul>
+        <div class="truck__price">2 300 ₽<small> / час</small></div></article>
+      <article class="truck"><div class="riso"><img src="img/yellow.jpg" alt="Манипулятор 7 тонн" loading="lazy"></div><h3>Средний 7 т</h3>
+        <ul><li>Стрела<b>18 м</b></li><li>Борт<b>7,8 × 2,5 м</b></li><li>Берёт<b>бытовку и 20-футовик</b></li></ul>
+        <div class="truck__price">3 100 ₽<small> / час</small></div></article>
+      <article class="truck"><div class="riso riso--pink"><img src="img/black.jpg" alt="Манипулятор 15 тонн" loading="lazy"></div><h3>Тяжёлый 15 т</h3>
+        <ul><li>Стрела<b>26 м с удлинителем</b></li><li>Борт<b>9,5 × 2,5 м</b></li><li>Берёт<b>станки, ЖБИ, катера</b></li></ul>
+        <div class="truck__price">4 400 ₽<small> / час</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="wrap call__grid">
+    <div>
+      <h2>Нужна рука? <span class="pk">Звоните</span></h2>
+      <a class="call__tel" href="tel:+74950000002">+7 495 000-00-02</a>
+      <p>С 7 до 23, без выходных. Москва и 100 км от МКАД. Оплата картой, по счёту или наличными водителю.</p>
+    </div>
+    <form id="form" novalidate>
+      <label class="in">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"></label>
+      <label class="in">Откуда и куда<input name="route" placeholder="Например: Химки → Зеленоград"></label>
+      <label class="in">Что везём<textarea name="what" id="what"></textarea></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="ok" role="status">Готово! Перезвоним за 10 минут и назовём время подачи.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Длинная рука</span><span>Москва, Ленинградское шоссе, 300, площадка 7</span></div></footer>
+
+<script>
+const items=[
+  {n:"Бытовка",m:2.8,r:6,tip:"Нужны строповочные петли на углах. Если их нет — возьмём траверсу."},
+  {n:"Контейнер 20 футов",m:2.3,r:5,tip:"Пустой. Гружёный — до 7 т, тогда нужен тяжёлый манипулятор."},
+  {n:"Кирпич, 10 поддонов",m:13,r:8,tip:"Разгрузим по поддону прямо на перекрытие или вдоль забора."},
+  {n:"ЖБ кольца, 6 шт.",m:3.6,r:7,tip:"Поставим в котлован колодца одно на другое."},
+  {n:"Станок",m:9,r:4,tip:"Заведём в цех через ворота на роликовых тележках."},
+  {n:"Катер",m:1.8,r:9,tip:"Спустим на воду со стапеля, стропы мягкие — корпус не поцарапаем."},
+  {n:"Плиты перекрытия",m:2.9,r:12,tip:"Одна плита ПК 6 м. Подъём на высоту до 3 этажа."},
+  {n:"Сейф",m:0.6,r:5,tip:"Поднимем до окна 2 этажа, дальше — такелажники."},
+  {n:"Металл в пачках",m:5,r:6,tip:"Арматура, профиль, трубы до 12 м — везём с выносом."}
+];
+const trucks=[
+  {n:"Малый 3 т",q:3,r:10,b:"6,2 м",p:2300,k:"3 т"},
+  {n:"Средний 7 т",q:7,r:18,b:"7,8 м",p:3100,k:"7 т"},
+  {n:"Тяжёлый 15 т",q:15,r:26,b:"9,5 м",p:4400,k:"15 т"}
+];
+const capAt=(t,R)=>t.q*Math.min(1,2.2/Math.max(R,2.2)*1.6);
+const $=id=>document.getElementById(id);
+const box=$('things');
+items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='thing';b.setAttribute('aria-pressed',i===0);
+  b.innerHTML=`${it.n}<small>${String(it.m).replace('.',',')} т</small>`;b.addEventListener('click',()=>pick(i));box.appendChild(b)});
+function pick(i){
+  [...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const it=items[i];
+  const single=it.n.includes('поддон')||it.n.includes('кольца')||it.n.includes('пачках');
+  const unit=single?Math.min(it.m,it.n.includes('поддон')?1.3:it.n.includes('кольца')?0.6:1.2):it.m;
+  const t=trucks.find(t=>t.r>=it.r&&capAt(t,it.r)>=unit&&t.q*1.2>=it.m)||trucks[2];
+  $('aK').innerHTML=t.k+'<small>КМУ</small>';
+  $('aLbl').textContent=`Подойдёт: ${t.n.toLowerCase()} манипулятор`;
+  $('aM').textContent=String(it.m).replace('.',',')+' т'+(single?` (за подъём ${String(unit).replace('.',',')} т)`:'');
+  $('aR').textContent=it.r+' м';
+  $('aB').textContent=t.b;
+  $('aP').textContent=(t.p*4).toLocaleString('ru-RU')+' ₽';
+  $('aTip').textContent=it.tip;
+  $('what').value=`${it.n}, около ${String(it.m).replace('.',',')} т`;
+}
+pick(0);
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}f.classList.add('sent');
+  window.leadDemo&&leadDemo('манипулятор',[['Телефон',el.tel.value],['Маршрут',el.route.value||'уточнить'],['Груз',el.what.value],['Машина',$('aLbl').textContent.replace('Подойдёт: ','')],['Минимум',$('aP').textContent]])});
+</script>
+</body>
+</html>

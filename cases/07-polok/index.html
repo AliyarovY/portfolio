@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полок — бани под ключ за 21 день</title>
+<meta name="description" content="Строим бани под ключ: парная, моечная, комната отдыха. Подберите размер по числу гостей, выберите дерево и печь — цена считается на сайте.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200..700&family=Neucha&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#e1e8ea;
+  --mist:#c9d6da;
+  --glass:#f2f6f7;
+  --ink:#1f2f39;
+  --mute:#536772;
+  --ember:#df4d27;
+  --honey:#ecba6a;
+  --wood:#b8722e;
+  --bark:#472a16;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:17px;line-height:1.55;font-weight:400;color:var(--ink);background:var(--fog);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+h2{font-weight:250;font-size:clamp(32px,4.8vw,68px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.sub{margin-top:16px;max-width:52ch;color:var(--mute);font-size:clamp(16px,1.3vw,19px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border:0;border-radius:29px;background:var(--ember);color:#fff;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s,transform .12s}
+.btn:hover{background:#c23c18}
+.btn:active{transform:translateY(1px)}
+
+.glass{position:relative;height:min(100svh,900px);min-height:560px;overflow:hidden;background:var(--bark);isolation:isolate}
+.glass svg.room{position:absolute;inset:0;width:100%;height:100%}
+.glass canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.top{position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.top a{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:25px;letter-spacing:-.04em;text-decoration:none}
+.logo i{width:30px;height:20px;border-radius:3px;background:linear-gradient(var(--ink) 0 5px,transparent 5px 10px,var(--ink) 10px 15px,transparent 15px);display:block}
+.top nav{display:flex;gap:30px;font-size:15.5px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.8}
+.top nav a:hover{opacity:1}
+.top__tel{font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap}
+.say{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,54px);z-index:2;pointer-events:none}
+.say__box{pointer-events:auto;max-width:470px;padding:22px 26px 26px;border-radius:26px;background:rgba(232,239,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px -30px rgba(31,47,57,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.say__lead{font-weight:500;font-size:clamp(19px,1.6vw,23px);line-height:1.3;letter-spacing:-.02em}
+.say__row{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.say__hint{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mute)}
+.say__hint i{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);position:relative;display:block;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(12px)}}
+
+section{padding:clamp(70px,9vw,130px) 0}
+
+.fit .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:center}
+.heads{margin-top:30px;display:flex;gap:12px}
+.heads button{width:76px;height:76px;border-radius:50%;border:2px solid var(--mist);background:var(--glass);cursor:pointer;font-weight:300;font-size:32px;letter-spacing:-.04em;transition:background .2s,color .2s,border-color .2s}
+.heads button:hover{border-color:var(--ink)}
+.heads button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.facts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.facts div{padding:13px 0;border-top:1px solid var(--mist);font-size:14.5px;color:var(--mute)}
+.facts b{display:block;font-weight:500;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+.fit__price{margin-top:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:2px solid var(--ink)}
+.fit__price small{display:block;font-size:14.5px;color:var(--mute)}
+.fit__price b{font-weight:250;font-size:clamp(40px,4.6vw,64px);letter-spacing:-.05em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan{border-radius:32px;padding:clamp(14px,2.6vw,36px);background:radial-gradient(120% 90% at 50% 0,#fff1d2,#f4d39a 60%,#e7b973);box-shadow:inset 0 0 0 10px var(--glass),0 40px 70px -50px rgba(31,47,57,.7)}
+.plan svg{display:block;width:100%;height:auto;max-height:560px}
+.plan text{font-family:var(--font);fill:var(--bark)}
+
+.wood{background:var(--glass)}
+.wood__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.boards{margin-top:clamp(34px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.board{position:relative;text-align:left;border:0;cursor:pointer;min-height:340px;padding:26px 24px 24px;border-radius:14px;color:var(--bark);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.board::before{content:"";position:absolute;left:50%;top:26px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:rgba(71,42,22,.35);box-shadow:inset 0 2px 2px rgba(0,0,0,.3)}
+.board--lipa{background:repeating-linear-gradient(92deg,transparent 0 46px,rgba(160,110,50,.16) 46px 48px,transparent 48px 91px,rgba(160,110,50,.1) 91px 92px),linear-gradient(#f6e3bb,#efd3a0)}
+.board--osina{background:repeating-linear-gradient(88deg,transparent 0 38px,rgba(120,120,110,.14) 38px 40px,transparent 40px 70px,rgba(120,120,110,.1) 70px 71px),linear-gradient(#f3efe4,#e6dfce)}
+.board--kedr{background:repeating-linear-gradient(91deg,transparent 0 30px,rgba(120,50,20,.2) 30px 33px,transparent 33px 76px,rgba(120,50,20,.14) 76px 78px),linear-gradient(#e2a66a,#cf8747)}
+.board h3{font-weight:500;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.04em;line-height:1}
+.board p{margin-top:10px;font-size:15px;line-height:1.4;max-width:30ch}
+.board em{margin-top:14px;font-style:normal;font-weight:600;font-size:16px}
+.board[aria-pressed=true]{transform:translateY(-14px);box-shadow:0 30px 40px -24px rgba(223,77,39,.75),0 0 0 3px var(--ember)}
+.board[aria-pressed=true]::after{content:"В вашей парной";position:absolute;right:16px;top:18px;padding:6px 12px;border-radius:14px;background:var(--ember);color:#fff;font-size:13px;font-weight:600}
+.stoves{margin-top:clamp(30px,4vw,50px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:center}
+.stoves b{font-weight:500;font-size:20px;letter-spacing:-.02em}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--mist);background:transparent;cursor:pointer;font-weight:500;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.heat h2{max-width:16ch}
+.therm{position:relative;margin-top:clamp(40px,5vw,70px)}
+.therm__tube{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#9fc4d6,#f1d38d 38%,#ef9a3c 68%,#df4d27);box-shadow:inset 0 0 0 3px var(--glass),0 0 0 1px var(--mist)}
+.therm__tube::after{content:"";position:absolute;right:-12px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--ember);box-shadow:inset 0 0 0 4px var(--glass),0 0 0 1px var(--mist)}
+.steps{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,4fr) minmax(0,6fr) minmax(240px,3fr);margin-top:0}
+.step{position:relative;padding:34px 22px 0 0}
+.step::before{content:"";position:absolute;left:0;top:-22px;width:2px;height:44px;background:var(--ink)}
+.step__d{font-size:14.5px;color:var(--mute)}
+.step__t{font-weight:250;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.05em;line-height:1}
+.step h3{margin-top:10px;font-weight:600;font-size:18px;letter-spacing:-.015em;line-height:1.25}
+.step p{margin-top:6px;font-size:15px;color:var(--mute);max-width:32ch}
+.fix{margin-top:clamp(50px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,50px)}
+.fix div{font-size:15.5px;color:var(--mute)}
+.fix b{display:block;font-weight:500;font-size:21px;letter-spacing:-.025em;color:var(--ink);margin-bottom:6px;line-height:1.2}
+
+.ask{background:var(--ink);color:#e9f0f2}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(30px,6vw,100px);align-items:center}
+.ask h2{color:#fff}
+.ask .sub{color:#a9bcc5}
+.ask__pick{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.ask__pick span{padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.09);font-size:15px}
+.form{display:grid;gap:12px}
+.form input{height:60px;padding:0 24px;border-radius:30px;border:2px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:17px}
+.form input::placeholder{color:#8fa3ad}
+.form input:focus{outline:none;border-color:#fff}
+.form .btn{min-height:60px}
+.form p{font-size:13.5px;color:#8fa3ad;text-align:center}
+.done{display:none;padding:22px 26px;border-radius:26px;background:rgba(255,255,255,.09);font-size:18px;font-weight:500;line-height:1.35}
+.form.sent>*:not(.done){display:none}
+.form.sent .done{display:block}
+footer{background:var(--ink);color:#8fa3ad;font-size:14.5px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding-top:26px;padding-bottom:84px}
+footer a{color:#fff;font-weight:600;text-decoration:none}
+
+@media (max-width:1000px){
+  .top nav{display:none}
+  .fit .wrap,.ask .wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0;border-left:8px solid;border-image:linear-gradient(#9fc4d6,#f1d38d 38%,#ef9a3c 68%,#df4d27) 1}
+  .step::before{display:none}
+  .step{padding:0 0 30px 22px}
+  .step:last-child{padding-bottom:4px}
+  .therm__tube{display:none}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .top .wrap{height:66px}
+  .glass{height:min(92svh,760px)}
+  .glass svg.room{top:-240px;height:calc(100% + 240px)}
+  .say__box{padding:18px 20px 20px;border-radius:22px}
+  .say__hint{display:none}
+  .heads button{width:66px;height:66px;font-size:28px}
+  .boards{grid-template-columns:1fr}
+  .board{min-height:0;padding:54px 20px 22px}
+  .board[aria-pressed=true]{transform:none}
+  .stoves{grid-template-columns:1fr}
+  .fix{grid-template-columns:1fr}
+  .plan{border-radius:22px;box-shadow:inset 0 0 0 6px var(--glass)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<main id="top">
+<section class="glass" style="padding:0" aria-label="Запотевшее окно парной">
+  <svg class="room" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lamp" cx="62%" cy="10%" r="85%"><stop offset="0" stop-color="#f4bd66"/><stop offset=".5" stop-color="#dc9440"/><stop offset="1" stop-color="#a55c20"/></radialGradient>
+      <radialGradient id="fire" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ff9a2e"/><stop offset="1" stop-color="#d1381a"/></radialGradient>
+      <radialGradient id="hot" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#ff6a2a"/><stop offset="1" stop-color="#6d625c"/></radialGradient>
+      <pattern id="planks" width="96" height="900" patternUnits="userSpaceOnUse"><rect width="96" height="900" fill="none"/><path d="M95 0v900" stroke="#8d5220" stroke-width="3" opacity=".55"/><path d="M30 0v900M62 0v900" stroke="#fff" stroke-width="1" opacity=".12"/></pattern>
+    </defs>
+    <rect width="1440" height="900" fill="url(#lamp)"/>
+    <rect width="1440" height="900" fill="url(#planks)"/>
+    <rect y="790" width="1440" height="110" fill="#7c4519"/>
+    <path d="M0 790h1440" stroke="#55300f" stroke-width="6"/>
+    <g fill="#f8dca4" stroke="#a5692b" stroke-width="3">
+      <rect x="1090" y="318" width="370" height="26" rx="6"/><rect x="1090" y="372" width="370" height="26" rx="6"/><rect x="1090" y="426" width="370" height="26" rx="6"/>
+    </g>
+    <rect x="930" y="520" width="530" height="40" rx="6" fill="#fbe5b6" stroke="#a5692b" stroke-width="3"/>
+    <rect x="930" y="560" width="530" height="34" fill="#d59a4f"/>
+    <rect x="850" y="676" width="610" height="40" rx="6" fill="#f6d79d" stroke="#a5692b" stroke-width="3"/>
+    <rect x="850" y="716" width="610" height="74" fill="#c98b42"/>
+    <path d="M1000 716v74M1200 716v74M1380 716v74" stroke="#a5692b" stroke-width="4"/>
+    <g>
+      <ellipse cx="1190" cy="664" rx="74" ry="16" fill="#7b4a1f"/>
+      <path d="M1122 594h136l-10 74h-116z" fill="#c68845" stroke="#6b3d16" stroke-width="4"/>
+      <path d="M1126 618h128M1129 644h122" stroke="#6b3d16" stroke-width="5"/>
+      <path d="M1250 574l70-66" stroke="#6b3d16" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="1246" cy="580" rx="26" ry="14" fill="#8a5122"/>
+    </g>
+    <g transform="translate(790 -40)">
+      <path d="M520 150v70" stroke="#6b3d16" stroke-width="5"/>
+      <g fill="#4f7d3a"><ellipse cx="520" cy="300" rx="46" ry="84"/><ellipse cx="492" cy="330" rx="30" ry="64" transform="rotate(14 492 330)"/><ellipse cx="548" cy="330" rx="30" ry="64" transform="rotate(-14 548 330)"/></g>
+      <g fill="#6d9d4d"><ellipse cx="520" cy="320" rx="20" ry="58"/><ellipse cx="500" cy="282" rx="14" ry="34" transform="rotate(18 500 282)"/><ellipse cx="542" cy="286" rx="14" ry="34" transform="rotate(-18 542 286)"/></g>
+      <rect x="512" y="204" width="16" height="34" rx="6" fill="#c68845"/>
+    </g>
+    <g transform="translate(470 190)">
+      <path d="M150 430h260l-16 60H166z" fill="#2a2522"/>
+      <g fill="url(#hot)"><ellipse cx="200" cy="424" rx="36" ry="26"/><ellipse cx="262" cy="412" rx="40" ry="30"/><ellipse cx="330" cy="420" rx="38" ry="28"/><ellipse cx="376" cy="432" rx="26" ry="20"/><ellipse cx="232" cy="392" rx="30" ry="22"/><ellipse cx="300" cy="386" rx="32" ry="22"/></g>
+      <rect x="160" y="486" width="240" height="124" rx="10" fill="#1e1a18"/>
+      <rect x="196" y="508" width="168" height="78" rx="12" fill="url(#fire)"/>
+      <path d="M196 547h168M238 508v78M280 508v78M322 508v78" stroke="#1e1a18" stroke-width="7"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".45" transform="translate(470 250)">
+      <path d="M210 330c-24-40 30-60 6-110" stroke-width="12"/><path d="M300 320c30-46-22-74 8-128" stroke-width="16"/><path d="M370 334c-16-34 26-54 8-96" stroke-width="9"/>
+    </g>
+    <g transform="translate(330 24)">
+      <circle cx="840" cy="140" r="46" fill="#fbe5b6" stroke="#6b3d16" stroke-width="6"/>
+      <path d="M840 140l22-30" stroke="#d1381a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="840" cy="140" r="6" fill="#6b3d16"/>
+    </g>
+  </svg>
+  <canvas id="fog" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#top"><i aria-hidden="true"></i>Полок</a>
+      <nav aria-label="Разделы"><a href="#fit">Размер</a><a href="#wood">Дерево и печь</a><a href="#heat">Сроки</a></nav>
+      <a class="top__tel" href="tel:+74950000007">+7 495 000-00-07</a>
+    </div>
+  </header>
+
+  <div class="say">
+    <div class="wrap">
+      <div class="say__box">
+        <h1 class="sr">Баня под ключ за 21 день</h1>
+        <p class="say__lead">Строим бани под ключ: парная, моечная и комната отдыха. Первый пар — через три недели после договора.</p>
+        <div class="say__row">
+          <a class="btn" href="#fit">Подобрать баню</a>
+          <span class="say__hint"><i aria-hidden="true"></i>Протрите стекло</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div>
+      <h2>Сколько вас парится?</h2>
+      <p class="sub">От числа гостей зависит длина полка, мощность печи и размер всей бани. Выберите — план перестроится.</p>
+      <div class="heads" id="heads" role="group" aria-label="Число гостей">
+        <button type="button" data-v="2">2</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button>
+      </div>
+      <div class="facts" id="facts" aria-live="polite"></div>
+      <div class="fit__price">
+        <div><small id="priceLbl">Под ключ, с печью и полком</small><b id="price"></b></div>
+        <a class="btn" href="#ask">Получить проект</a>
+      </div>
+    </div>
+    <div class="plan" id="plan" role="img" aria-label="План бани сверху"></div>
+  </div>
+</section>
+
+<section class="wood" id="wood">
+  <div class="wrap">
+    <div class="wood__head">
+      <div>
+        <h2>Чем обшить парную</h2>
+        <p class="sub">Три породы, которые не обжигают и не текут смолой. Разница — в цвете, запахе и цене.</p>
+      </div>
+    </div>
+    <div class="boards" id="boards">
+      <button type="button" class="board board--lipa" data-v="lipa"><h3>Липа</h3><p>Светлая и мягкая. При 90 градусах остаётся тёплой, а не горячей. Пахнет мёдом.</p><em>Уже в цене</em></button>
+      <button type="button" class="board board--osina" data-v="osina"><h3>Осина</h3><p>Почти белая, не темнеет от воды. Берут для влажной русской бани с вениками.</p><em id="dOsina"></em></button>
+      <button type="button" class="board board--kedr" data-v="kedr"><h3>Кедр</h3><p>Красноватый, с эфирными маслами. Запах держится годами, полок служит дольше всех.</p><em id="dKedr"></em></button>
+    </div>
+    <div class="stoves">
+      <b>Печь</b>
+      <div class="seg" id="stove" role="group" aria-label="Тип печи">
+        <button type="button" data-v="wood">Дровяная с баком</button><button type="button" data-v="el">Электрическая</button><button type="button" data-v="brick">Кирпичная на заказ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="heat" id="heat">
+  <div class="wrap">
+    <h2>От договора до 90 градусов</h2>
+    <p class="sub">Сроки для бани на четверых. Каркас и полок собираем в цеху, поэтому на участке работаем меньше двух недель.</p>
+    <div class="therm">
+      <div class="therm__tube" aria-hidden="true"></div>
+      <div class="steps">
+        <div class="step"><div class="step__d">день 1</div><div class="step__t">−5°</div><h3>Замер и договор</h3><p>Приезжаем на участок, смотрим грунт и подъезд. Цена в договоре окончательная.</p></div>
+        <div class="step"><div class="step__d">дни 2–7</div><div class="step__t">18°</div><h3>Цех</h3><p>Пилим каркас, собираем полок и двери. Вы получаете фото каждого этапа.</p></div>
+        <div class="step"><div class="step__d">дни 8–18</div><div class="step__t">24°</div><h3>Монтаж на участке</h3><p>Сваи, коробка, кровля, утепление и обшивка. Мусор вывозим сами.</p></div>
+        <div class="step"><div class="step__d">дни 19–21</div><div class="step__t">90°</div><h3>Печь и первый пар</h3><p>Ставим печь, делаем проходку дымохода. Первую протопку проводим при вас.</p></div>
+      </div>
+    </div>
+    <div class="fix">
+      <div><b>Цена не растёт</b>Смета приложена к договору. Доплат за «неучтённые работы» не бывает.</div>
+      <div><b>Оплата по этапам</b>30% при договоре, 40% после коробки, 30% после первой протопки.</div>
+      <div><b>Гарантия 3 года</b>На каркас, кровлю и печь. Если полок поведёт — заменим доски.</div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div>
+      <h2>Пришлём проект и смету за день</h2>
+      <p class="sub">Планировка под ваш участок, расчёт по каждому этапу и три фото готовых бань такого же размера.</p>
+      <div class="ask__pick" id="pick" aria-live="polite"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
+      <input name="place" type="text" placeholder="Где участок" aria-label="Где участок">
+      <button class="btn" type="submit">Получить проект и смету</button>
+      <p>Перезвоним в течение 20 минут, с 9 до 21</p>
+      <div class="done" role="status">Заявка у мастера. Перезвоним в течение 20 минут и пришлём проект в мессенджер.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Полок. Бани под ключ</span><span>Цех и выставочная баня: Дмитров, Промышленная ул., 7</span><a href="tel:+74950000007">+7 495 000-00-07</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(function fogInit(){
+  const cv=$('fog'),ctx=cv.getContext('2d'),box=cv.parentElement;
+  let W=0,H=0,dpr=1,seed=7;
+  const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function brush(x,y,r,a){
+    const g=ctx.createRadialGradient(x,y,r*.25,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  }
+  function paint(){
+    seed=7;dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.globalCompositeOperation='source-over';
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(228,235,237,.985)');g.addColorStop(1,'rgba(212,223,227,.965)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<Math.round(W*H/15000);i++){
+      const x=rnd()*W,y=rnd()*H,r=1+rnd()*rnd()*5;
+      ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.ellipse(x,y,r,r*1.15,0,0,7);ctx.fill();
+      ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(x-r*.3,y-r*.35,r*.28,0,7);ctx.fill();
+    }
+    const narrow=W<720;
+    const lines=narrow?['Баня','под ключ','за 21 день']:['Баня под ключ','за 21 день'];
+    const fs=narrow?Math.min(W*.2,H*.125):Math.min(W*.118,H*.215);
+    ctx.save();
+    ctx.translate(narrow?W*.07:Math.max(W*.045,(W-1320)/2+30),narrow?H*.17:H*.17);ctx.rotate(-.035);
+    ctx.globalCompositeOperation='destination-out';
+    ctx.font=`400 ${fs}px Neucha, "Segoe Print", cursive`;ctx.textBaseline='top';ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.lineWidth=fs*.045;ctx.strokeStyle='#000';ctx.fillStyle='#000';ctx.shadowColor='#000';ctx.shadowBlur=fs*.018;
+    lines.forEach((t,i)=>{ctx.strokeText(t,i%2?fs*.22:0,i*fs*1.02);ctx.fillText(t,i%2?fs*.22:0,i*fs*1.02)});
+    ctx.shadowBlur=3;
+    const nd=narrow?5:8;
+    for(let i=0;i<nd;i++){
+      const row=i%3===0?0:lines.length-1,tw=ctx.measureText(lines[row]).width,off=row%2?fs*.22:0;
+      const x=off+tw*(i+.5)/nd+(rnd()-.5)*fs*.3,y0=row*fs*1.02+fs*.9,len=row?fs*(.25+rnd()*.75):fs*(.08+rnd()*.14),w=3+rnd()*4;
+      ctx.globalAlpha=.85;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y0);ctx.bezierCurveTo(x+2,y0+len*.3,x-3,y0+len*.7,x+1,y0+len);ctx.stroke();
+      ctx.beginPath();ctx.arc(x+1,y0+len,w*.9,0,7);ctx.fill();
+    }
+    ctx.restore();ctx.globalAlpha=1;
+  }
+  function swipe(){
+    const nw=W<720,p0=nw?[W*.12,H*.6]:[W*.46,H*.8],p1=nw?[W*.5,H*.5]:[W*.74,H*.56],p2=nw?[W*.98,H*.6]:[W*.97,H*.66],R=Math.max(54,W*.062),t0=performance.now(),D=reduce?1:1100;
+    (function f(now){
+      const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+      for(let s=0;s<=e;s+=.02){const a=1-s,x=a*a*p0[0]+2*a*s*p1[0]+s*s*p2[0],y=a*a*p0[1]+2*a*s*p1[1]+s*s*p2[1];brush(x,y,R,.16)}
+      if(k<1)requestAnimationFrame(f);
+    })(t0);
+  }
+  let last=null;
+  function wipe(e){
+    const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,r=e.pointerType==='touch'?44:58;
+    if(last){const d=Math.hypot(x-last[0],y-last[1]),n=Math.max(1,Math.round(d/14));for(let i=1;i<=n;i++)brush(last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n,r,.5)}else brush(x,y,r,.5);
+    last=[x,y];
+  }
+  cv.addEventListener('pointermove',wipe);
+  ['pointerleave','pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>last=null));
+  let rw=0;addEventListener('resize',()=>{if(box.clientWidth===rw)return;rw=box.clientWidth;paint()});
+  const go=()=>{rw=box.clientWidth;paint();setTimeout(swipe,reduce?0:700)};
+  Promise.race([document.fonts.load('400 80px Neucha','Баня'),new Promise(r=>setTimeout(r,2500))]).then(go,go);
+})();
+
+const V={
+  2:{size:'3 × 4 м',W:4,H:3,rooms:[['steam',0,0,2,2],['wash',0,2,2,1],['rest',2,0,2,3]],doors:[[1.1,2,0],[2,2.17,1],[3.1,3,0]],bench:'2,0 м',kw:9,days:14,p:690000},
+  4:{size:'4 × 5 м',W:5,H:4,rooms:[['steam',0,0,2.4,2.4],['wash',0,2.4,2.4,1.6],['rest',2.4,0,2.6,4]],doors:[[1.5,2.4,0],[2.4,2.85,1],[4.1,4,0]],bench:'2,4 м',kw:12,days:21,p:980000},
+  6:{size:'5 × 6 м и терраса',W:8,H:5,rooms:[['steam',0,0,2.6,3],['wash',0,3,2.6,2],['rest',2.6,0,3.4,5],['deck',6,0,2,5]],doors:[[1.7,3,0],[2.6,3.7,1],[6,3.6,1]],bench:'2,6 + 1,6 м',kw:16,days:28,p:1390000},
+  8:{size:'6 × 8 м и терраса',W:10.5,H:6,rooms:[['steam',0,0,3,3.4],['wash',0,3.4,3,2.6],['rest',3,0,5,6],['deck',8,0,2.5,6]],doors:[[2.1,3.4,0],[3,4.3,1],[8,4.4,1]],bench:'3,0 + 2,2 м',kw:20,days:35,p:2150000}
+};
+const WOOD={lipa:['липа',0],osina:['осина',-.03],kedr:['кедр',.14]};
+const STOVE={wood:['дровяная печь',0],el:['электрическая печь',-35000],brick:['кирпичная печь',260000]};
+const S={n:4,wood:'lipa',stove:'wood'};
+const NAME={steam:'Парная',wash:'Моечная',rest:'Комната отдыха',deck:'Терраса'};
+const f1=n=>n.toFixed(1).replace('.',',');
+
+function plan(n){
+  const v=V[n],k=100,pad=46;let o='',lab='';
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="20" font-weight="600">${t} <tspan font-weight="400" opacity=".8">${a} м²</tspan></text>`;
+  o+=`<defs><pattern id="pw" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#eef3f4"/><path d="M26 0v26H0" fill="none" stroke="#c3d2d7" stroke-width="2"/></pattern><pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#d9b684"/><path d="M0 21h22" stroke="#b78d57" stroke-width="2"/></pattern><pattern id="pf" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f6dfb1"/><path d="M39 0v40" stroke="#e2bf85" stroke-width="2"/></pattern></defs>`;
+  const head=(cx,cy,side)=>`<ellipse cx="${cx}" cy="${cy+(side?0:4)}" rx="${side?15:23}" ry="${side?23:15}" fill="#d79a6c"/><circle cx="${cx-(side?4:0)}" cy="${cy}" r="14" fill="#f5f1e6" stroke="#b9ad98" stroke-width="2.5"/><circle cx="${cx-(side?4:0)}" cy="${cy}" r="3" fill="#b9ad98"/>`;
+  v.rooms.forEach(([t,x,y,w,h])=>{
+    const X=x*k,Y=y*k,Wd=w*k,Ht=h*k,a=f1(w*h);
+    if(t==='deck'){
+      o+=`<rect x="${X}" y="${Y}" width="${Wd}" height="${Ht}" fill="url(#pd)"/><path d="M${X} ${Y}h${Wd}v${Ht}h${-Wd}" fill="none" stroke="#472a16" stroke-width="5" stroke-dasharray="4 14"/>`;
+      o+=`<circle cx="${X+Wd*.5}" cy="${Y+Ht*.3}" r="34" fill="#f6dfb1" stroke="#472a16" stroke-width="4"/><circle cx="${X+Wd*.5}" cy="${Y+Ht*.3-62}" r="20" fill="#c98b42"/><circle cx="${X+Wd*.5}" cy="${Y+Ht*.3+62}" r="20" fill="#c98b42"/>`;
+      lab+=T(X+22,Y+Ht-28,'Терраса',a);return}
+    o+=`<rect x="${X}" y="${Y}" width="${Wd}" height="${Ht}" fill="url(#${t==='wash'?'pw':'pf'})" stroke="#472a16" stroke-width="14"/>`;
+    if(t==='steam'){
+      const top=Math.min(n,Math.floor((w-.3)/.5)),side=n-top,sh=Ht-206;
+      o+=`<circle cx="47" cy="${Y+Ht-47}" r="84" fill="#ff7a2a" opacity=".2"/>`;
+      o+=`<rect x="${X+12}" y="${Y+12}" width="${Wd-24}" height="62" fill="#fbe9c0" stroke="#a5692b" stroke-width="3"/><rect x="${X+12}" y="${Y+74}" width="${Wd-24}" height="38" fill="#e9c382" stroke="#a5692b" stroke-width="3"/>`;
+      if(side)o+=`<rect x="${X+Wd-74}" y="${Y+112}" width="62" height="${sh}" fill="#fbe9c0" stroke="#a5692b" stroke-width="3"/>`;
+      for(let i=0;i<top;i++)o+=head(X+12+(Wd-24)*(i+.5)/top,Y+42);
+      for(let i=0;i<side;i++)o+=head(X+Wd-40,Y+112+sh*(i+.5)/side,1);
+      const sx=X+14,sy=Y+Ht-84;
+      o+=`<rect x="${sx}" y="${sy}" width="70" height="70" rx="6" fill="#1e1a18"/><circle cx="${sx+22}" cy="${sy+24}" r="13" fill="#8a7f78"/><circle cx="${sx+48}" cy="${sy+22}" r="12" fill="#df4d27"/><circle cx="${sx+26}" cy="${sy+48}" r="12" fill="#f08a3c"/><circle cx="${sx+50}" cy="${sy+48}" r="13" fill="#8a7f78"/>`;
+      lab+=T(X+24,Y+100,'Парная',a);
+    }
+    if(t==='wash'){
+      o+=`<circle cx="${X+Wd-50}" cy="${Y+Ht-48}" r="28" fill="none" stroke="#6f93a3" stroke-width="4"/><circle cx="${X+Wd-50}" cy="${Y+Ht-48}" r="6" fill="#6f93a3"/>`;
+      if(Ht>140)o+=`<circle cx="${X+50}" cy="${Y+Ht-48}" r="24" fill="#c98b42" stroke="#6b3d16" stroke-width="4"/><circle cx="${X+50}" cy="${Y+Ht-48}" r="14" fill="#9fc4d6"/>`;
+      lab+=T(X+22,Y+40,'Моечная',a);
+    }
+    if(t==='rest'){
+      const cx=X+Wd/2,cy=Y+Ht*.5,tw=Math.min(Wd-110,n*30+50),th=70;
+      o+=`<rect x="${cx-tw/2}" y="${cy-th/2}" width="${tw}" height="${th}" rx="12" fill="#e2a66a" stroke="#6b3d16" stroke-width="4"/><rect x="${cx-tw/2}" y="${cy-th/2-38}" width="${tw}" height="24" rx="8" fill="#c98b42"/><rect x="${cx-tw/2}" y="${cy+th/2+14}" width="${tw}" height="24" rx="8" fill="#c98b42"/>`;
+      o+=`<circle cx="${cx-tw*.2}" cy="${cy}" r="10" fill="#fbe9c0" stroke="#6b3d16" stroke-width="3"/><circle cx="${cx+tw*.18}" cy="${cy-5}" r="14" fill="#f5f1e6" stroke="#6b3d16" stroke-width="3"/>`;
+      lab+=T(X+24,Y+42,'Отдых',a);
+    }
+  });
+  v.doors.forEach(([x,y,vert])=>{const X=x*k,Y=y*k;o+=vert?`<path d="M${X} ${Y}v66" stroke="#f6dfb1" stroke-width="16"/><path d="M${X} ${Y}h66a66 66 0 0 1-66 66" fill="none" stroke="#472a16" stroke-width="3"/>`:`<path d="M${X} ${Y}h66" stroke="#f6dfb1" stroke-width="16"/><path d="M${X} ${Y}v-66a66 66 0 0 1 66 66" fill="none" stroke="#472a16" stroke-width="3"/>`});
+  const bw=v.rooms.filter(r=>r[0]!=='deck').reduce((m,r)=>Math.max(m,r[1]+r[3]),0);
+  o+=`<path d="M0 ${v.H*k+34}h${bw*k}" stroke="#472a16" stroke-width="2.5"/><path d="M0 ${v.H*k+26}v16M${bw*k} ${v.H*k+26}v16" stroke="#472a16" stroke-width="2.5"/><text x="${bw*k/2}" y="${v.H*k+41}" font-size="20" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#efcb8e" stroke-width="14">${f1(bw)} м</text>`;
+  return `<svg viewBox="${-pad} ${-pad+14} ${v.W*k+pad*2} ${v.H*k+pad*2+16}">${o}${lab}</svg>`;
+}
+function total(){const v=V[S.n];return Math.round((v.p*(1+WOOD[S.wood][1])+STOVE[S.stove][1])/1000)*1000}
+function press(id,val){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(val)))}
+function render(){
+  const v=V[S.n];
+  press('heads',S.n);press('boards',S.wood);press('stove',S.stove);
+  $('plan').innerHTML=plan(S.n);
+  $('facts').innerHTML=`<div><b>${v.size}</b>размер бани</div><div><b>${v.bench}</b>длина полка</div><div><b>${v.kw} кВт</b>мощность печи</div><div><b>${v.days} дней</b>от договора до пара</div>`;
+  $('price').textContent=rub(total());
+  $('priceLbl').textContent=`Под ключ: ${WOOD[S.wood][0]}, ${STOVE[S.stove][0]}`;
+  $('dOsina').textContent='−'+rub(Math.round(v.p*.03/1000)*1000);
+  $('dKedr').textContent='+'+rub(Math.round(v.p*.14/1000)*1000);
+  $('pick').innerHTML=[`на ${S.n} человек`,v.size,WOOD[S.wood][0],STOVE[S.stove][0],rub(total())].map(t=>`<span>${t}</span>`).join('');
+}
+function bind(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=num?+b.dataset.v:b.dataset.v;render()})}
+bind('heads','n',1);bind('boards','wood');bind('stove','stove');
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}
+  f.classList.add('sent');const v=V[S.n];
+  window.leadDemo&&leadDemo('баня под ключ',[['Телефон',el.tel.value],['Участок',el.place.value.trim()||'уточнить'],['Гостей',S.n],['Размер',v.size],['Парная',WOOD[S.wood][0]+', '+STOVE[S.stove][0]],['Цена',rub(total())]],'мастеру')});
+render();
+</script>
+</body>
+</html>

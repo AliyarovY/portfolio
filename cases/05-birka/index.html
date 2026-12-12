@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Взял — прокат строительного инструмента</title>
+<meta name="description" content="Перфораторы, отбойники, бензорезы и виброплиты в аренду от суток. Бронь онлайн, залог возвращаем сразу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --peg:#2340c8;
+  --peg-d:#16289a;
+  --tag:#ffffff;
+  --ink:#0d1d6b;
+  --red:#e8322b;
+  --kraft:#c9a878;
+  --board:#8a6646;
+  --paper:#f4f5f7;
+  --display:"Alumni Sans",system-ui,sans-serif;
+  --body:"Rubik",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:17px;line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px}
+.pegboard{background:radial-gradient(circle,var(--peg-d) 3.2px,transparent 3.8px) 14px 14px/28px 28px,var(--peg)}
+
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:44px;line-height:1;text-decoration:none;letter-spacing:.01em}
+.logo i{width:22px;height:30px;background:var(--red);clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%);position:relative}
+.top nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--red)}
+.cartlink{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;height:44px;padding:0 18px;border-radius:22px}
+.cartlink b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--red);font-size:13px}
+
+.hero{padding:30px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:50px;align-items:stretch}
+.hero__text{padding:60px 0 90px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(76px,10vw,160px);line-height:.8;letter-spacing:-.005em}
+.hero h1 span{display:block;color:var(--peg)}
+.hero p{margin-top:30px;max-width:40ch;font-size:19px;color:#2f3d78}
+.hero__cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 30px;border:0;border-radius:4px;background:var(--red);color:#fff;font:600 17px var(--body);cursor:pointer;text-decoration:none}
+.btn:hover{background:#cf231c}
+.hero__note{font-size:15px;color:#4a5689}
+.hero__wall{position:relative;border-radius:6px 6px 0 0;min-height:560px;display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:60px 30px 0;overflow:hidden}
+.hero__wall .tag{width:200px}
+.hero__wall .tag:nth-child(1){margin-top:30px;--r:-4deg}
+.hero__wall .tag:nth-child(2){margin-top:0;--r:2deg}
+.hero__wall .tag:nth-child(3){margin-top:60px;--r:5deg}
+
+.tag{position:relative;background:var(--tag);color:var(--ink);padding:44px 16px 18px;transform:rotate(var(--r,0deg));transform-origin:50% -30px;
+  clip-path:polygon(22% 0,78% 0,100% 12%,100% 100%,0 100%,0 12%)}
+.tag::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--peg);box-shadow:inset 0 0 0 3px #d9dce8}
+.tag-wrap{position:relative;padding-top:36px;filter:drop-shadow(0 8px 10px rgba(5,12,60,.35))}
+.tag-wrap::before{content:"";position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#c4cad8;box-shadow:inset 0 -2px 2px rgba(0,0,0,.4);z-index:2}
+.tag-wrap::after{content:"";position:absolute;left:50%;top:6px;height:44px;width:2px;margin-left:-1px;background:var(--kraft);transform:rotate(var(--r,0deg));transform-origin:top}
+.tag img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.tag__name{margin-top:12px;font-family:var(--display);font-weight:800;font-size:30px;line-height:.92}
+.tag__spec{margin-top:4px;font-size:13px;color:#4a5689}
+.tag__price{margin-top:12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:2px dashed #c7cce0;padding-top:10px}
+.tag__price b{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;white-space:nowrap}
+.tag__price span{font-size:13px;color:#4a5689;text-align:right;line-height:1.25}
+.tag__big{aspect-ratio:1/1;display:grid;place-items:center;background:var(--paper);font-family:var(--display);font-weight:900;font-size:76px;line-height:.8;text-align:center;color:var(--peg)}
+.tag__big small{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.tag__add{margin-top:14px;width:100%;height:46px;border:2px solid var(--ink);background:transparent;border-radius:3px;font-weight:600;cursor:pointer}
+.tag__add:hover{background:var(--ink);color:#fff}
+.tag__add[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tag.in-cart::after{content:"В планшете";position:absolute;right:-6px;top:58px;transform:rotate(12deg);font-family:var(--display);font-weight:900;font-size:26px;color:var(--red);border:3px solid var(--red);padding:2px 10px;border-radius:4px;background:rgba(255,255,255,.85)}
+@keyframes swing{0%{transform:rotate(var(--r,0deg))}30%{transform:rotate(calc(var(--r,0deg) + 6deg))}60%{transform:rotate(calc(var(--r,0deg) - 3deg))}100%{transform:rotate(var(--r,0deg))}}
+.tag.swing{animation:swing .6s ease-out}
+
+.shop{padding:90px 0 120px;overflow:hidden}
+.shop__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;color:#fff}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(60px,7vw,110px);line-height:.85}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters button{height:44px;padding:0 18px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.shop__body{margin-top:50px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 26px}
+.grid .tag-wrap[hidden]{display:none}
+
+.clip{position:sticky;top:20px;background:var(--board);border-radius:14px;padding:46px 16px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.55)}
+.clip::before{content:"";position:absolute;left:50%;top:-14px;width:140px;height:46px;margin-left:-70px;border-radius:8px 8px 14px 14px;background:linear-gradient(#e4e7ee,#9aa1b0);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.3)}
+.sheet{background:#fff;padding:22px 20px 20px;min-height:420px;background-image:repeating-linear-gradient(transparent 0 31px,#dfe4f2 31px 32px);background-position:0 70px}
+.sheet h3{font-family:var(--display);font-weight:900;font-size:36px;line-height:1;margin-bottom:14px}
+.empty{font-size:15px;color:#4a5689;padding:10px 0}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid #dfe4f2;font-size:15px}
+.line b{font-weight:600}
+.line span{color:#4a5689;font-size:13px}
+.line button{grid-row:1/3;grid-column:2;align-self:center;width:30px;height:30px;border:0;border-radius:50%;background:#eef0f7;cursor:pointer;font-size:18px;line-height:1}
+.line button:hover{background:var(--red);color:#fff}
+.days{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.days__ctl{display:flex;align-items:center;border:2px solid var(--ink);border-radius:4px}
+.days__ctl button{width:42px;height:42px;border:0;background:transparent;font-size:22px;cursor:pointer}
+.days__ctl output{min-width:60px;text-align:center;font-family:var(--display);font-weight:900;font-size:28px}
+.sum{margin-top:16px;display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between}
+.sum .disc{color:var(--red);font-weight:600}
+.sum .total{margin-top:6px;padding-top:10px;border-top:2px solid var(--ink);align-items:baseline}
+.sum .total b{font-family:var(--display);font-weight:900;font-size:46px;line-height:1}
+.book{margin-top:16px;display:grid;gap:10px}
+.book input{height:50px;padding:0 14px;font:500 16px var(--body);border:2px solid #c7cce0;border-radius:4px;color:var(--ink)}
+.book input:focus{outline:none;border-color:var(--ink)}
+.book .btn{width:100%}
+.book .btn:disabled{background:#b8bdd3;cursor:not-allowed}
+.ok{display:none;margin-top:10px;font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:var(--red);transform:rotate(-3deg);border:3px solid var(--red);padding:8px 12px;text-align:center}
+.sheet.sent .ok{display:block}
+.sheet.sent .book{display:none}
+
+.how{padding:120px 0;background:#fff}
+.how__grid{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.how__step{border-top:4px solid var(--ink);padding-top:22px}
+.how__n{font-family:var(--display);font-weight:900;font-size:110px;line-height:.75;color:var(--peg)}
+.how h3{margin-top:22px;font-size:22px;font-weight:700}
+.how p{margin-top:8px;color:#3a477e;max-width:34ch}
+.how__docs{margin-top:70px;display:flex;gap:50px;flex-wrap:wrap;padding:28px 32px;background:var(--paper);border-left:6px solid var(--red)}
+.how__docs div{font-size:15px;color:#3a477e}
+.how__docs b{display:block;font-family:var(--display);font-weight:900;font-size:36px;line-height:1;color:var(--ink)}
+
+footer{background:var(--ink);color:#c4cbe8;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:34px;padding-bottom:40px}
+footer a{color:#fff;font-weight:600;text-decoration:none}
+
+@media (max-width:1100px){
+  .shop__body{grid-template-columns:1fr}
+  .clip{position:relative;top:auto;max-width:520px}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero__text{padding:30px 0 40px}
+  .hero__wall{min-height:420px;gap:12px;padding:40px 12px 0}
+  .hero__wall .tag{width:150px}
+  .hero__wall .tag-wrap:nth-child(3){display:none}
+  .how__grid{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .tag{padding:40px 10px 14px}
+  .tag__name{font-size:24px}
+  .tag__price b{font-size:28px}
+  .tag__price{flex-direction:column;align-items:flex-start}
+  .tag__price span{text-align:left}
+  .tag.in-cart::after{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag.swing{animation:none}}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Взял</a>
+    <nav><a href="#shop">Инструмент</a><a href="#how">Как взять</a><a href="tel:+74950000003">+7 495 000-00-03</a></nav>
+    <a class="cartlink" href="#clip">Планшет <b id="cartCount">0</b></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__text">
+      <h1>Взял на&nbsp;день.<span>Вернул вечером.</span></h1>
+      <p>Прокат профессионального инструмента: перфораторы, отбойники, бензорезы, виброплиты. Бронь онлайн, выдача за 15 минут, залог возвращаем сразу на карту.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#shop">Выбрать инструмент</a>
+        <span class="hero__note">Склад у метро Дубровка, с 8 до 21</span>
+      </div>
+    </div>
+    <div class="hero__wall pegboard" aria-hidden="true">
+      <div class="tag-wrap" style="--r:-4deg"><div class="tag" style="--r:-4deg"><img src="img/breaker2.jpg" alt=""><div class="tag__name">Отбойник 30 кг</div><div class="tag__price"><b>1 600 ₽</b><span>сутки</span></div></div></div>
+      <div class="tag-wrap" style="--r:2deg;margin-top:-20px"><div class="tag" style="--r:2deg"><img src="img/cutter.jpg" alt=""><div class="tag__name">Бензорез 350 мм</div><div class="tag__price"><b>1 400 ₽</b><span>сутки</span></div></div></div>
+      <div class="tag-wrap" style="--r:5deg;margin-top:30px"><div class="tag" style="--r:5deg"><img src="img/ceiling.jpg" alt=""><div class="tag__name">Перфоратор SDS-plus</div><div class="tag__price"><b>450 ₽</b><span>сутки</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop pegboard" id="shop">
+  <div class="wrap">
+    <div class="shop__head">
+      <h2>Вся стена</h2>
+      <div class="filters" id="filters" role="group" aria-label="Категории"></div>
+    </div>
+    <div class="shop__body">
+      <div class="grid" id="grid"></div>
+      <aside class="clip" id="clip" aria-label="Ваш заказ">
+        <div class="sheet" id="sheet">
+          <h3>Планшет заказа</h3>
+          <div id="lines"><p class="empty">Нажмите «Взять» на бирке — инструмент появится здесь.</p></div>
+          <div class="days"><span>Срок аренды</span><div class="days__ctl"><button type="button" id="dMinus" aria-label="Меньше дней">−</button><output id="days">1 д</output><button type="button" id="dPlus" aria-label="Больше дней">+</button></div></div>
+          <div class="sum">
+            <div><span>Аренда</span><span id="sRent">0 ₽</span></div>
+            <div class="disc" id="sDiscRow" hidden><span id="sDiscLbl"></span><span id="sDisc"></span></div>
+            <div><span>Залог, вернём сразу</span><span id="sDep">0 ₽</span></div>
+            <div class="total"><span>К оплате</span><b id="sTotal">0 ₽</b></div>
+          </div>
+          <form class="book" id="book" novalidate>
+            <input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
+            <input name="date" type="date" aria-label="Дата получения">
+            <button class="btn" type="submit" id="bookBtn" disabled>Забронировать</button>
+          </form>
+          <p class="ok" role="status">Забронировано! Ждём на складе</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Как взять</h2>
+    <div class="how__grid">
+      <div class="how__step"><div class="how__n">1</div><h3>Бронируете онлайн</h3><p>Инструмент откладываем на 24 часа. Перезвоним, если нужен совет по насадкам.</p></div>
+      <div class="how__step"><div class="how__n">2</div><h3>Забираете с паспортом</h3><p>Проверяем инструмент при вас, выдаём буры, диски и расходку. Можно с доставкой — 490 ₽ по Москве.</p></div>
+      <div class="how__step"><div class="how__n">3</div><h3>Возвращаете</h3><p>Чистить не нужно. Залог возвращаем на карту в момент приёмки, не через три дня.</p></div>
+    </div>
+    <div class="how__docs">
+      <div><b>−10%</b>при аренде от 3 дней</div>
+      <div><b>−20%</b>от 7 дней</div>
+      <div><b>0 ₽</b>за износ буров и дисков</div>
+      <div><b>15 мин</b>на выдачу по брони</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Взял. Прокат инструмента</span><span>Москва, ул. Шарикоподшипниковская, 13, склад 2</span><a href="tel:+74950000003">+7 495 000-00-03</a></div></footer>
+
+<script>
+const tools=[
+  {id:1,n:"Отбойник 30 кг",c:"Демонтаж",img:"breaker2.jpg",spec:"60 Дж, ломает бетон и асфальт",p:1600,d:12000},
+  {id:2,n:"Отбойник 16 кг",c:"Демонтаж",img:"breaker.jpg",spec:"35 Дж, стяжка и кладка",p:1200,d:8000},
+  {id:3,n:"Перфоратор SDS-max",c:"Сверление",img:"hammer.jpg",spec:"До 45 мм в бетоне",p:700,d:6000},
+  {id:4,n:"Перфоратор SDS-plus",c:"Сверление",img:"ceiling.jpg",spec:"До 28 мм, режим долбления",p:450,d:4000},
+  {id:5,n:"Отбойник 10 кг",c:"Демонтаж",img:"perforator.jpg",spec:"Плитка, штукатурка, стяжка",p:800,d:6000},
+  {id:6,n:"Бензорез 350 мм",c:"Резка",img:"cutter.jpg",spec:"Рез 125 мм, с водяным пылеподавлением",p:1400,d:10000},
+  {id:7,n:"Штроборез",c:"Резка",img:"saw.jpg",spec:"Штроба до 45 мм, с пылесосом",p:900,d:6000},
+  {id:8,n:"УШМ 230 мм",c:"Резка",img:"grinder.jpg",spec:"2 600 Вт, плавный пуск",p:400,d:3000},
+  {id:9,n:"Шуруповёрт 18 В",c:"Сверление",img:"wood.jpg",spec:"Два аккумулятора и зарядка",p:300,d:3000},
+  {id:10,n:"Ударная дрель-шуруповёрт",c:"Сверление",img:"drill.jpg",spec:"Кирпич и дерево, 18 В",p:350,d:3000},
+  {id:11,n:"Виброплита",c:"Бетон",big:"90",bigs:"кг",spec:"Уплотнение песка и щебня",p:1500,d:15000},
+  {id:12,n:"Бетономешалка",c:"Бетон",big:"160",bigs:"литров",spec:"220 В, замес на 6 вёдер",p:700,d:7000},
+  {id:13,n:"Глубинный вибратор",c:"Бетон",big:"6",bigs:"м вала",spec:"Булава 38 мм",p:900,d:7000},
+  {id:14,n:"Вышка-тура",c:"Высота",big:"5",bigs:"м",spec:"Площадка 1,2 × 2 м, колёса",p:800,d:10000},
+  {id:15,n:"Стремянка-трансформер",c:"Высота",big:"4",bigs:"× 4 ступени",spec:"Рабочая высота до 5,6 м",p:250,d:2000}
+];
+const $=id=>document.getElementById(id);
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const cart=new Set();let days=1;
+const rot=i=>[-3,2,-1.5,3.5,-2.5,1,4,-4,2.5,-1][i%10];
+$('grid').innerHTML=tools.map((t,i)=>`<div class="tag-wrap" data-c="${t.c}" style="--r:${rot(i)}deg"><article class="tag" id="t${t.id}" style="--r:${rot(i)}deg">${t.img?`<img src="img/${t.img}" alt="${t.n}" loading="lazy">`:`<div class="tag__big" aria-hidden="true"><div>${t.big}<small>${t.bigs}</small></div></div>`}<div class="tag__name">${t.n}</div><div class="tag__spec">${t.spec}</div><div class="tag__price"><b>${rub(t.p)}</b><span>сутки<br>залог ${rub(t.d)}</span></div><button type="button" class="tag__add" data-id="${t.id}" aria-pressed="false">Взять</button></article></div>`).join('');
+const cats=["Всё",...new Set(tools.map(t=>t.c))];
+$('filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#grid .tag-wrap').forEach(w=>w.hidden=!(b.textContent==='Всё'||w.dataset.c===b.textContent))});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.tag__add');if(!b)return;toggle(+b.dataset.id)});
+function toggle(id){
+  cart.has(id)?cart.delete(id):cart.add(id);
+  const tag=$('t'+id),btn=tag.querySelector('.tag__add'),on=cart.has(id);
+  tag.classList.toggle('in-cart',on);btn.setAttribute('aria-pressed',on);btn.textContent=on?'Убрать':'Взять';
+  tag.classList.remove('swing');void tag.offsetWidth;tag.classList.add('swing');
+  $('sheet').classList.remove('sent');render();
+}
+function render(){
+  const items=tools.filter(t=>cart.has(t.id));
+  $('cartCount').textContent=items.length;
+  $('lines').innerHTML=items.length?items.map(t=>`<div class="line"><b>${t.n}</b><span>${rub(t.p)} в сутки, залог ${rub(t.d)}</span><button type="button" data-rm="${t.id}" aria-label="Убрать ${t.n}">×</button></div>`).join(''):'<p class="empty">Нажмите «Взять» на бирке — инструмент появится здесь.</p>';
+  $('days').textContent=days+' д';
+  const rent=items.reduce((s,t)=>s+t.p,0)*days,dep=items.reduce((s,t)=>s+t.d,0);
+  const pct=days>=7?20:days>=3?10:0,disc=rent*pct/100;
+  $('sRent').textContent=rub(rent);$('sDep').textContent=rub(dep);
+  $('sDiscRow').hidden=!pct||!items.length;$('sDiscLbl').textContent=`Скидка ${pct}%`;$('sDisc').textContent='−'+rub(disc);
+  $('sTotal').textContent=rub(rent-disc+dep);
+  $('bookBtn').disabled=!items.length;
+}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)toggle(+b.dataset.rm)});
+$('dMinus').addEventListener('click',()=>{days=Math.max(1,days-1);render()});
+$('dPlus').addEventListener('click',()=>{days=Math.min(30,days+1);render()});
+$('book').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}$('sheet').classList.add('sent');
+  window.leadDemo&&leadDemo('бронь инструмента',[['Телефон',el.tel.value],['Получение',el.date.value?new Date(el.date.value).toLocaleDateString('ru-RU'):'сегодня'],['Инструмент',tools.filter(t=>cart.has(t.id)).map(t=>t.n).join(', ')],['Срок',days+' д'],['К оплате',$('sTotal').textContent]])});
+render();
+</script>
+</body>
+</html>

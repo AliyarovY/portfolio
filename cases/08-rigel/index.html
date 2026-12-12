@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ригель — каркасные дома за 30 дней</title>
+<meta name="description" content="Строим каркасные дома за 30 дней по фиксированной цене. Посмотрите стройку по дням, выберите проект и посчитайте ипотеку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#cfe7f6;
+  --sky-d:#a9d2ec;
+  --navy:#0f2437;
+  --mute:#4b6074;
+  --ground:#2c7a55;
+  --ground-d:#1f5f41;
+  --timber:#f0c470;
+  --red:#b4372a;
+  --white:#ffffff;
+  --paper:#f6fafc;
+  --line:#d3e2ec;
+  --font:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,4vw,60px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:18px;line-height:1.45;color:var(--navy);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+h2{font-weight:800;font-size:clamp(34px,4.8vw,70px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+.sub{margin-top:16px;max-width:50ch;color:var(--mute);font-size:clamp(17px,1.35vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--red)}
+.btn--red{background:var(--red)}
+.btn--red:hover{background:var(--navy)}
+
+.hero{position:relative;background:var(--sky);overflow:hidden;display:flex;flex-direction:column;min-height:min(100svh,920px)}
+.cloud{position:absolute;height:44px;border-radius:22px;background:#fff;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{left:18%;bottom:40%;width:38%;height:150%}
+.cloud::after{left:46%;bottom:30%;width:30%;height:110%}
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:80px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none}
+.logo svg{width:34px;height:28px}
+.top nav{display:flex;gap:30px;font-size:17px;font-weight:500}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--red)}
+.top__tel{font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.hero__body{position:relative;z-index:1;flex:1;display:flex}
+.hero__body .wrap{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:end}
+.hero__text{align-self:center;padding:10px 0 40px}
+.hero h1{font-weight:800;font-size:clamp(46px,6.6vw,104px);line-height:.88;letter-spacing:-.045em}
+.hero__lead{margin-top:22px;max-width:36ch;font-size:clamp(17px,1.4vw,21px);color:#24405a}
+.hero__cta{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero__cta span{font-size:16px;color:#24405a}
+.site{display:block;width:100%;height:auto;margin-bottom:-1px}
+.site .p{opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.site .p.on{opacity:1;transform:none}
+.site .smoke{animation:smoke 4s ease-in-out infinite}
+@keyframes smoke{50%{transform:translate(6px,-8px)}}
+
+.ground{position:relative;z-index:2;background:var(--ground);color:#fff;padding:22px 0 26px}
+.ground .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 40px;align-items:end}
+.day{line-height:1}
+.day small{display:block;font-size:16px;color:#bfe3cf;margin-bottom:4px}
+.day b{font-weight:800;font-size:clamp(40px,4.2vw,62px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{padding-bottom:6px}
+.stage b{display:block;font-weight:600;font-size:clamp(20px,1.9vw,27px);letter-spacing:-.02em;line-height:1.15}
+.stage span{font-size:16px;color:#bfe3cf}
+.paid{text-align:right;padding-bottom:6px;line-height:1.2}
+.paid b{display:block;font-weight:800;font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.paid span{font-size:16px;color:#bfe3cf}
+.scrub{grid-column:1/-1;position:relative;margin-top:8px}
+input[type=range]{appearance:none;display:block;width:100%;height:40px;background:transparent;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#fff var(--f,0%),var(--ground-d) var(--f,0%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--ground-d)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:#fff}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:38px;height:38px;margin-top:-14px;border-radius:50%;background:#fff;border:11px solid var(--red);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:11px solid var(--red)}
+.marks{position:relative;height:24px;margin:0 19px;font-size:15px;color:#bfe3cf}
+.marks span{position:absolute;left:calc(var(--d) / 30 * 100%);transform:translateX(-50%);white-space:nowrap;cursor:pointer}
+.marks span:first-child{transform:none}
+.marks span:last-child{transform:translateX(-100%)}
+.marks span.on{color:#fff;font-weight:600}
+
+section{padding:clamp(70px,9vw,130px) 0}
+
+.models .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start}
+.list{margin-top:34px;border-top:3px solid var(--navy)}
+.model{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:18px 16px 18px 0;cursor:pointer;transition:padding .2s,background .2s}
+.model b{font-weight:800;font-size:clamp(26px,2.7vw,40px);letter-spacing:-.035em;line-height:1}
+.model em{font-style:normal;font-weight:600;font-size:clamp(18px,1.6vw,22px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.model span{grid-column:1/-1;font-size:16px;color:var(--mute)}
+.model:hover{padding-left:10px}
+.model[aria-pressed=true]{background:var(--navy);color:#fff;padding-left:20px}
+.model[aria-pressed=true] span{color:#a9c4d9}
+.kit{margin-top:26px;display:flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden}
+.kit button{flex:1;min-height:52px;border:0;background:transparent;font-weight:600;font-size:17px;cursor:pointer}
+.kit button[aria-pressed=true]{background:var(--navy);color:#fff}
+.kit__note{margin-top:12px;font-size:16px;color:var(--mute)}
+.sheet{position:sticky;top:20px;background:var(--sky);border-radius:14px;padding:clamp(16px,2.6vw,34px)}
+.sheet svg{display:block;width:100%;height:auto;max-height:520px}
+.sheet text{font-family:var(--font);fill:var(--navy)}
+.sheet__facts{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sheet__facts div{font-size:15px;color:#24405a;line-height:1.25}
+.sheet__facts b{display:block;font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;color:var(--navy);white-space:nowrap}
+
+.kits{background:var(--paper)}
+.cmp{margin-top:clamp(34px,4vw,56px);border-top:3px solid var(--navy)}
+.cmp__r{display:grid;grid-template-columns:minmax(0,1fr) 180px 180px;gap:0 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cmp__h{font-weight:700;font-size:17px}
+.cmp__h span{text-align:center}
+.cmp__r b{font-weight:600;font-size:18px}
+.cmp__r small{display:block;font-size:15.5px;color:var(--mute);font-weight:400}
+.cmp__r i{justify-self:center;width:26px;height:26px;border-radius:50%;background:var(--ground);position:relative}
+.cmp__r i::after{content:"";position:absolute;left:8px;top:8px;width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+.cmp__r i.no{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.cmp__r i.no::after{display:none}
+
+.loan .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.ctl{margin-top:30px;display:grid;gap:22px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;color:var(--mute)}
+.ctl label b{font-weight:700;font-size:22px;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.loan input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--navy) var(--f,0%),var(--line) var(--f,0%))}
+.loan input[type=range]::-moz-range-track{background:var(--line)}
+.loan input[type=range]::-moz-range-progress{background:var(--navy)}
+.rates{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rates button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--line);background:transparent;font-weight:600;font-size:16px;cursor:pointer}
+.rates button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.pay{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(24px,3.4vw,46px)}
+.pay small{font-size:17px;color:#a9c4d9}
+.pay b{display:block;font-weight:800;font-size:clamp(46px,6vw,88px);letter-spacing:-.045em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay__bar{margin-top:28px;display:flex;height:14px;border-radius:7px;overflow:hidden;background:#2a4560}
+.pay__bar i{display:block;background:var(--timber);transition:width .2s}
+.pay dl{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;font-size:17px}
+.pay dt{color:#a9c4d9}
+.pay dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.pay p{margin-top:22px;padding-top:18px;border-top:1px solid #2a4560;font-size:16px;color:#a9c4d9}
+
+.end{background:var(--sky);padding-bottom:0}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(30px,6vw,100px);align-items:start}
+.promises{margin-top:30px;display:grid;gap:16px}
+.promises div{padding-left:22px;position:relative;font-size:17px;color:#24405a;max-width:46ch}
+.promises div::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--red)}
+.promises b{color:var(--navy);font-weight:700}
+.form{background:#fff;border-radius:14px;padding:clamp(20px,2.6vw,32px);display:grid;gap:12px}
+.form__pick{font-size:16px;color:var(--mute);line-height:1.35}
+.form__pick b{display:block;font-weight:800;font-size:24px;letter-spacing:-.03em;color:var(--navy)}
+.form input{height:58px;padding:0 18px;border-radius:8px;border:2px solid var(--line);font-size:18px}
+.form input:focus{outline:none;border-color:var(--navy)}
+.form .btn{width:100%}
+.form p{font-size:15px;color:var(--mute)}
+.done{display:none;font-weight:600;font-size:20px;line-height:1.3;padding:8px 0}
+.form.sent>*:not(.done){display:none}
+.form.sent .done{display:block}
+.end__ground{margin-top:clamp(50px,6vw,90px);background:var(--ground);color:#d7efe1;font-size:16px}
+.end__ground .wrap{display:flex;grid-template-columns:none;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding-top:26px;padding-bottom:84px}
+.end__ground a{color:#fff;font-weight:700;text-decoration:none}
+
+@media (max-width:1040px){
+  .top nav{display:none}
+  .hero__body .wrap{grid-template-columns:1fr;gap:0}
+  .hero__text{padding:16px 0 10px}
+  .models .wrap,.loan .wrap,.end .wrap{grid-template-columns:1fr}
+  .sheet{position:static}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  .top .wrap{height:66px}
+  .logo{font-size:24px}
+  .top__tel{font-size:16px}
+  .ground .wrap{grid-template-columns:auto minmax(0,1fr)}
+  .paid{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px;padding:0}
+  .paid b{display:inline}
+  .marks span:nth-child(even){display:none}
+  .sheet__facts{grid-template-columns:1fr 1fr}
+  .cmp__r{grid-template-columns:minmax(0,1fr) 62px 62px;gap:0 8px}
+  .cmp__h span{font-size:13.5px;line-height:1.15}
+  .hero__cta span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="icon" href="data:,">
+<script src="../shared/demo.js" defer></script>
+</head>
+<body>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <i class="cloud" style="left:8%;top:17%;width:170px" aria-hidden="true"></i>
+  <i class="cloud" style="left:44%;top:9%;width:120px;height:32px" aria-hidden="true"></i>
+  <i class="cloud" style="right:5%;top:22%;width:210px;height:50px" aria-hidden="true"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#top"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M2 14 17 3l15 11" fill="none" stroke="#0f2437" stroke-width="4" stroke-linejoin="round"/><path d="M6 14v12M17 14v12M28 14v12M4 14h26" stroke="#b4372a" stroke-width="4"/></svg>Ригель</a>
+      <nav aria-label="Разделы"><a href="#models">Проекты</a><a href="#kits">Что входит</a><a href="#loan">Ипотека</a></nav>
+      <a class="top__tel" href="tel:+74950000008">+7 495 000-00-08</a>
+    </div>
+  </header>
+  <div class="hero__body">
+    <div class="wrap">
+      <div class="hero__text">
+        <h1>Каркасный дом за 30 дней</h1>
+        <p class="hero__lead">Строим по фиксированной цене из договора. Подвиньте ползунок и посмотрите, что будет стоять на участке в каждый из дней.</p>
+        <div class="hero__cta"><a class="btn" href="#models">Выбрать проект</a><span>от 1 190 000 ₽</span></div>
+      </div>
+      <div id="site" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="ground">
+    <div class="wrap">
+      <div class="day"><small>Стройка</small><b id="dayN">День 0</b></div>
+      <div class="stage" aria-live="polite"><b id="stName"></b><span id="stNote"></span></div>
+      <div class="paid"><b id="paidN"></b><span id="paidNote"></span></div>
+      <div class="scrub">
+        <input type="range" id="day" min="0" max="30" step="0.1" value="0" aria-label="День стройки">
+        <div class="marks" id="marks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="models" id="models">
+  <div class="wrap">
+    <div>
+      <h2>Четыре проекта на одной раме</h2>
+      <p class="sub">Число в названии — площадь. Планировку двигаем бесплатно, пока не начали пилить каркас.</p>
+      <div class="list" id="list"></div>
+      <div class="kit" id="kit" role="group" aria-label="Комплектация">
+        <button type="button" data-v="warm">Тёплый контур</button><button type="button" data-v="full">Под ключ</button>
+      </div>
+      <p class="kit__note" id="kitNote"></p>
+    </div>
+    <div class="sheet">
+      <div id="plan" role="img" aria-label="Планировка выбранного дома"></div>
+      <div class="sheet__facts" id="facts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="kits" id="kits">
+  <div class="wrap">
+    <h2>Что входит в цену</h2>
+    <p class="sub">В «тёплом контуре» можно зимовать и делать отделку своими силами. «Под ключ» — заезжаете с мебелью.</p>
+    <div class="cmp">
+      <div class="cmp__r cmp__h"><span></span><span>Тёплый контур</span><span>Под ключ</span></div>
+      <div class="cmp__r"><b>Свайный фундамент<small>Винтовые сваи 108 мм с оголовками и обвязкой</small></b><i></i><i></i></div>
+      <div class="cmp__r"><b>Каркас из сухой строганой доски<small>Стойки 150 × 50 с шагом 600 мм, двойная обвязка</small></b><i></i><i></i></div>
+      <div class="cmp__r"><b>Утепление 200 мм<small>Каменная вата в стенах, полу и кровле, перекрёстный слой</small></b><i></i><i></i></div>
+      <div class="cmp__r"><b>Кровля и фасад<small>Металлочерепица, имитация бруса с покраской в два слоя</small></b><i></i><i></i></div>
+      <div class="cmp__r"><b>Окна и входная дверь<small>Двухкамерные стеклопакеты, дверь с терморазрывом</small></b><i></i><i></i></div>
+      <div class="cmp__r"><b>Электрика и сантехника<small>Щит, розетки, свет, разводка воды и канализации</small></b><i class="no"></i><i></i></div>
+      <div class="cmp__r"><b>Чистовая отделка<small>Вагонка или гипсокартон под покраску, ламинат, плитка в санузле</small></b><i class="no"></i><i></i></div>
+      <div class="cmp__r"><b>Отопление<small>Электрический котёл и радиаторы или тёплый пол</small></b><i class="no"></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="loan" id="loan">
+  <div class="wrap">
+    <div>
+      <h2>Сколько в месяц по ипотеке</h2>
+      <p class="sub">Аккредитованы в пяти банках. Деньги лежат на эскроу-счёте: банк переводит их нам только после сдачи дома.</p>
+      <div class="ctl">
+        <div><label for="down">Первый взнос <b id="downOut"></b></label><input type="range" id="down" min="20" max="80" step="5" value="30"></div>
+        <div><label for="years">Срок <b id="yearsOut"></b></label><input type="range" id="years" min="5" max="30" step="1" value="20"></div>
+        <div><label>Ставка <b id="rateOut"></b></label>
+          <div class="rates" id="rates" role="group" aria-label="Ставка">
+            <button type="button" data-v="3">Сельская 3%</button><button type="button" data-v="6">Семейная 6%</button><button type="button" data-v="18">Базовая 18%</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pay" aria-live="polite">
+      <small id="payLbl"></small>
+      <b id="payN"></b>
+      <div class="pay__bar" aria-hidden="true"><i id="payBar"></i></div>
+      <dl><dt>Первый взнос</dt><dd id="payDown"></dd><dt>Сумма кредита</dt><dd id="payLoan"></dd></dl>
+      <p>Расчёт предварительный. Точный платёж назовёт банк после одобрения заявки.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="ask">
+  <div class="wrap">
+    <div>
+      <h2>Пришлём смету по вашему проекту</h2>
+      <div class="promises">
+        <div><b>Цена не меняется.</b> Смета — приложение к договору. Подорожает доска — это наши расходы.</div>
+        <div><b>Платите по этапам.</b> Пять платежей, каждый после приёмки готовой части дома.</div>
+        <div><b>Гарантия 10 лет на каркас.</b> Сдаём дом с тепловизором: показываем, что стены не продувает.</div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="form__pick"><b id="pickName"></b><span id="pickNote"></span></div>
+      <input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
+      <input name="place" type="text" placeholder="Где участок" aria-label="Где участок">
+      <button class="btn btn--red" type="submit">Получить смету</button>
+      <p>Инженер перезвонит в течение часа, смета придёт в мессенджер.</p>
+      <div class="done" role="status">Заявка у инженера. Перезвоним в течение часа.</div>
+    </form>
+  </div>
+  <div class="end__ground"><div class="wrap"><span>© 2026 Ригель. Каркасные дома</span><span>Производство: Тверь, Индустриальная ул., 8</span><a href="tel:+74950000008">+7 495 000-00-08</a></div></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(function build(){
+  const T='#f0c470',TS='#b98a3b',O='#d9a65b';
+  let o='';
+  const P=(from,inner,extra='')=>`<g class="p" data-from="${from}" ${extra}>${inner}</g>`;
+  o+=`<rect x="0" y="518" width="760" height="6" fill="#2c7a55"/>`;
+  o+=P(0,`<path d="M70 518v-26M690 518v-26" stroke="#8a5a2a" stroke-width="5"/><path d="M70 496h620" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>`,'data-to="3"');
+  [110,200,290,380,470,560,650].forEach((x,i)=>o+=P((1+i*.25).toFixed(2),`<rect x="${x-7}" y="484" width="14" height="36" fill="#8b98a3"/><rect x="${x-13}" y="480" width="26" height="7" fill="#5c6770"/>`));
+  o+=P(3,`<rect x="94" y="464" width="572" height="16" fill="${T}" stroke="${TS}" stroke-width="2"/>`);
+  o+=P(5,`<rect x="96" y="454" width="568" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/>`);
+  let k=0;for(let x=100;x<=660;x+=40){if((x>150&&x<270)||(x>470&&x<590)||x===380){k++;continue}o+=P((5.3+k*.3).toFixed(2),`<rect x="${x-5}" y="262" width="10" height="192" fill="${T}" stroke="${TS}" stroke-width="2"/>`);k++}
+  o+=P(9.2,`<rect x="145" y="304" width="130" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="145" y="398" width="130" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="465" y="304" width="130" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="465" y="398" width="130" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="335" y="292" width="90" height="10" fill="${T}" stroke="${TS}" stroke-width="2"/><path d="M205 314v84M525 314v84" stroke="${T}" stroke-width="8"/>`);
+  o+=P(9.8,`<rect x="92" y="250" width="576" height="12" fill="${T}" stroke="${TS}" stroke-width="2"/>`);
+  o+=P(10.3,`<path d="M104 452 176 264M656 452 584 264" stroke="${TS}" stroke-width="7" stroke-linecap="round"/>`,'data-to="16"');
+  o+=P(11,`<path d="M74 262 380 104" stroke="${T}" stroke-width="13" stroke-linecap="square"/><path d="M74 262 380 104" stroke="${TS}" stroke-width="2" transform="translate(0 -7)"/>`);
+  o+=P(11.6,`<path d="M686 262 380 104" stroke="${T}" stroke-width="13" stroke-linecap="square"/><path d="M686 262 380 104" stroke="${TS}" stroke-width="2" transform="translate(0 -7)"/>`);
+  let g='';for(let x=140;x<=620;x+=40){const top=x<=380?262-(x-74)*158/306:262-(686-x)*158/306;g+=`<path d="M${x} 250V${Math.round(top)+12}" stroke="${T}" stroke-width="8"/>`}
+  o+=P(12.4,g+`<path d="M226 186h308" stroke="${T}" stroke-width="10"/>`);
+  [95,209,323,437,551].forEach((x,i)=>o+=P((16+i*.45).toFixed(2),`<rect x="${x}" y="250" width="114" height="216" fill="${O}" stroke="#b98443" stroke-width="2"/>`));
+  o+=P(18.4,`<path d="M95 250 380 108l285 142z" fill="${O}" stroke="#b98443" stroke-width="2"/>`);
+  o+=P(16,`<rect x="150" y="312" width="120" height="88" fill="#3d3024"/><rect x="470" y="312" width="120" height="88" fill="#3d3024"/><rect x="340" y="300" width="80" height="166" fill="#3d3024"/>`);
+  o+=P(25,`<rect x="95" y="250" width="570" height="216" fill="#b4372a"/><path d="M95 277h570M95 304h570M95 331h570M95 358h570M95 385h570M95 412h570M95 439h570" stroke="#8f2a20" stroke-width="2"/><rect x="150" y="312" width="120" height="88" fill="#3d3024"/><rect x="470" y="312" width="120" height="88" fill="#3d3024"/><rect x="340" y="300" width="80" height="166" fill="#3d3024"/>`);
+  o+=P(26,`<path d="M95 250 380 108l285 142z" fill="#b4372a"/><path d="M152 250v-28M209 250v-57M266 250v-85M323 250V136M380 250V108M437 250V136M494 250v-85M551 250v-57M608 250v-28" stroke="#8f2a20" stroke-width="2"/><circle cx="380" cy="186" r="24" fill="#3d3024" stroke="#fff" stroke-width="7"/>`);
+  o+=P(21,`<rect x="150" y="312" width="120" height="88" fill="#a9daf2" stroke="#fff" stroke-width="8"/><path d="M210 312v88" stroke="#fff" stroke-width="6"/><path d="M158 392l44-72M222 392l40-66" stroke="#fff" stroke-width="5" opacity=".6"/>`);
+  o+=P(22,`<rect x="470" y="312" width="120" height="88" fill="#a9daf2" stroke="#fff" stroke-width="8"/><path d="M530 312v88" stroke="#fff" stroke-width="6"/><path d="M478 392l44-72M542 392l40-66" stroke="#fff" stroke-width="5" opacity=".6"/>`);
+  o+=P(23,`<rect x="340" y="300" width="80" height="166" fill="#f2c14e" stroke="#fff" stroke-width="8"/><rect x="356" y="318" width="48" height="52" fill="#a9daf2"/><circle cx="406" cy="394" r="5" fill="#0f2437"/>`);
+  o+=P(27,`<path d="M95 250v216M665 250v216" stroke="#fff" stroke-width="12"/><path d="M92 250h576" stroke="#fff" stroke-width="8"/><rect x="95" y="466" width="570" height="54" fill="#5c6770"/><path d="M95 484h570M95 502h570" stroke="#4a545c" stroke-width="2"/>`);
+  o+=P(14,`<path d="M46 278 380 96" stroke="#23303a" stroke-width="20" stroke-linecap="square"/>`);
+  o+=P(14.6,`<path d="M714 278 380 96" stroke="#23303a" stroke-width="20" stroke-linecap="square"/>`);
+  o+=P(15.2,`<rect x="520" y="120" width="46" height="74" fill="#8b98a3"/><rect x="514" y="112" width="58" height="12" fill="#23303a"/>`);
+  o+=P(28.5,`<rect x="310" y="466" width="140" height="18" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="296" y="484" width="168" height="18" fill="${T}" stroke="${TS}" stroke-width="2"/><rect x="282" y="502" width="196" height="18" fill="${T}" stroke="${TS}" stroke-width="2"/><path d="M318 300 300 286h160l-18 14z" fill="#23303a"/>`);
+  o+=P(30,`<path d="M154 316h52v80h-52zM214 316h52v80h-52zM474 316h52v80h-52zM534 316h52v80h-52z" fill="#ffe08a" opacity=".9"/><g class="smoke" fill="#fff" opacity=".9"><circle cx="546" cy="96" r="12"/><circle cx="562" cy="72" r="16"/><circle cx="586" cy="44" r="20"/></g><rect x="712" y="430" width="10" height="90" fill="#8a5a2a"/><circle cx="717" cy="408" r="34" fill="#2c7a55"/><circle cx="696" cy="430" r="22" fill="#2c7a55"/><circle cx="734" cy="432" r="20" fill="#3d9468"/><rect x="22" y="470" width="6" height="50" fill="#5c6770"/><rect x="8" y="452" width="34" height="22" rx="3" fill="#b4372a"/>`);
+  $('site').innerHTML=`<svg class="site" viewBox="0 20 760 504">${o}</svg>`;
+})();
+
+const STAGES=[[0,'Разметка участка','Геодезист выносит оси, привозим материал'],[1,'Винтовые сваи','Семь свай под одну стену, всего 21 под дом'],[3,'Обвязка и пол','Брус по оголовкам, лаги, черновой пол'],[5,'Каркас стен','Стойки с шагом 600 мм, проёмы под окна и дверь'],[11,'Стропила и кровля','Стропильная система, мембрана, металлочерепица'],[16,'Обшивка и утепление','ОСП снаружи, 200 мм каменной ваты внутри'],[21,'Окна и дверь','Стеклопакеты на монтажную ленту, тёплая дверь'],[25,'Фасад и отделка','Имитация бруса с покраской, цоколь, крыльцо'],[30,'Ключи','Приёмка с тепловизором и акт. Можно заезжать']];
+const PAYS=[[0,10,'следующий платёж после обвязки'],[4,35,'следующий платёж после кровли'],[15,70,'следующий платёж после окон'],[24,90,'последние 10% после приёмки'],[30,100,'дом оплачен и сдан']];
+const MARKS=[[1,'Сваи'],[5,'Каркас'],[11,'Кровля'],[16,'Обшивка'],[21,'Окна'],[25,'Фасад'],[30,'Ключи']];
+$('marks').innerHTML=MARKS.map(m=>`<span style="--d:${m[0]}" data-d="${m[0]}">${m[1]}</span>`).join('');
+const dayEl=$('day'),parts=[...document.querySelectorAll('#site .p')];
+function setDay(v){
+  const d=Math.floor(v+.001);
+  parts.forEach(p=>{const to=p.dataset.to;p.classList.toggle('on',v>=+p.dataset.from&&(!to||v<+to))});
+  dayEl.style.setProperty('--f',(v/30*100)+'%');
+  $('dayN').textContent='День '+d;
+  const st=[...STAGES].reverse().find(s=>d>=s[0]),pay=[...PAYS].reverse().find(s=>d>=s[0]);
+  $('stName').textContent=st[1];$('stNote').textContent=st[2];
+  $('paidN').textContent='Оплачено '+pay[1]+'%';$('paidNote').textContent=pay[2];
+  const cur=([...MARKS].reverse().find(m=>d>=m[0])||[-1])[0];
+  document.querySelectorAll('#marks span').forEach(s=>s.classList.toggle('on',+s.dataset.d===cur));
+}
+let playing=0;
+function play(to=30,ms=5200){
+  cancelAnimationFrame(playing);
+  if(reduce){dayEl.value=to;setDay(to);return}
+  const from=+dayEl.value,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,v=from+(to-from)*e;dayEl.value=v;setDay(v);if(k<1)playing=requestAnimationFrame(f)})(t0);
+}
+dayEl.addEventListener('input',()=>{cancelAnimationFrame(playing);setDay(+dayEl.value)});
+dayEl.addEventListener('pointerdown',()=>cancelAnimationFrame(playing));
+$('marks').addEventListener('click',e=>{const s=e.target.closest('span');if(s)play(+s.dataset.d,700)});
+setDay(0);
+if(/[?&]shot/.test(location.search)){dayEl.value=30;setDay(30)}else setTimeout(()=>play(),reduce?0:500);
+
+const M=[
+  {n:36,size:'6 × 6 м',beds:1,days:24,warm:1190000,full:1890000,W:6,H:6,r:[['Кухня-гостиная',0,0,6,3.4],['Спальня',0,3.4,3.4,2.6],['Санузел',3.4,3.4,1.4,2.6],['Прихожая',4.8,3.4,1.2,2.6]],door:[5.1,6],win:[[1,0,2],[4,0,1.2],[.9,6,1.6]]},
+  {n:54,size:'6 × 9 м',beds:2,days:28,warm:1690000,full:2690000,W:9,H:6,r:[['Кухня-гостиная',0,0,5,3.6],['Спальня',5,0,4,3.6],['Спальня',0,3.6,3.6,2.4],['Санузел',3.6,3.6,2,2.4],['Прихожая',5.6,3.6,3.4,2.4]],door:[7,6],win:[[1.4,0,2.2],[6.2,0,1.6],[1,6,1.6]]},
+  {n:72,size:'8 × 9 м',beds:3,days:30,warm:2150000,full:3450000,W:9,H:8,r:[['Кухня-гостиная',0,0,5.4,4.4],['Спальня',5.4,0,3.6,4.4],['Спальня',0,4.4,3.2,3.6],['Спальня',3.2,4.4,3,3.6],['Санузел',6.2,4.4,2.8,1.8],['Прихожая',6.2,6.2,2.8,1.8]],door:[7.2,8],win:[[1.5,0,2.4],[6.4,0,1.6],[.8,8,1.6],[3.9,8,1.6]]},
+  {n:96,size:'8 × 12 м',beds:4,days:36,warm:2790000,full:4390000,W:12,H:8,r:[['Кухня-гостиная',0,0,6.5,4.6],['Спальня',6.5,0,3,4.6],['Спальня',9.5,0,2.5,4.6],['Спальня',0,4.6,3.4,3.4],['Кабинет',3.4,4.6,2.8,3.4],['Санузел',6.2,4.6,2.4,3.4],['Котельная',8.6,4.6,1.4,3.4],['Прихожая',10,4.6,2,3.4]],door:[10.6,8],win:[[2,0,2.6],[7.2,0,1.6],[10,0,1.5],[.9,8,1.6],[4,8,1.6]]}
+];
+const SHORT={'Санузел':'С/у','Прихожая':'Холл','Котельная':'Котёл'};
+const S={m:2,kit:'warm',down:30,years:20,rate:6};
+const f1=n=>n.toFixed(1).replace('.',',');
+function plan(m){
+  const k=100,z=matchMedia('(max-width:680px)').matches?1.7:1;let o=`<rect x="0" y="0" width="${m.W*k}" height="${m.H*k}" fill="#fff"/>`;
+  m.r.forEach(([t,x,y,w,h])=>{
+    const big=t==='Кухня-гостиная',nm=w<1.7*z?SHORT[t]||t:big&&z>1?'Гостиная':t;
+    o+=`<rect x="${x*k}" y="${y*k}" width="${w*k}" height="${h*k}" fill="${big?'#fdf3d7':t==='Спальня'||t==='Кабинет'?'#fff':'#e9f3fa'}" stroke="#0f2437" stroke-width="6"/>`;
+    o+=`<text x="${x*k+16}" y="${y*k+16+22*z}" font-size="${(big?26:21)*z}" font-weight="700">${nm}</text><text x="${x*k+16}" y="${y*k+16+22*z+(big?28:24)*z}" font-size="${(big?22:19)*z}" opacity=".7">${f1(w*h)} м²</text>`;
+    if(big)o+=`<rect x="${(x+w)*k-250}" y="${(y+h)*k-120}" width="150" height="80" rx="10" fill="#f0c470"/><circle cx="${(x+w)*k-285}" cy="${(y+h)*k-80}" r="18" fill="#d9a65b"/><circle cx="${(x+w)*k-66}" cy="${(y+h)*k-80}" r="18" fill="#d9a65b"/>`;
+    if(t==='Спальня')o+=`<rect x="${(x+w)*k-150}" y="${(y+h)*k-190}" width="130" height="170" rx="8" fill="#cfe7f6"/><rect x="${(x+w)*k-140}" y="${(y+h)*k-180}" width="50" height="34" rx="6" fill="#fff"/><rect x="${(x+w)*k-80}" y="${(y+h)*k-180}" width="50" height="34" rx="6" fill="#fff"/>`;
+  });
+  o+=`<rect x="0" y="0" width="${m.W*k}" height="${m.H*k}" fill="none" stroke="#0f2437" stroke-width="16"/>`;
+  m.win.forEach(([x,y,l])=>o+=`<path d="M${x*k} ${y*k}h${l*k}" stroke="#7cc0e6" stroke-width="16"/><path d="M${x*k} ${y*k}h${l*k}" stroke="#fff" stroke-width="4"/>`);
+  o+=`<path d="M${m.door[0]*k} ${m.door[1]*k}h90" stroke="#f2c14e" stroke-width="16"/><path d="M${m.door[0]*k} ${m.door[1]*k}v-90a90 90 0 0 1 90 90" fill="none" stroke="#0f2437" stroke-width="3"/>`;
+  o+=`<text x="${m.W*k/2}" y="${m.H*k+52}" font-size="24" font-weight="700" text-anchor="middle">${m.W} м</text><text x="-34" y="${m.H*k/2}" font-size="24" font-weight="700" text-anchor="middle" transform="rotate(-90 -34 ${m.H*k/2})">${m.H} м</text>`;
+  return `<svg viewBox="-70 -20 ${m.W*k+90} ${m.H*k+90}">${o}</svg>`;
+}
+$('list').innerHTML=M.map((m,i)=>`<button type="button" class="model" data-i="${i}"><b>Ригель ${m.n}</b><em></em><span>${m.size}, ${m.beds} ${m.beds===1?'спальня':'спальни'}, строим ${m.days} дней</span></button>`).join('');
+function fill(inp){inp.style.setProperty('--f',((inp.value-inp.min)/(inp.max-inp.min)*100)+'%')}
+function render(){
+  const m=M[S.m],price=m[S.kit];
+  document.querySelectorAll('.model').forEach((b,i)=>{b.setAttribute('aria-pressed',i===S.m);b.querySelector('em').textContent=rub(M[i][S.kit])});
+  document.querySelectorAll('#kit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.kit));
+  $('kitNote').textContent=S.kit==='warm'?'Коробка с кровлей, окнами и утеплением. Отделку делаете сами или заказываете позже.':'С отделкой, электрикой, сантехникой и отоплением. Заезжаете с мебелью.';
+  $('plan').innerHTML=plan(m);
+  $('facts').innerHTML=`<div><b>${m.n} м²</b>площадь</div><div><b>${m.size.replace(' м','')}</b>по осям, м</div><div><b>${m.beds}</b>${m.beds===1?'спальня':'спальни'}</div><div><b>${m.days}</b>дней стройки</div>`;
+  const down=price*S.down/100,loan=price-down,r=S.rate/1200,n=S.years*12,pay=loan*r/(1-Math.pow(1+r,-n));
+  $('downOut').textContent=S.down+'%';$('yearsOut').textContent=S.years+' лет';$('rateOut').textContent=S.rate+'%';
+  document.querySelectorAll('#rates button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.rate));
+  $('payLbl').textContent=`Ригель ${m.n}, ${S.kit==='warm'?'тёплый контур':'под ключ'}: платёж в месяц`;
+  $('payN').textContent=rub(Math.round(pay/100)*100);
+  $('payBar').style.width=S.down+'%';$('payDown').textContent=rub(down);$('payLoan').textContent=rub(loan);
+  $('pickName').textContent=`Ригель ${m.n}, ${S.kit==='warm'?'тёплый контур':'под ключ'}`;
+  $('pickNote').textContent=`${rub(price)}, в ипотеку от ${rub(Math.round(pay/100)*100)} в месяц`;
+  fill($('down'));fill($('years'));
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.model');if(!b)return;S.m=+b.dataset.i;render()});
+$('kit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.kit=b.dataset.v;render()});
+$('rates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rate=+b.dataset.v;render()});
+$('down').addEventListener('input',e=>{S.down=+e.target.value;render()});
+$('years').addEventListener('input',e=>{S.years=+e.target.value;render()});
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.elements;if(el.tel.value.replace(/\D/g,'').length<10){el.tel.focus();return}
+  f.classList.add('sent');const m=M[S.m];
+  window.leadDemo&&leadDemo('каркасный дом',[['Телефон',el.tel.value],['Участок',el.place.value.trim()||'уточнить'],['Проект','Ригель '+m.n+', '+m.size],['Комплектация',S.kit==='warm'?'тёплый контур':'под ключ'],['Цена',rub(m[S.kit])],['Ипотека',S.down+'% взнос, '+S.years+' лет, '+S.rate+'%']],'инженеру')});
+render();
+</script>
+</body>
+</html>
